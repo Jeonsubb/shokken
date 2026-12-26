@@ -107,7 +107,7 @@
   "b363c437c",
   "パンとエスプレッソと 博多っと",
   "jp-fukuoka-hakata",
-  "coffee",
+  "morning",
   1,
   "판토 에스프레소토 하카탓토"
  ],
@@ -123,7 +123,7 @@
   "4d8240a4c",
   "人間関係 cafe de copain",
   "jp-tokyo-shibuya",
-  "kissa",
+  "tea",
   1,
   "닌겐칸케이 cafe de copain"
  ],
@@ -171,7 +171,7 @@
   "647ea476c",
   "WHITE GLASS COFFEE 福岡店",
   "jp-fukuoka-hakata",
-  "kissa",
+  "parfait",
   1,
   "WHITE GLASS COFFEE 후쿠오카점"
  ],
@@ -187,7 +187,7 @@
   "e47d429dc",
   "FUK COFFEE",
   "jp-fukuoka-hakata",
-  "kissa",
+  "parfait",
   1,
   0
  ],
@@ -203,7 +203,7 @@
   "4fe3c83ac",
   "ダマン リュミエール",
   "jp-osaka-namba",
-  "parfait",
+  "tea",
   1,
   "다만 뤼미에르"
  ],
@@ -219,7 +219,7 @@
   "860497b6c",
   "Vourke",
   "jp-osaka-namba",
-  "kissa",
+  "parfait",
   1,
   0
  ],
@@ -235,7 +235,7 @@
   "1aa9a337c",
   "cafe太陽ノ塔 NAMBACITY店",
   "jp-osaka-namba",
-  "kissa",
+  "cafemeshi",
   1,
   "cafe 태양 노 토 NAMBACITY점"
  ],
@@ -571,7 +571,7 @@
   "4562ffe6c",
   "AIMAI inc.",
   "jp-fukuoka-hakata",
-  "kissa",
+  "parfait",
   0,
   0
  ],
@@ -579,7 +579,7 @@
   "6a09d03cc",
   "NOOICE hakata（ノイス 博多）",
   "jp-fukuoka-hakata",
-  "kissa",
+  "pancake",
   0,
   "NOOICE hakata (노이스 하카타)"
  ],
@@ -619,7 +619,7 @@
   "b683b3f8c",
   "THE LOCAL COFFEE STAND FUKUOKA",
   "jp-fukuoka-hakata",
-  "kissa",
+  "parfait",
   0,
   0
  ],
@@ -635,7 +635,7 @@
   "08f2fce3c",
   "カフェ オスピターレ",
   "jp-fukuoka-hakata",
-  "kissa",
+  "coffee",
   0,
   "카페 오스피타레"
  ],
@@ -651,7 +651,7 @@
   "b30298e8c",
   "MATCHA CAFE HACHI JR博多シティ店",
   "jp-fukuoka-hakata",
-  "kissa",
+  "parfait",
   0,
   "MATCHA CAFE HACHI JR 하카타 시티점"
  ],
@@ -659,7 +659,7 @@
   "02bad343c",
   "３３ ＣＡＦÉ ＧＲＥＥＮ",
   "jp-fukuoka-hakata",
-  "kissa",
+  "parfait",
   0,
   0
  ],
@@ -667,7 +667,7 @@
   "bfcf23b9c",
   "black whitee",
   "jp-fukuoka-hakata",
-  "kissa",
+  "parfait",
   0,
   0
  ],
@@ -683,7 +683,7 @@
   "8e2044c3c",
   "カフェ オーバカナル",
   "jp-fukuoka-hakata",
-  "kissa",
+  "pancake",
   0,
   "카페 오바카날"
  ],
@@ -699,7 +699,7 @@
   "d2f7aa69c",
   "TAGSTA TIMEZ",
   "jp-fukuoka-hakata",
-  "kissa",
+  "hon",
   0,
   0
  ],
@@ -723,7 +723,7 @@
   "106af6d4c",
   "Cafe de la Paix",
   "jp-osaka-namba",
-  "kissa",
+  "parfait",
   0,
   0
  ],
@@ -731,7 +731,7 @@
   "c5891b3fc",
   "Tsuchi",
   "jp-osaka-namba",
-  "kissa",
+  "cafemeshi",
   0,
   0
  ],
@@ -779,7 +779,7 @@
   "d8a90e69c",
   "陸カフェROOM",
   "jp-osaka-namba",
-  "kissa",
+  "parfait",
   0,
   "리쿠 카페 ROOM"
  ],
@@ -787,7 +787,7 @@
   "c0f54356c",
   "CORA COFFEE",
   "jp-osaka-namba",
-  "kissa",
+  "coffee",
   0,
   0
  ],
@@ -795,7 +795,7 @@
   "ca226eecc",
   "カフェラウンジ コアガリ/ホテルロイヤルクラシック大阪",
   "jp-osaka-namba",
-  "kissa",
+  "parfait",
   0,
   "카페 라운지 코아가리 / 호텔 로열 클래식 오사카"
  ],
@@ -859,7 +859,7 @@
   "305840ebc",
   "5 CROSSTIES COFFEE 渋谷スクランブルスクエア店",
   "jp-tokyo-shibuya",
-  "kissa",
+  "terrace",
   0,
   "5 CROSSTIES COFFEE 시부야 스크램블 스퀘어점"
  ],
@@ -867,7 +867,7 @@
   "a07a0c97c",
   "ガーデンラウンジ 坐忘（セルリアンタワー）",
   "jp-tokyo-shibuya",
-  "terrace",
+  "tea",
   0,
   "가든 라운지 자보 (세룰리안 타워)"
  ],
@@ -891,7 +891,7 @@
   "8b50fb0cc",
   "Ivorish（アイボリッシュ）渋谷",
   "jp-tokyo-shibuya",
-  "kissa",
+  "pancake",
   0,
   "아이보리시 시부야"
  ],
@@ -899,7 +899,7 @@
   "a69043a9c",
   "Pepper PARLOR 東急プラザ渋谷",
   "jp-tokyo-shibuya",
-  "sonota-c",
+  "tea",
   0,
   "Pepper PARLOR 도큐 플라자 시부야"
  ],
@@ -931,7 +931,7 @@
   "e236aa50c",
   "松涛カフェ 渋谷本店",
   "jp-tokyo-shibuya",
-  "kissa",
+  "parfait",
   0,
   "쇼토 카페 시부야 본점"
  ],
@@ -947,7 +947,7 @@
   "593dafbbc",
   "note",
   "jp-tokyo-shibuya",
-  "kissa",
+  "parfait",
   0,
   0
  ],
@@ -955,7 +955,7 @@
   "3239b52fc",
   "UPLIGHT CAFE",
   "jp-tokyo-shibuya",
-  "kissa",
+  "coffee",
   0,
   0
  ],
@@ -971,7 +971,7 @@
   "706907edc",
   "カフェ:モノクローム",
   "jp-tokyo-shibuya",
-  "kissa",
+  "parfait",
   0,
   "카페 : 모노크롬"
  ],
@@ -1003,7 +1003,7 @@
   "cd6b4863c",
   "紅茶の店 Kenyan（ケニヤン）",
   "jp-tokyo-shibuya",
-  "sonota-c",
+  "tea",
   0,
   "케냔"
  ],
@@ -1096,6 +1096,14 @@
   "더 라이블리 키친"
  ],
  [
+  "366dada8",
+  "一蘭 本社総本店",
+  "jp-fukuoka-hakata",
+  "ramen",
+  0,
+  "이치란 본사 총본점"
+ ],
+ [
   "b691f838",
   "鉄板焼 天 HAKATA",
   "jp-fukuoka-hakata",
@@ -1160,6 +1168,14 @@
   "와쿠이"
  ],
  [
+  "2a26e093",
+  "鉄板焼天神ホルモン 博多駅店",
+  "jp-fukuoka-hakata",
+  "yakiniku",
+  0,
+  "텟판야키 덴진 호르몬 하카타역점"
+ ],
+ [
   "43efb116",
   "博多 畑中",
   "jp-fukuoka-hakata",
@@ -1200,14 +1216,6 @@
   "시로야 하카타역 지쿠시구치점"
  ],
  [
-  "366dada8",
-  "一蘭 本社総本店",
-  "jp-fukuoka-hakata",
-  "ramen",
-  0,
-  "이치란 본사 총본점"
- ],
- [
   "6005d5e1",
   "牧のうどん 博多バスターミナル店",
   "jp-fukuoka-hakata",
@@ -1238,14 +1246,6 @@
   "unagi",
   0,
   "하카타 나다이 요시즈카 우나기야"
- ],
- [
-  "2a26e093",
-  "鉄板焼天神ホルモン 博多駅店",
-  "jp-fukuoka-hakata",
-  "yakiniku",
-  0,
-  "텟판야키 덴진 호르몬 하카타역점"
  ],
  [
   "37fa3edd",

@@ -19,16 +19,10 @@
     "lift": 60.96
    },
    {
-    "leaf": "places-dining",
-    "id": "motsunabe",
+    "leaf": "places-cafes",
+    "id": "bakery",
     "shops": 4,
-    "lift": 18.68
-   },
-   {
-    "leaf": "places-dining",
-    "id": "yakitori",
-    "shops": 4,
-    "lift": 4.39
+    "lift": 3.09
    }
   ]
  },
@@ -49,12 +43,6 @@
     "id": "okonomiyaki",
     "shops": 3,
     "lift": 11.41
-   },
-   {
-    "leaf": "places-dining",
-    "id": "hotel",
-    "shops": 5,
-    "lift": 2.95
    }
   ]
  },
@@ -72,6 +60,12 @@
   },
   "standout": [
    {
+    "leaf": "places-cafes",
+    "id": "dengen",
+    "shops": 4,
+    "lift": 3.7
+   },
+   {
     "leaf": "places-dining",
     "id": "chuka",
     "shops": 4,
@@ -82,12 +76,6 @@
     "id": "sento",
     "shops": 4,
     "lift": 3.08
-   },
-   {
-    "leaf": "places-cafes",
-    "id": "yoru",
-    "shops": 3,
-    "lift": 2.52
    }
   ]
  }

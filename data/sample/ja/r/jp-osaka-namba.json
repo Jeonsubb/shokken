@@ -15,12 +15,6 @@
    "id": "okonomiyaki",
    "shops": 3,
    "lift": 11.41
-  },
-  {
-   "leaf": "places-dining",
-   "id": "hotel",
-   "shops": 5,
-   "lift": 2.95
   }
  ],
  "week": "2026-11-29",
@@ -181,32 +175,27 @@
    [
     "washoku",
     6,
-    1.68
+    1.67
    ],
    [
     "hotel",
     5,
-    2.95
+    3
    ],
    [
     "yoshoku",
     5,
-    1.83
+    1.82
    ],
    [
     "teishoku",
     5,
-    1.47
+    1.46
    ],
    [
     "italian",
     5,
     0.82
-   ],
-   [
-    "kaisen",
-    4,
-    1.16
    ],
    [
     "okonomiyaki",
@@ -219,14 +208,19 @@
     0.97
    ],
    [
-    "izakaya",
-    3,
-    0.86
-   ],
-   [
     "chuka",
     2,
     1.25
+   ],
+   [
+    "kaisen",
+    2,
+    0.73
+   ],
+   [
+    "izakaya",
+    2,
+    0.61
    ],
    [
     "akashiyaki",
@@ -236,7 +230,7 @@
    [
     "tempura",
     1,
-    1.38
+    1.37
    ],
    [
     "tonkatsu",
@@ -264,71 +258,91 @@
     0.56
    ],
    [
-    "cafe",
-    1,
-    0.54
-   ],
-   [
     "ramen",
     1,
     0.54
    ],
    [
+    "cafe",
+    1,
+    0.53
+   ],
+   [
     "sonota",
     5,
-    1.54
+    1.49
    ]
   ],
   "places-cafes": [
    [
-    "kissa",
-    15,
-    1.53
-   ],
-   [
     "parfait",
     12,
-    1.21
+    1.19
+   ],
+   [
+    "cafemeshi",
+    5,
+    1.03
    ],
    [
     "terrace",
     4,
-    1.59
+    1.54
    ],
    [
     "pancake",
     3,
-    1.47
+    1.43
+   ],
+   [
+    "kissa",
+    3,
+    1.04
    ],
    [
     "chain",
     2,
-    2.17
+    2.16
+   ],
+   [
+    "tea",
+    2,
+    1.77
    ],
    [
     "coffee",
     2,
-    0.59
+    0.6
    ],
    [
-    "cafemeshi",
-    2,
-    0.45
+    "dengen",
+    1,
+    1.07
+   ],
+   [
+    "yoru",
+    1,
+    0.91
    ],
    [
     "matcha",
     1,
-    0.7
+    0.73
+   ],
+   [
+    "kominka",
+    1,
+    0.72
    ],
    [
     "morning",
     1,
-    0.6
+    0.58
    ],
    [
     "sonota-c",
     3,
-    0.69
+    0.65
    ]
   ]
  },
@@ -348,13 +362,23 @@
    "tags": [
     "parfait",
     "pancake",
-    "kissa"
+    "yoru"
    ],
    "must": [],
    "labels": [
     "koshitsu"
    ],
    "menu": [],
+   "dish": [
+    [
+     "souffle",
+     1
+    ],
+    [
+     "siphon",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -428,6 +452,20 @@
     "shinise"
    ],
    "menu": [],
+   "dish": [
+    [
+     "purin",
+     3
+    ],
+    [
+     "creamsoda",
+     2
+    ],
+    [
+     "cheesecake",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -494,14 +532,14 @@
    "n": 4,
    "tags": [
     "pancake",
-    "parfait",
-    "kissa"
+    "parfait"
    ],
    "must": [],
    "labels": [
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -549,13 +587,19 @@
    "tags": [
     "parfait",
     "terrace",
-    "kissa"
+    "cafemeshi"
    ],
    "must": [],
    "labels": [
     "kokyu"
    ],
    "menu": [],
+   "dish": [
+    [
+     "tart",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -600,11 +644,18 @@
    ],
    "n": 2,
    "tags": [
+    "tea",
     "parfait"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "kocha",
+     2
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -636,12 +687,13 @@
    "n": 2,
    "tags": [
     "matcha",
-    "kissa",
-    "parfait"
+    "parfait",
+    "cafemeshi"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -678,12 +730,21 @@
    ],
    "n": 2,
    "tags": [
-    "kissa",
     "parfait"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "purin",
+     1
+    ],
+    [
+     "donut",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -728,14 +789,14 @@
    ],
    "n": 2,
    "tags": [
-    "parfait",
-    "kissa"
+    "parfait"
    ],
    "must": [],
    "labels": [
     "yoyaku"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -770,7 +831,6 @@
    ],
    "n": 2,
    "tags": [
-    "kissa",
     "cafemeshi"
    ],
    "must": [],
@@ -778,6 +838,7 @@
     "kozure"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -812,6 +873,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -848,6 +910,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -873,12 +936,12 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "parfait"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -908,12 +971,12 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "cafemeshi"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 2000,
     "hi": 3000,
@@ -954,6 +1017,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -984,6 +1048,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1009,11 +1074,31 @@
    ],
    "n": 1,
    "tags": [
-    "parfait"
+    "parfait",
+    "kominka",
+    "tea"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "montblanc",
+     1
+    ],
+    [
+     "tart",
+     1
+    ],
+    [
+     "crepe",
+     1
+    ],
+    [
+     "kocha",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1052,6 +1137,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1084,6 +1170,12 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "napolitan",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1120,12 +1212,17 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "parfait"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "cheesecake",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -1161,15 +1258,16 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "coffee",
-    "morning"
+    "morning",
+    "dengen"
    ],
    "must": [],
    "labels": [
     "asa"
    ],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -1199,13 +1297,14 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "parfait",
-    "terrace"
+    "terrace",
+    "cafemeshi"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1242,6 +1341,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1274,6 +1374,7 @@
     "shinise"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1315,6 +1416,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1340,6 +1442,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1370,6 +1473,12 @@
     "gyoretsu"
    ],
    "menu": [],
+   "dish": [
+    [
+     "butaman",
+     2
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -1421,6 +1530,12 @@
     "shinise"
    ],
    "menu": [],
+   "dish": [
+    [
+     "yakisoba",
+     2
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1470,6 +1585,7 @@
     "gyoretsu"
    ],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 2000,
     "hi": 3000,
@@ -1517,6 +1633,7 @@
     "gyoretsu"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1547,8 +1664,7 @@
    ],
    "n": 2,
    "tags": [
-    "hotel",
-    "kaisen"
+    "hotel"
    ],
    "must": [],
    "labels": [
@@ -1559,6 +1675,7 @@
     "hodai"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -1593,8 +1710,7 @@
    ],
    "n": 2,
    "tags": [
-    "hotel",
-    "kaisen"
+    "hotel"
    ],
    "must": [],
    "labels": [
@@ -1605,6 +1721,7 @@
     "hodai"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -1650,6 +1767,12 @@
      "ja": "焼きたてチーズケーキ",
      "ko": "갓 구운 치즈케이크"
     }
+   ],
+   "dish": [
+    [
+     "cheesecake",
+     1
+    ]
    ],
    "budget": null,
    "access": null,
@@ -1699,6 +1822,12 @@
     "nagame"
    ],
    "menu": [],
+   "dish": [
+    [
+     "sashimi",
+     1
+    ]
+   ],
    "budget": {
     "lo": 2000,
     "hi": 3000,
@@ -1763,6 +1892,12 @@
     "yasui"
    ],
    "menu": [],
+   "dish": [
+    [
+     "obanzai",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1809,6 +1944,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1852,6 +1988,7 @@
     "koshitsu"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1896,6 +2033,7 @@
     "yasui"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1941,6 +2079,16 @@
     "koshitsu"
    ],
    "menu": [],
+   "dish": [
+    [
+     "wagyu",
+     1
+    ],
+    [
+     "kamameshi",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -2000,6 +2148,7 @@
     "hodai"
    ],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -2046,6 +2195,12 @@
     "kokyu"
    ],
    "menu": [],
+   "dish": [
+    [
+     "wagyu",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2100,6 +2255,16 @@
     "yasui"
    ],
    "menu": [],
+   "dish": [
+    [
+     "pizza",
+     1
+    ],
+    [
+     "pasta",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2132,6 +2297,12 @@
     "shinise"
    ],
    "menu": [],
+   "dish": [
+    [
+     "pizza",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 5000,
@@ -2166,6 +2337,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -2207,6 +2379,12 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "hamburg",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2238,14 +2416,14 @@
    ],
    "n": 1,
    "tags": [
-    "italian",
-    "izakaya"
+    "italian"
    ],
    "must": [],
    "labels": [
     "yasui"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -2286,6 +2464,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2317,6 +2496,12 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "hamburg",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -2359,6 +2544,12 @@
     "kanko"
    ],
    "menu": [],
+   "dish": [
+    [
+     "gyukatsu",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2395,6 +2586,7 @@
      "ko": "명물 카레"
     }
    ],
+   "dish": [],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -2443,6 +2635,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "南海難波駅",
@@ -2485,6 +2678,20 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "napolitan",
+     1
+    ],
+    [
+     "hamburg",
+     1
+    ],
+    [
+     "omurice",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -2535,6 +2742,12 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "wagyu",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2565,6 +2778,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2595,6 +2809,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2625,6 +2840,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2663,6 +2879,12 @@
     "hodai"
    ],
    "menu": [],
+   "dish": [
+    [
+     "tabehodai",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "なんば駅",
@@ -2708,6 +2930,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2738,6 +2961,12 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "fugu",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2779,6 +3008,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2817,6 +3047,7 @@
     "shinise"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2858,6 +3089,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2883,6 +3115,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,

@@ -18,16 +18,10 @@
    "lift": 60.96
   },
   {
-   "leaf": "places-dining",
-   "id": "motsunabe",
+   "leaf": "places-cafes",
+   "id": "bakery",
    "shops": 4,
-   "lift": 18.68
-  },
-  {
-   "leaf": "places-dining",
-   "id": "yakitori",
-   "shops": 4,
-   "lift": 4.39
+   "lift": 3.09
   }
  ],
  "week": "2026-11-29",
@@ -266,6 +260,11 @@
     60.96
    ],
    [
+    "mentaiko",
+    4,
+    52.64
+   ],
+   [
     "motsunabe",
     4,
     18.68
@@ -278,17 +277,17 @@
    [
     "kyodo",
     4,
-    2.8
+    2.9
    ],
    [
     "hotel",
     4,
-    2.5
+    2.54
    ],
    [
     "kaisen",
     4,
-    1.23
+    1.55
    ],
    [
     "sushi",
@@ -308,7 +307,7 @@
    [
     "washoku",
     3,
-    0.89
+    0.88
    ],
    [
     "udon",
@@ -338,7 +337,7 @@
    [
     "tempura",
     1,
-    1.46
+    1.45
    ],
    [
     "unagi",
@@ -358,79 +357,84 @@
    [
     "izakaya",
     1,
-    0.3
+    0.32
    ],
    [
     "sonota",
     1,
-    0.33
+    0.31
    ]
   ],
   "places-cafes": [
    [
-    "kissa",
-    15,
-    1.66
-   ],
-   [
     "parfait",
-    12,
-    1.32
+    13,
+    1.4
    ],
    [
     "bakery",
     4,
-    2.75
-   ],
-   [
-    "coffee",
-    4,
-    1.28
+    3.09
    ],
    [
     "matcha",
     3,
-    2.29
+    2.37
+   ],
+   [
+    "morning",
+    3,
+    1.88
    ],
    [
     "pancake",
     3,
-    1.6
+    1.55
+   ],
+   [
+    "coffee",
+    3,
+    0.98
    ],
    [
     "yoru",
     2,
-    2.12
+    1.98
    ],
    [
-    "morning",
+    "kissa",
     2,
-    1.31
+    0.75
+   ],
+   [
+    "cafemeshi",
+    2,
+    0.45
    ],
    [
     "hon",
     1,
-    1.88
+    1.74
    ],
    [
     "dengen",
     1,
-    1.23
+    1.17
    ],
    [
     "chain",
     1,
-    1.18
+    1.17
+   ],
+   [
+    "kominka",
+    1,
+    0.78
    ],
    [
     "terrace",
     1,
-    0.43
-   ],
-   [
-    "cafemeshi",
-    1,
-    0.24
+    0.42
    ]
   ],
   "places-bathhouses": [
@@ -447,7 +451,7 @@
    [
     "onsen",
     6,
-    0.79
+    0.82
    ],
    [
     "shinya",
@@ -501,6 +505,20 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "ganbanyoku",
+     5
+    ],
+    [
+     "gaikiyoku",
+     2
+    ],
+    [
+     "mizuburo",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1150,
     "hi": 1300,
@@ -579,6 +597,24 @@
     "koshitsu"
    ],
    "menu": [],
+   "dish": [
+    [
+     "loyly",
+     2
+    ],
+    [
+     "mizuburo",
+     2
+    ],
+    [
+     "finland",
+     2
+    ],
+    [
+     "aufguss",
+     1
+    ]
+   ],
    "budget": {
     "lo": 2000,
     "hi": 2000,
@@ -648,6 +684,12 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "mizuburo",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1200,
     "hi": 1400,
@@ -719,6 +761,20 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "aufguss",
+     1
+    ],
+    [
+     "mizuburo",
+     1
+    ],
+    [
+     "gaikiyoku",
+     1
+    ]
+   ],
    "budget": {
     "lo": 2480,
     "hi": 2480,
@@ -796,6 +852,20 @@
     "kokyu"
    ],
    "menu": [],
+   "dish": [
+    [
+     "loyly",
+     1
+    ],
+    [
+     "gaikiyoku",
+     1
+    ],
+    [
+     "finland",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "中洲川端駅",
@@ -874,6 +944,20 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "loyly",
+     1
+    ],
+    [
+     "mizuburo",
+     1
+    ],
+    [
+     "ashiyu",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "博多駅",
@@ -930,6 +1014,7 @@
     "kokyu"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": "24시간",
@@ -978,6 +1063,12 @@
     "koshitsu"
    ],
    "menu": [],
+   "dish": [
+    [
+     "loyly",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1021,6 +1112,20 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "loyly",
+     1
+    ],
+    [
+     "mizuburo",
+     1
+    ],
+    [
+     "gaikiyoku",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1075,6 +1180,12 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "mizuburo",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "中洲川端駅",
@@ -1124,6 +1235,7 @@
    ],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1175,6 +1287,7 @@
     "shinya"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": "24시간",
@@ -1202,6 +1315,12 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "mizuburo",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1251,6 +1370,12 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "ganbanyoku",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1300,6 +1425,7 @@
     "asa"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "祗園駅",
@@ -1344,6 +1470,12 @@
     "koshitsu"
    ],
    "menu": [],
+   "dish": [
+    [
+     "mizuburo",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1394,6 +1526,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "博多駅",
@@ -1430,6 +1563,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1456,6 +1590,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1482,8 +1617,7 @@
    "n": 5,
    "tags": [
     "parfait",
-    "pancake",
-    "kissa"
+    "pancake"
    ],
    "must": [],
    "labels": [
@@ -1492,6 +1626,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 2000,
     "hi": 3000,
@@ -1560,9 +1695,9 @@
    ],
    "n": 3,
    "tags": [
-    "coffee",
     "morning",
-    "bakery"
+    "bakery",
+    "parfait"
    ],
    "must": [],
    "labels": [
@@ -1574,6 +1709,16 @@
      "ja": "ムーめんたい",
      "ko": ""
     }
+   ],
+   "dish": [
+    [
+     "mentaiko",
+     2
+    ],
+    [
+     "purin",
+     1
+    ]
    ],
    "budget": null,
    "access": {
@@ -1624,15 +1769,21 @@
    ],
    "n": 2,
    "tags": [
-    "kissa",
     "parfait",
-    "coffee"
+    "coffee",
+    "morning"
    ],
    "must": [],
    "labels": [
     "asa"
    ],
    "menu": [],
+   "dish": [
+    [
+     "cheesecake",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -1683,7 +1834,6 @@
    "n": 2,
    "tags": [
     "bakery",
-    "kissa",
     "dengen"
    ],
    "must": [],
@@ -1691,6 +1841,12 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "fruitsando",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -1730,12 +1886,17 @@
    ],
    "n": 2,
    "tags": [
-    "kissa",
     "parfait"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "purin",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": "8:00~22:00",
@@ -1779,6 +1940,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1808,12 +1970,17 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "parfait"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "purin",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "博多駅",
@@ -1849,9 +2016,9 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "pancake",
-    "parfait"
+    "parfait",
+    "bakery"
    ],
    "must": [],
    "labels": [],
@@ -1861,6 +2028,7 @@
      "ko": "브륄레 팬케이크"
     }
    ],
+   "dish": [],
    "budget": {
     "lo": 1000,
     "hi": 2000,
@@ -1903,6 +2071,7 @@
     "asa"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": null,
@@ -1933,6 +2102,7 @@
     "asa"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -1964,6 +2134,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2009,6 +2180,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "博多駅",
@@ -2060,13 +2232,18 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "parfait",
     "yoru"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "creamsoda",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "東比恵駅",
@@ -2097,11 +2274,13 @@
    "n": 1,
    "tags": [
     "parfait",
+    "kominka",
     "yoru"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2127,12 +2306,12 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "coffee"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 1000,
     "hi": 1000,
@@ -2171,6 +2350,7 @@
     "asa"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2207,13 +2387,13 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "parfait",
     "matcha"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2250,13 +2430,18 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "parfait",
     "bakery"
    ],
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "softcream",
+     1
+    ]
+   ],
    "budget": {
     "lo": 1000,
     "hi": 1000,
@@ -2293,7 +2478,6 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "parfait"
    ],
    "must": [],
@@ -2301,6 +2485,7 @@
     "koshitsu"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "博多駅",
@@ -2341,6 +2526,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2372,15 +2558,24 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "pancake",
-    "bakery"
+    "cafemeshi"
    ],
    "must": [],
    "labels": [
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "omurice",
+     1
+    ],
+    [
+     "frenchtoast",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "博多駅",
@@ -2430,6 +2625,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "博多駅",
@@ -2471,7 +2667,6 @@
    ],
    "n": 1,
    "tags": [
-    "kissa",
     "hon"
    ],
    "must": [],
@@ -2479,6 +2674,7 @@
     "asa"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "櫛田神社前駅",
@@ -2514,6 +2710,12 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "tonkotsu",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2554,13 +2756,24 @@
    "tags": [
     "gai",
     "sushi",
-    "kaisen"
+    "kaisen",
+    "mentaiko"
    ],
    "must": [],
    "labels": [
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "hakata-ramen",
+     1
+    ],
+    [
+     "mentaiko",
+     1
+    ]
+   ],
    "budget": null,
    "access": {
     "station": "博多駅",
@@ -2619,7 +2832,8 @@
    "tags": [
     "mizutaki",
     "yakitori",
-    "kyodo"
+    "kyodo",
+    "mentaiko"
    ],
    "must": [],
    "labels": [
@@ -2635,6 +2849,12 @@
      "ja": "明太たまご雑炊",
      "ko": "명란 달걀 죽"
     }
+   ],
+   "dish": [
+    [
+     "mentaiko",
+     1
+    ]
    ],
    "budget": null,
    "access": {
@@ -2673,7 +2893,8 @@
    "tags": [
     "kyodo",
     "teishoku",
-    "washoku"
+    "washoku",
+    "mentaiko"
    ],
    "must": [],
    "labels": [
@@ -2686,6 +2907,16 @@
      "ja": "博多めん鯛まぶし",
      "ko": "하카타 명란 도미 비빔밥"
     }
+   ],
+   "dish": [
+    [
+     "mentaiko",
+     2
+    ],
+    [
+     "taimeshi",
+     1
+    ]
    ],
    "budget": {
     "lo": 3000,
@@ -2739,7 +2970,8 @@
    "tags": [
     "kaisen",
     "kyodo",
-    "nabe"
+    "nabe",
+    "mentaiko"
    ],
    "must": [],
    "labels": [
@@ -2750,6 +2982,20 @@
      "ja": "明太いくら玉子焼き丼",
      "ko": "명란 연어알 달걀말이 덮밥"
     }
+   ],
+   "dish": [
+    [
+     "mentaiko",
+     2
+    ],
+    [
+     "ikura",
+     1
+    ],
+    [
+     "shabushabu",
+     1
+    ]
    ],
    "budget": {
     "lo": 2000,
@@ -2812,6 +3058,7 @@
     "hodai"
    ],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 2000,
     "hi": 3000,
@@ -2870,6 +3117,12 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [
+    [
+     "pasta",
+     1
+    ]
+   ],
    "budget": {
     "lo": 2000,
     "hi": 3000,
@@ -2918,6 +3171,7 @@
     "kokyu"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -2962,6 +3216,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3002,6 +3257,7 @@
     "yasui"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3040,6 +3296,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 4500,
     "hi": 4500,
@@ -3099,6 +3356,7 @@
      "ko": "불에 그을린 곱창전골"
     }
    ],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3136,6 +3394,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3180,6 +3439,7 @@
     "nagame"
    ],
    "menu": [],
+   "dish": [],
    "budget": {
     "lo": 3000,
     "hi": 4000,
@@ -3223,6 +3483,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3248,6 +3509,12 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "pasta",
+     1
+    ]
+   ],
    "budget": {
     "lo": 2000,
     "hi": 7000,
@@ -3268,6 +3535,37 @@
    "id": "07e96290"
   },
   {
+   "slug": "一蘭-本社総本店-jp-fukuoka-hakata",
+   "name": "一蘭 本社総本店",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "ramen"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "hakata-ramen",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": "이치란 본사 총본점",
+   "again": true,
+   "id": "366dada8"
+  },
+  {
    "slug": "鉄板焼-天-hakata-jp-fukuoka-hakata",
    "name": "鉄板焼 天 HAKATA",
    "leaf": "places-dining",
@@ -3285,6 +3583,7 @@
     "kokyu"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3334,6 +3633,7 @@
     "kokyu"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3385,6 +3685,7 @@
      "ko": "창작 스시"
     }
    ],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3422,6 +3723,12 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [
+    [
+     "saba",
+     1
+    ]
+   ],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3461,6 +3768,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3488,6 +3796,7 @@
     "yasui"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3515,6 +3824,7 @@
     "hyakumeiten"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3543,6 +3853,7 @@
     "shinise"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3570,6 +3881,39 @@
    "id": "39a0f3f9"
   },
   {
+   "slug": "鉄板焼天神ホルモン-博多駅店-jp-fukuoka-hakata",
+   "name": "鉄板焼天神ホルモン 博多駅店",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "yakiniku",
+    "steak",
+    "teishoku"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "horumon",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": "텟판야키 덴진 호르몬 하카타역점",
+   "again": false,
+   "id": "2a26e093"
+  },
+  {
    "slug": "博多-畑中-jp-fukuoka-hakata",
    "name": "博多 畑中",
    "leaf": "places-dining",
@@ -3586,6 +3930,7 @@
     "ekichika"
    ],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": {
     "station": "博多駅",
@@ -3616,6 +3961,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3641,6 +3987,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3666,6 +4013,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3691,6 +4039,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3700,31 +4049,6 @@
    "read": "시로야 하카타역 지쿠시구치점",
    "again": false,
    "id": "0d182c08"
-  },
-  {
-   "slug": "一蘭-本社総本店-jp-fukuoka-hakata",
-   "name": "一蘭 本社総本店",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "ramen"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "이치란 본사 총본점",
-   "again": true,
-   "id": "366dada8"
   },
   {
    "slug": "牧のうどん-博多バスターミナル店-jp-fukuoka-hakata",
@@ -3741,6 +4065,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3766,6 +4091,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3791,6 +4117,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3816,6 +4143,7 @@
    "must": [],
    "labels": [],
    "menu": [],
+   "dish": [],
    "budget": null,
    "access": null,
    "hours": null,
@@ -3825,33 +4153,6 @@
    "read": "하카타 나다이 요시즈카 우나기야",
    "again": true,
    "id": "005ae2b4"
-  },
-  {
-   "slug": "鉄板焼天神ホルモン-博多駅店-jp-fukuoka-hakata",
-   "name": "鉄板焼天神ホルモン 博多駅店",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "yakiniku",
-    "steak",
-    "teishoku"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "텟판야키 덴진 호르몬 하카타역점",
-   "again": false,
-   "id": "2a26e093"
   }
  ]
 }

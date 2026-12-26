@@ -116,7 +116,7 @@
     const panel = $('.panel', machine), [bid, tid] = decodeURIComponent(location.hash.slice(1)).split('/');
     const start = () => press(panel, panel.dataset.first, { quiet: true }) || $$('.key[data-button]', panel).some((k) => press(panel, k.dataset.button, { quiet: true }));
     if (out.size) sift(panel);
-    if (!(bid && press(panel, bid, { quiet: true, ticket: tid }))) start();
+    if (!(bid && press(panel, bid, { quiet: true, ticket: tid }))) { start(); const no = WORDS.panel[bid]; if (no) light(`${no[1]}${josa(no[1], '은', '는')} 이 동네 답에 없어요`); }
     fold($('.tray', panel), true); // 처음에는 버튼이 보이게 식권을 아래에 펼쳐 두고, 버튼을 누르면 접혀서 화면 아래로 나온다
     if (tid && !wide()) setTimeout(() => goTo($('.tray', panel)), 60);
     addEventListener('hashchange', () => { const [b, t] = decodeURIComponent(location.hash.slice(1)).split('/'); if (b) press(panel, b, { quiet: true, ticket: t }); });
@@ -343,38 +343,75 @@
   const partOf = (two) => { let h = 7; for (const c of two) h = (h * 31 + c.codePointAt(0)) % 65521; return h % WORDS.parts; };
   const form = $('[data-find-form]');
   if (form) {
-    const box = $('.find', form), hits = $('[data-hits]'), rest = $('[data-all]'), parts = new Map();
-    const places = $$('[data-find]').map((a) => ({ ko: a.textContent, href: a.getAttribute('href'), hay: a.dataset.find.split('|').map(tidy) }));
-    let towns = null, timer, turn = 0;
+    const box = $('.find', form), hits = $('[data-hits]'), rest = $$('[data-all], [data-tip]'), parts = new Map();
+    const places = $$('[data-find]').map((a) => ({ ko: a.textContent, href: a.getAttribute('href'), i: Number(a.dataset.i), slug: a.getAttribute('href').split('/').at(-2), hay: a.dataset.find.split('|').map(tidy) }));
+    let towns = null, where = null, timer, turn = 0;
     const done = (ko) => ko && !/[\u3400-\u9fff々]/.test(ko); // 한자가 남은 읽기는 찾는 데만 쓰고 보이지는 않는다
     const group = (title, inner) => (inner ? `<h2>${title}</h2>${inner}` : '');
     const chips = (list) => (list.length ? `<p class="hit-chips">${list.map((x) => `<a class="chip" href="${esc(x.href)}">${esc(x.ko)}</a>`).join('')}</p>` : '');
+    /** 친 말에 맞는 음식 버튼과 음식 이름. 제 이름이 딱 맞는 것, 다른 이름이 맞는 것, 그 말로 시작하는 것, 그 말이 들어 있는 것 순이고 같으면 많이 나온 것 먼저 */
+    function foods(q) {
+      const fit = (w, i) => { const t = tidy(w); return !t ? 9 : t === q ? (i ? 1 : 0) : q.length < 2 ? 9 : t.startsWith(q) ? 2 : t.length > 1 && q.startsWith(t) && t.length / q.length > 0.5 ? 3 : t.includes(q) ? 4 : 9; };
+      return Object.entries(WORDS.panel).filter(([, p]) => p[5]).map(([id, p]) => [id, p, Math.min(...`${p[5]} ${id}`.split(' ').map(fit))]).filter((x) => x[2] < 9).sort((a, b) => a[2] - b[2] || b[1][6] - a[1][6]);
+    }
+    const PLAIN = /^(맛집|가게|추천|음식|음식점|전문점|밥집|식당)$/, KIND = [[PLAIN, 'places-dining', '식당', '집'], [/^(카페|찻집|커피숍)$/, 'places-cafes', '카페', '집'], [/^(목욕|목욕탕|온천|사우나)$/, 'places-bathhouses', '사우나·목욕탕', '곳']];
+    /** 동네와 음식을 함께 찾는다. 어느 동네의 답에 그 음식이 몇 집 나왔는지는 where.json 에 있다 */
+    async function together(words) {
+      const near1 = (p, w) => (p.hay[0] === w || p.hay[1] === w ? 0 : p.hay.includes(w) ? 1 : p.hay.some((h) => h.startsWith(w)) ? 2 : 9);
+      const town = (ws) => places.map((p) => ({ p, k: Math.min(near1(p, ws.join('')), ws.every((w) => near1(p, w) < 9) ? Math.min(...ws.map((w) => near1(p, w))) : 9) })).filter((x) => x.k < 9).sort((a, b) => a.k - b.k);
+      for (let cut = 1; cut < words.length; cut++) for (const [a, b] of [[words.slice(0, cut), words.slice(cut)], [words.slice(cut), words.slice(0, cut)]]) {
+        const ts = town(a); if (!ts.length) continue;
+        const more = b.filter((w) => !PLAIN.test(w)), kind = b.length === 1 || !more.length ? KIND.find(([re]) => re.test(b.at(-1))) : null, all = foods((more.length ? more : b).join('')), fs = all.filter((x) => x[2] === (all[0][2] || 0)).slice(0, 4);
+        if (!kind && !(fs.length && fs[0][2] < 4)) continue;
+        try { where ||= await load('/data/where.json', null, ''); } catch { return ''; }
+        const whole = kind ? where[`@${kind[1]}`].flatMap(([i, n, sub]) => { const t = ts.find((x) => x.p.i === i); return t ? [{ ko: `${t.p.ko} ${kind[2]} ${n}${kind[3]}`, k: t.k, n, href: `${base}/r/${t.p.slug}/${sub === 1 ? '' : `${sub}/`}` }] : []; }).sort((x, y) => x.k - y.k || y.n - x.n).slice(0, 8) : [];
+        const found = ts.flatMap((t) => fs.map(([id, p]) => { const hit = (where[id] || []).find((x) => x[0] === t.p.i); return hit && { ko: `${t.p.ko} ${p[1]} ${hit[1]}${p[3]}`, n: hit[1], k: t.k, href: hit[2] ? `${base}/r/${t.p.slug}/${hit[2] === 1 ? '' : `${hit[2]}/`}#${id}` : `${base}/d/${id}/#${t.p.slug}` }; })).filter(Boolean).sort((x, y) => x.k - y.k || y.n - x.n).slice(0, 12);
+        if (whole.length) return group('자판기', chips(whole)) + (found.length ? group('동네와 음식', chips(found)) : '');
+        const near = chips(ts.slice(0, 6).map((t) => t.p)) + chips(fs.map(([id, p]) => ({ ko: `${p[1]} ${num(p[6])}${p[3]}`, href: `${base}/d/${id}/` })));
+        if (found.length) return group('동네와 음식', chips(found)) + group('따로 보기', near);
+        const [t0, f0] = [ts[0].p.ko, fs[0][1][1]]; return `<p>${esc(t0)}${josa(t0, '을', '를')} 물은 답에는 ${esc(f0)}${josa(f0, '이', '가')} 나온 집이 없어요. 다른 동네에서 찾아보세요.</p>${near}`;
+      }
+      return '';
+    }
     async function shops(q, state) {
       const two = [...q].slice(0, 2).join(''), n = partOf(two);
       if (!parts.has(n)) parts.set(n, await load(`/data/find/${n}.json`, state, '가게 이름을'));
       towns ||= await load('/data/regions.json', null, '');
       return parts.get(n).filter((x) => tidy(x[1]).includes(q) || (x[5] && tidy(x[5]).includes(q)));
     }
-    async function find() {
-      const raw = box.value.trim(), q = tidy(raw), mine = ++turn;
-      hits.hidden = !q; rest.hidden = !!q; if (!q) { hits.innerHTML = ''; return; }
+    async function find(raw = box.value.trim()) {
+      const q = tidy(raw), mine = ++turn;
+      hits.hidden = !q; rest.forEach((x) => { x.hidden = !!q; }); if (!q) { hits.innerHTML = ''; return; }
       const words = raw.split(/\s+/).map(tidy).filter(Boolean);
+      if (words.length === 1 && !foods(q).some((x) => x[2] === 0)) { // '교토카페', '오사카규카츠'처럼 동네와 음식을 붙여 친 말
+        const p = places.filter((x) => q.startsWith(x.hay[0]) && q.length > x.hay[0].length).sort((a, b) => b.hay[0].length - a.hay[0].length)[0], more = p && q.slice(p.hay[0].length); // '도쿄역라멘'은 도쿄가 아니라 도쿄역
+        if (p && (KIND.some(([re]) => re.test(more)) || foods(more).some((x) => x[2] < 2))) return find(`${p.ko} ${more}`);
+      }
       // 동네: 이름이 딱 맞는 것, 그 말로 시작하는 것, 현 이름까지 들어 있는 것 순. "오사카 난바"처럼 띄어 친 말은 모두 들어 있어야 한다
       const rank = (p) => (p.hay.includes(q) ? 0 : p.hay.some((h) => h.startsWith(q)) ? 1 : 2);
       const at = places.filter((p) => p.hay.join(' ').includes(q) || words.every((w) => p.hay.some((h) => h.includes(w)))).sort((a, b) => rank(a) - rank(b)).slice(0, 24);
-      const dishes = Object.entries(WORDS.panel).filter(([, p]) => p[5] && (p[5].split(' ').some((w) => { const t = tidy(w); return t && (t === q || (q.length > 1 && (t.startsWith(q) || q.startsWith(t) && t.length > 1))); }))).map(([id, p]) => ({ ko: `${p[1]} ${num(p[6])}${p[3]}`, href: `${base}/d/${id}/` }));
+      const dishes = foods(q).slice(0, 10).map(([id, p]) => ({ ko: `${p[1]} ${num(p[6])}${p[3]}`, href: `${base}/d/${id}/` }));
+      if (words.length > 1 && !at.length) { // "후쿠오카 모츠나베"처럼 동네와 음식을 함께 친 말
+        const both = await together(words); if (mine !== turn) return;
+        if (both) { const own = foods(q).filter((x) => x[2] === 0).map(([id, p]) => ({ ko: `${p[1]} ${num(p[6])}${p[3]}`, href: `${base}/d/${id}/` })); hits.innerHTML = group('음식', chips(own)) + both; return; } // '하카타 라멘'은 그 자체로 음식 이름이기도 하다
+      }
+      const kind = KIND.find(([re]) => re.test(q)); let most = ''; // '맛집', '카페'만 친 말에는 그 집이 많이 나온 동네부터
+      if (kind) { try { where ||= await load('/data/where.json', null, ''); } catch { where = null; } if (mine !== turn) return; if (where) most = group(`${kind[2]}${josa(kind[2], '이', '가')} 많이 나온 동네`, chips(where[`@${kind[1]}`].map(([i, n, sub]) => { const p = places.find((x) => x.i === i); return { ko: `${p.ko} ${n}${kind[3]}`, n, href: `${base}/r/${p.slug}/${sub === 1 ? '' : `${sub}/`}` }; }).sort((a, b) => b.n - a.n).slice(0, 10))); }
       const known = q.length > 1 ? WORDS.known.find(([ko, ja]) => tidy(ko).includes(q) || tidy(ja).includes(q)) : null;
-      const top = group('동네', chips(at)) + group('음식', chips(dishes)) + (known ? `<p class="fine">${esc(known[0])}${josa(known[0], '은', '는')} 일본어로 물은 식당 답 ${num(WORDS.dining)}편 중 ${known[2]}편에 나와요. <a href="${base}/facts/#known">다른 이름도 보기</a></p>` : '');
+      const top = most + group('동네', chips(at)) + group('음식', chips(dishes)) + (known ? `<p class="fine">${esc(known[0])}${josa(known[0], '은', '는')} 일본어로 물은 식당 답 ${num(WORDS.dining)}편 중 ${known[2]}편에 나와요. <a href="${base}/facts/#known">다른 이름도 보기</a></p>` : '');
       hits.innerHTML = `${top}<p class="notice" data-shop-state hidden></p><div data-shops></div>`;
       if ([...q].length < 2) { if (!top) $('[data-shops]', hits).innerHTML = '<p>두 글자부터 가게 이름도 찾아요.</p>'; return; }
       let found; const state = $('[data-shop-state]', hits);
-      try { found = demo === 'empty' ? [] : await shops(q, state); } catch { if (mine === turn) $('[data-retry]', state)?.addEventListener('click', find); return; }
+      try { found = demo === 'empty' ? [] : await shops(q, state); } catch { if (mine === turn) $('[data-retry]', state)?.addEventListener('click', () => find()); return; }
       if (mine !== turn) return; // 그사이 글자를 더 쳤다
+      if (!found.length && !at.length && !dishes.length && !most) { // '우동 맛집'처럼 덧붙인 말은 떼고 한 번 더 찾는다
+        const bare = raw.replace(/\s*(맛집|추천|가게|전문점|밥집)$/, ''); if (bare && bare !== raw) return find(bare);
+      }
       const shown = found.sort((a, b) => b[4] - a[4]).slice(0, 40);
       $('[data-shops]', hits).innerHTML = shown.length ? group(`가게 ${found.length > 40 ? '40곳만 먼저' : `${found.length}곳`}`, `<ul class="rows">${shown.map(([id, name, i, tag, own, ko]) => { const [sub, kind] = WORDS.panel[tag], t = towns[i]; return `<li><a href="${base}${own ? `/shop/${id}/` : `/r/${t.s}/${sub}#${tag}/${id}`}"><b>${done(ko) ? esc(ko) : `<span lang="ja">${esc(name)}</span>`}</b>${done(ko) ? ` <span lang="ja">${esc(name)}</span>` : ''}<span>${esc(t.ko)}, ${esc(kind)}</span></a></li>`; }).join('')}</ul>`)
-        : at.length || dishes.length ? '' : `<p>‘${esc(raw)}’${josa(raw, '은', '는')} 동네에도 음식에도 가게에도 없어요. 한국에서 유명한 집이 일본어 답에는 안 나올 때가 많아요. 일본어 이름으로도 찾아보세요.</p>`;
+        : at.length || dishes.length || most ? '' : `<p>‘${esc(raw)}’에 맞는 동네, 음식, 가게가 없어요. 한국에서 유명한 집도 일본어 답에는 안 나올 때가 많아요. 일본어 이름으로도 찾아보세요.</p>`;
     }
-    box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(find, 180); });
+    box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => find(), 180); });
     form.addEventListener('submit', async (e) => { e.preventDefault(); clearTimeout(timer); await find(); const first = $('.hit-chips a, .rows a', hits); if (first && box.value.trim()) location.href = first.href; else box.focus(); });
     const asked = new URLSearchParams(location.search).get('q'); if (asked) { box.value = asked; find(); }
   }

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { BUTTONS, buttonsFor, PANELS } from '../src/dict/buttons.mjs';
 import { brandOf } from '../src/dict/brands.mjs';
+import { DISHES, dishesOf } from '../src/dict/dishes.mjs';
 import { kindOf } from '../src/dict/notshop.mjs';
 import { SCENES, AVOID, PEOPLE } from '../src/dict/phrases.mjs';
 import { makeYomi } from '../src/lib/yomi.mjs';
@@ -32,6 +33,23 @@ test('버튼: 음식이 분명한 낱말이 있으면 재료나 분위기 말로
 });
 test('버튼: 中華蕎麦는 라멘이고 메밀국수가 아니다', () => {
   const tags = buttonsFor(D, '中華蕎麦 花の家', said('行列のできる中華蕎麦の店で、つけ麺も人気です。')); assert.equal(tags[0], 'ramen'); assert.ok(!tags.includes('soba'));
+});
+test('버튼: 동네 이름이나 업종 표시에 든 글자로 고르지 않는다', () => {
+  const C = 'places-cafes', B = 'places-bathhouses', dining = (name, own = '落ち着いた店です。') => buttonsFor(D, name, said(own)), cafe = (own, name = '花の家') => buttonsFor(C, name, said(own));
+  for (const n of ['花の家 新横浜店', '花の家 海老名店', '花の家 上海', '北海道イタリアン 花の家']) assert.ok(!dining(n).includes('kaisen'), n);
+  assert.ok(dining('魚市場食堂 花の家').includes('kaisen'));
+  assert.ok(!dining('花の家酒家').includes('izakaya')); assert.ok(!dining('PIZZERIA BAR 花の家').includes('izakaya')); assert.ok(dining('酒と肴 花の家').includes('izakaya'));
+  assert.ok(!dining('花の家', 'ホテル出身のシェフが、まるでホテルのような空間で迎えます。').includes('hotel'));
+  assert.ok(!cafe('花の家（カフェ・喫茶、京都駅徒歩3分）ラテが人気です。').includes('kissa')); assert.ok(!cafe('コーヒーショップ・喫茶店').includes('kissa')); assert.ok(cafe('昔ながらの喫茶店です。').includes('kissa'));
+  assert.ok(!cafe('エスプレッソ・ディー・ワークスの店舗です。').includes('dengen')); assert.ok(!cafe('駅前の店です。', '花の家 たまプラーザ テラス店').includes('terrace'));
+  assert.ok(!buttonsFor(B, '花の湯', said('地下水かけ流しの水風呂があります。')).includes('onsen')); assert.ok(buttonsFor(B, '花の湯', said('源泉かけ流しの湯です。')).includes('onsen'));
+});
+test('음식 이름: 다른 낱말에 묻힌 글자는 음식으로 세지 않는다', () => {
+  const ids = (own, name = '花の家', leaf = D) => dishesOf(leaf, name, said(own)).map((x) => x[0]);
+  assert.deepEqual(ids('カジュアルかつおしゃれな空間です。'), []); assert.deepEqual(ids('鰹のたたきが名物です。'), ['katsuo']);
+  assert.deepEqual(ids('スプリングロールとハイクラスな空間。'), []); assert.deepEqual(ids('', 'サバティーニ'), []); assert.deepEqual(ids('大ぶりのサバ定食です。'), ['saba']);
+  assert.deepEqual(ids('ミルクレープが看板です。'), []); assert.deepEqual(ids('隠れ家系の店です。'), []); assert.deepEqual(ids('家系ラーメンの店です。'), ['iekei']);
+  assert.equal(new Set([...BUTTONS, ...DISHES].map((b) => b.id)).size, BUTTONS.length + DISHES.length, '버튼과 음식 이름의 번호가 겹치지 않는다');
 });
 test('버튼: 널리 알려진 체인은 답에 음식 말이 없어도 이름으로 안다', () => {
   assert.equal(brandOf('一蘭 新宿中央東口店'), 'ramen'); assert.equal(buttonsFor(D, '一蘭 新宿中央東口店', said(''))[0], 'ramen');

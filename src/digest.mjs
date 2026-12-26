@@ -11,7 +11,9 @@ import { SILENT, SPOKEN, MUST, SEX, labelsFor, mustFor, wordFor, saidBy, whoOf }
 import { kindOf } from './dict/notshop.mjs';
 import { glossOf } from './dict/glossary.mjs';
 import { menuKo } from './dict/menu.mjs';
+import { dishesOf } from './dict/dishes.mjs';
 import { KNOWN } from './dict/known.mjs';
+import { prefOf } from './dict/pref.mjs';
 import { makeYomi } from './lib/yomi.mjs';
 import { rubyOf } from './lib/ruby.mjs';
 import { readKanji } from './lib/names.mjs';
@@ -45,7 +47,7 @@ export function mentionedIn(responses) {
 }
 
 /** 답에 이름만 나온 집: 값도 길도 메뉴도 따올 문장도 없다 */
-export const isBare = (t) => !(t.budget || t.access || t.hours || t.differ || t.closed || t.menu.length || t.labels.length || t.must.length || t.quotes.length);
+export const isBare = (t) => !(t.budget || t.access || t.hours || t.differ || t.closed || t.menu.length || t.dish.some((d) => d[1]) || t.labels.length || t.must.length || t.quotes.length);
 
 /** 한 질문의 답들을 가게별 식권으로. place 는 그 동네를 부르는 일본어 이름들, firmOf 는 AI 를 만든 회사 */
 function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
@@ -80,6 +82,7 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
     t.labels = labelsFor(all).filter((l) => !(l === 'yoyaku' && t.must.includes('booking')));
     // 풀리지 않은 「○○珈琲」「○○鮨」는 메뉴가 아니라 가게 이름일 때가 많아 뺀다
     t.menu = leaf === 'places-bathhouses' ? [] : menuOf(all, t.name, names).map((ja) => ({ ja, ko: menuKo(ja) })).filter((m) => m.ko || !/珈琲|コーヒー|鮨|寿司|すし|屋/.test(m.ja));
+    t.dish = dishesOf(leaf, t.name, t.said); // 답에서 이 집을 말한 대목에 나온 음식(목욕은 시설) 이름과 그렇게 말한 답의 수
     t.budget = budgetOf(all);
     if (leaf === 'places-dining' && t.budget && t.budget.hi < 500) t.budget = null; // 한 접시나 한 잔의 값이지 한 끼 값이 아니다
     if (leaf === 'places-dining') { const meals = t.said.map((s) => mealsOf(s.own)).find(Boolean); if (meals) t.meals = meals; }
@@ -202,6 +205,9 @@ async function main() {
   const nation = {};
   const leafTotal = {};
   for (const t of all) { leafTotal[t.leaf] = (leafTotal[t.leaf] || 0) + 1; for (const b of t.tags) nation[b] = (nation[b] || 0) + 1; }
+  // 음식 이름별 식권 수. 식당, 카페, 목욕을 따로 센다
+  const dishAll = Object.fromEntries(LEAVES.map((leaf) => [leaf, {}]));
+  for (const t of all) for (const [id] of t.dish) dishAll[t.leaf][id] = (dishAll[t.leaf][id] || 0) + 1;
   const regionsOut = [];
   await rm(path.join(DATA, 'r'), { recursive: true, force: true });
   await mkdir(path.join(DATA, 'r'), { recursive: true });
@@ -216,13 +222,19 @@ async function main() {
       const c = {};
       for (const t of mine) for (const b of t.tags) c[b] = (c[b] || 0) + 1;
       // 두드러짐: 이 동네에서 그 버튼이 차지하는 몫 ÷ 전국에서 차지하는 몫
-      buttons[leaf] = Object.entries(c).map(([b, k]) => [b, k, Number(((k / mine.length) / (nation[b] / leafTotal[leaf])).toFixed(2))])
+      const lift = (k, whole) => Number(((k / mine.length) / (whole / leafTotal[leaf])).toFixed(2));
+      // 한 동네에 몰린 음식: 세 집 이상이고 전국 식권의 15% 이상이 이 동네에서 나온 것. 마쓰야마의 도미밥처럼 그 동네 자판기에서만 버튼이 된다
+      const d = {}; for (const t of mine) for (const [id] of t.dish) d[id] = (d[id] || 0) + 1;
+      const local = leaf === 'places-bathhouses' ? [] : Object.entries(d).filter(([id, k]) => k >= 3 && k / dishAll[leaf][id] >= 0.15).map(([id, k]) => [id, k, lift(k, dishAll[leaf][id])]);
+      for (const t of mine) t.tags = [...t.tags, ...t.dish.map((x) => x[0]).filter((id) => local.some((x) => x[0] === id))];
+      buttons[leaf] = [...Object.entries(c).map(([b, k]) => [b, k, lift(k, nation[b])]), ...local]
         .sort((a, b) => (b[0].startsWith('sonota') ? -1 : 0) - (a[0].startsWith('sonota') ? -1 : 0) || b[1] - a[1] || b[2] - a[2]);
     }
-    // 가장 두드러진 버튼: 가게가 셋 이상이고 몫이 전국의 두 배를 넘는 것 가운데 배수가 가장 큰 것
-    const stand = Object.entries(buttons).flatMap(([leaf, list]) => list.filter((b) => b[1] >= 3 && b[2] >= 2 && !b[0].startsWith('sonota')).map((b) => ({ leaf, id: b[0], shops: b[1], lift: b[2] }))).sort((a, b) => b.lift - a.lift);
+    // 가장 두드러진 버튼: 가게가 셋 이상이고 몫이 전국의 두 배를 넘는 것 가운데 하나. 배수만 보면 드문 음식일수록 커지고 장수만 보면 어디나 있는 음식이 이겨서, 장수에 배수의 로그를 곱해 견준다(말뭉치에서 어느 글에 유난히 많은 낱말을 고르는 셈). 질문(식당, 카페, 목욕)마다 하나씩
+    const weight = (x) => x.shops * Math.log(x.lift);
+    const stand = Object.entries(buttons).flatMap(([leaf, list]) => list.filter((b) => b[1] >= 3 && b[2] >= 2 && !b[0].startsWith('sonota')).map((b) => ({ leaf, id: b[0], shops: b[1], lift: b[2] }))).sort((a, b) => weight(b) - weight(a)).filter((x, i, a) => a.findIndex((y) => y.leaf === x.leaf) === i);
     const parent = cur.regions.find((r) => r.id === meta.parent_id);
-    const rec = { slug, name_ko: meta.name_ko, name_ja: meta.name_ja || meta.name_en, name_en: meta.name_en, level: meta.level, parent: parent?.slug || null, count, standout: stand.slice(0, 3) };
+    const rec = { slug, name_ko: meta.name_ko, name_ja: meta.name_ja || meta.name_en, name_en: meta.name_en, level: meta.level, parent: parent?.slug || null, count, standout: stand };
     regionsOut.push(rec);
     await writeFile(path.join(DATA, 'r', `${slug}.json`), JSON.stringify({ ...rec, week: source.week, questions: R.questions, buttons, shops: R.shops.map(({ best, eid, said, ...t }) => ({ ...t, quotes: t.n >= 2 ? t.quotes : t.quotes.slice(0, 1) })) }));
   }
@@ -253,9 +265,16 @@ async function main() {
     facts.agree[leaf] = { shops: mine.length, dist, four: mine.filter((t) => t.n >= 4).length, one: mine.filter((t) => t.n === 1).length, top };
   }
   // 3. 동네마다 두드러진 버튼
-  facts.standout = regionsOut.filter((r) => r.standout.length).map((r) => ({ region: r.slug, ...r.standout[0], of: r.count[r.standout[0].leaf] })).sort((a, b) => b.lift - a.lift).slice(0, 60);
+  facts.standout = regionsOut.filter((r) => r.standout.length).map((r) => ({ region: r.slug, ...r.standout[0], of: r.count[r.standout[0].leaf] })).sort((a, b) => b.shops * Math.log(b.lift) - a.shops * Math.log(a.lift)).slice(0, 60);
   // 4. 전국 버튼별 가게 수
   facts.nation = Object.fromEntries(LEAVES.map((leaf) => [leaf, { shops: leafTotal[leaf] || 0, buttons: BUTTONS.filter((b) => b.leaf === leaf && nation[b.id]).map((b) => [b.id, nation[b.id]]).sort((a, b) => b[1] - a[1]) }]));
+  facts.dish = Object.fromEntries(LEAVES.map((leaf) => [leaf, Object.entries(dishAll[leaf]).sort((a, b) => b[1] - a[1])]));
+  // 한 고장에 몰린 음식: 식당과 카페 식권 다섯 장 이상에 나온 음식의 절반 이상이 한 현에 있는 것. 도쿄처럼 식권이 원래 많은 곳은 그만큼 더 몰려 있어야(다섯 배) 넣는다
+  const spread = {}, prefAll = {}; let foodAll = 0;
+  for (const t of all) if (t.leaf !== 'places-bathhouses') { const [, pref] = prefOf(t.region); prefAll[pref] = (prefAll[pref] || 0) + 1; foodAll++; }
+  for (const t of all) if (t.leaf !== 'places-bathhouses') for (const [id] of t.dish) { const [, pref] = prefOf(t.region), x = (spread[id] ||= { all: 0, by: {} }); x.all++; (x.by[pref] ||= []).push(t.region); }
+  facts.origin = Object.entries(spread).filter(([, x]) => x.all >= 5).map(([id, x]) => { const [pref, at] = Object.entries(x.by).sort((a, b) => b[1].length - a[1].length)[0]; const c = {}; for (const r of at) c[r] = (c[r] || 0) + 1; return { id, all: x.all, pref, n: at.length, regions: Object.entries(c).sort((a, b) => b[1] - a[1]).map((r) => r[0]) }; }).filter((x) => x.n / x.all >= 0.5 && x.n / x.all >= 5 * (prefAll[x.pref] / foodAll)).sort((a, b) => b.n / b.all - a.n / a.all || b.n - a.n);
+  facts.originOf = Object.values(spread).filter((x) => x.all >= 5).length;
   // 5. 지난 판에서 이번 판으로
   if (prev.qs.length) {
     // 측정하는 AI 가 판마다 달라지므로 두 번 다 답한 AI 의 답끼리만 견준다. 날짜는 측정을 마친 날(일본 시각)
