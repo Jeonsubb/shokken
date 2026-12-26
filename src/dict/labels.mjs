@@ -60,10 +60,12 @@ export const SEX = ['men', 'mensister', 'ladiesday', 'byday', 'menpublic', 'mixe
 export const WHO = {
   together: { ko: '남녀가 함께 쓰는 자리가 있다고 해요', re: /男女(?:一緒(?!に?は)|混浴|共用|兼用|同室|で(?:一緒|利用(?!できる(?:曜日|日|時間|エリア))|入))|混浴(?:も?可|OK|貸切|サウナ|の?大衆)|男女とも(?:に)?利用できる(?:個室|貸切)|カップル(?:で|も|の)?(?:利用|OK|可)/ },
   apart: { ko: '남녀 자리가 따로 있다고 해요', re: /男女別|男湯|女湯|男女(?:それぞれ|入れ?替|日替|週替)|女性(?:専用|用|側|向け)?(?:の)?(?:エリア|フロア|サウナ|浴[場室]|大浴場|スパ|岩盤浴|ルーム|施設)|男性(?:用|側)/ },
+  // 두 말이 다 있는 곳. 층은 남녀가 따로 쓰고 사우나 하나는 함께 쓰는 식이다
+  seats: { ko: '남녀 자리가 따로 있고, 함께 쓰는 자리도 있다고 해요' },
   // 함께 쓰는지 따로 쓰는지는 말하지 않고 여성도 들어간다고만 한 곳
   both: { ko: '남녀 모두 들어갈 수 있다고 해요', re: /男女(?:とも|問わず|利用(?:でき(?!る(?:曜日|日|時間|エリア))|可|OK))|女性(?:も|に(?:も)?|一人でも|ひとりでも)(?:安心|利用|入りやす|使いやす|行きやす|人気|おすすめ|嬉し|うれし|優し|やさし|楽し)|カップル|夫婦|女子会/ },
 };
-export const whoOf = (texts) => { const t = [].concat(texts).filter(Boolean).join('\n'); return WHO.together.re.test(t) ? 'together' : WHO.apart.re.test(t) ? 'apart' : WHO.both.re.test(t) ? 'both' : null; };
+export const whoOf = (texts) => { const t = [].concat(texts).filter(Boolean).join('\n'); const mix = WHO.together.re.test(t), split = WHO.apart.re.test(t); return mix && split ? 'seats' : mix ? 'together' : split ? 'apart' : WHO.both.re.test(t) ? 'both' : null; };
 /** 묶음 제목에 걸린 문 앞 조건: "### 1. サウナーの聖地（男性専用）" 아래 적힌 곳은 모두 남성 전용이다. "男性専用など", "宿泊・男性専用サウナ"처럼 일부만 그렇다는 제목은 쓰지 않는다 */
 export const fromSection = (h = '') => [/(?<!・)(?:男性専用|男性限定)(?!(?:・[^）)】]*)?(?:など|や))/.test(h) && !/女性|男女/.test(h) && '男性専用。', /男女利用可/.test(h) && '男女利用可。', /[（(・](?:要予約|予約必須|完全予約制)[）)]/.test(h) && '要予約。'].filter(Boolean).join('');
 /** 남성 전용이라고 못 박지는 않아도 남자들이 가는 곳임을 비친 말. 이런 말이 있는 답은 "말해 주지 않은 답"으로 세지 않는다 */

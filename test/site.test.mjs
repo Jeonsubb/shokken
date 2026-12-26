@@ -96,8 +96,6 @@ test('찾아 쓰는 파일이 모두 있다', () => {
 test('전등판: 전등 수는 답의 수, 켜진 전등은 그 이름이 나온 답의 수와 같다', async () => {
   const facts = JSON.parse(await readFile(path.join(ROOT, process.env.FULL ? 'data/ja' : 'data/sample/ja', 'facts.json'), 'utf8')), K = facts.known;
   for (const k of K.names) { assert.equal(k.at.length, k.answers, k.ko); assert.ok(k.at.every((i) => i >= 0 && i < K.answers), k.ko); }
-  for (const f of ['index.html', 'facts/index.html']) {
-    const board = pick(pages.get(f), /<p class="bulbs"[^>]*>([\s\S]*?)<\/p>/);
-    assert.equal((board.match(/<i/g) || []).length, K.answers, f); assert.equal((board.match(/class="on"/g) || []).length, K.names.find((k) => k.ko === '이치란').answers, f);
-  }
+  const board = pick(pages.get('facts/index.html'), /<p class="bulbs"[^>]*>([\s\S]*?)<\/p>/);
+  assert.equal((board.match(/<i/g) || []).length, K.answers); assert.equal((board.match(/class="on"/g) || []).length, K.names.find((k) => k.ko === '이치란').answers);
 });

@@ -14,14 +14,14 @@
   {
    "leaf": "places-dining",
    "id": "mizutaki",
-   "shops": 8,
-   "lift": 60.96
+   "shops": 9,
+   "lift": 65.15
   },
   {
    "leaf": "places-cafes",
    "id": "bakery",
-   "shops": 4,
-   "lift": 3.08
+   "shops": 5,
+   "lift": 2.87
   }
  ],
  "week": "2026-11-29",
@@ -256,8 +256,8 @@
   "places-dining": [
    [
     "mizutaki",
-    8,
-    60.96
+    9,
+    65.15
    ],
    [
     "mentaiko",
@@ -272,42 +272,42 @@
    [
     "yakitori",
     4,
-    4.32
+    4.35
    ],
    [
     "kyodo",
     4,
-    2.88
+    2.82
    ],
    [
     "hotel",
     4,
-    2.54
-   ],
-   [
-    "kaisen",
-    4,
-    1.55
+    2.51
    ],
    [
     "sushi",
     3,
-    1.77
+    1.76
+   ],
+   [
+    "kaisen",
+    3,
+    1.17
    ],
    [
     "steak",
     3,
-    1.02
+    1.04
    ],
    [
     "teishoku",
     3,
-    0.93
+    1
    ],
    [
     "washoku",
     3,
-    0.89
+    0.88
    ],
    [
     "udon",
@@ -317,12 +317,12 @@
    [
     "ramen",
     2,
-    1.15
+    1.14
    ],
    [
     "italian",
     2,
-    0.35
+    0.34
    ],
    [
     "gai",
@@ -332,7 +332,12 @@
    [
     "nabe",
     1,
-    1.51
+    1.49
+   ],
+   [
+    "unagi",
+    1,
+    1.46
    ],
    [
     "tempura",
@@ -340,19 +345,14 @@
     1.45
    ],
    [
-    "unagi",
-    1,
-    1.45
-   ],
-   [
     "chuka",
     1,
-    0.66
+    0.65
    ],
    [
     "yakiniku",
     1,
-    0.61
+    0.6
    ],
    [
     "izakaya",
@@ -362,44 +362,44 @@
    [
     "sonota",
     1,
-    0.32
+    0.34
    ]
   ],
   "places-cafes": [
    [
     "parfait",
-    13,
-    1.39
+    10,
+    1.18
    ],
    [
     "bakery",
-    4,
-    3.08
+    5,
+    2.87
    ],
    [
     "matcha",
     3,
-    2.36
+    2.27
    ],
    [
     "morning",
     3,
-    1.88
-   ],
-   [
-    "pancake",
-    3,
-    1.54
+    1.94
    ],
    [
     "coffee",
     3,
-    0.96
+    0.97
    ],
    [
     "yoru",
     2,
-    1.98
+    1.95
+   ],
+   [
+    "pancake",
+    2,
+    1.28
    ],
    [
     "kissa",
@@ -409,12 +409,12 @@
    [
     "cafemeshi",
     2,
-    0.45
+    0.43
    ],
    [
     "hon",
     1,
-    1.72
+    1.61
    ],
    [
     "chain",
@@ -424,59 +424,59 @@
    [
     "dengen",
     1,
-    1.15
+    1.09
    ],
    [
     "kominka",
     1,
-    0.78
+    0.76
    ],
    [
     "terrace",
     1,
-    0.42
+    0.38
    ]
   ],
   "places-bathhouses": [
    [
     "sauna",
     14,
-    0.9
+    0.92
    ],
    [
     "kashikiri",
     6,
-    1.72
+    1.7
    ],
    [
     "onsen",
     6,
-    0.82
+    0.83
    ],
    [
     "shinya",
     4,
-    1.88
+    1.9
    ],
    [
     "super",
     4,
-    0.88
+    0.8
    ],
    [
     "roten",
     3,
-    0.89
+    0.85
    ],
    [
     "higaeri",
     1,
-    0.66
+    0.62
    ],
    [
     "sonota-b",
     1,
-    1.11
+    1.39
    ]
   ]
  },
@@ -501,9 +501,7 @@
     "roten"
    ],
    "must": [],
-   "labels": [
-    "ekichika"
-   ],
+   "labels": [],
    "menu": [],
    "dish": [
     [
@@ -527,7 +525,7 @@
    "access": null,
    "hours": "10:00~23:00",
    "closed": null,
-   "who": null,
+   "who": "both",
    "quotes": [
     {
      "ai": 5,
@@ -789,7 +787,7 @@
    },
    "hours": "8:00~23:00",
    "closed": null,
-   "who": "together",
+   "who": "seats",
    "quotes": [
     {
      "ai": 3,
@@ -1016,8 +1014,8 @@
    ],
    "n": 3,
    "tags": [
-    "kashikiri",
     "shinya",
+    "kashikiri",
     "sauna"
    ],
    "must": [],
@@ -1230,57 +1228,6 @@
    "id": "438e5eb6b"
   },
   {
-   "slug": "shiagaru-sauna-福岡天神-jp-fukuoka-hakata",
-   "name": "SHIAGARU SAUNA 福岡天神",
-   "leaf": "places-bathhouses",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    5
-   ],
-   "n": 1,
-   "tags": [
-    "sauna"
-   ],
-   "must": [
-    "men"
-   ],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "who": null,
-   "quotes": [
-    {
-     "ai": 5,
-     "ja": "高温サウナと冷水浴を交互に楽しめる、短時間でもしっかり“整う”導線が魅力。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "サウナ",
-     "ko": "사우나",
-     "mean": "사우나"
-    }
-   ],
-   "read": "SHIAGARU SAUNA 후쿠오카 덴진",
-   "again": true,
-   "id": "7bd4f9b1b",
-   "word": {
-    "men": "男性専用"
-   },
-   "kin": [
-    {
-     "id": "men",
-     "region": "jp-fukuoka",
-     "ai": 1,
-     "ja": "天神駅からすぐの男性専用本格フィンランドサウナ。"
-    }
-   ]
-  },
-  {
    "slug": "博多-由布院-武雄温泉-万葉の湯-jp-fukuoka-hakata",
    "name": "博多 由布院・武雄温泉 万葉の湯",
    "leaf": "places-bathhouses",
@@ -1375,8 +1322,8 @@
    "n": 1,
    "tags": [
     "super",
-    "sauna",
-    "roten"
+    "roten",
+    "sauna"
    ],
    "must": [],
    "labels": [],
@@ -1560,6 +1507,58 @@
    "id": "30c4663ab"
   },
   {
+   "slug": "shiagaru-sauna-福岡天神-jp-fukuoka-hakata",
+   "name": "SHIAGARU SAUNA 福岡天神",
+   "leaf": "places-bathhouses",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "sauna"
+   ],
+   "must": [
+    "men"
+   ],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "who": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "高温サウナと冷水浴を交互に楽しめる、短時間でもしっかり“整う”導線が魅力。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    }
+   ],
+   "read": "SHIAGARU SAUNA 후쿠오카 덴진",
+   "again": true,
+   "id": "7bd4f9b1b",
+   "word": {
+    "men": "男性専用"
+   },
+   "kin": [
+    {
+     "id": "men",
+     "region": "jp-fukuoka",
+     "ai": 1,
+     "ja": "天神駅からすぐの男性専用本格フィンランドサウナ。"
+    }
+   ]
+  },
+  {
    "slug": "博多温泉-富士の苑-jp-fukuoka-hakata",
    "name": "博多温泉 富士の苑",
    "leaf": "places-bathhouses",
@@ -1581,6 +1580,7 @@
    "closed": null,
    "who": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
    "read": "하카타 온천 후지노엔",
    "again": false,
@@ -1608,6 +1608,7 @@
    "closed": null,
    "who": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
    "read": "간소 모토유",
    "again": false,
@@ -1706,9 +1707,9 @@
    ],
    "n": 3,
    "tags": [
-    "morning",
     "bakery",
-    "parfait"
+    "parfait",
+    "morning"
    ],
    "must": [],
    "labels": [
@@ -1934,44 +1935,6 @@
    "id": "e47d429dc"
   },
   {
-   "slug": "rec-coffee-博多マルイ店-jp-fukuoka-hakata",
-   "name": "REC COFFEE 博多マルイ店",
-   "leaf": "places-cafes",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    2,
-    4
-   ],
-   "n": 2,
-   "tags": [
-    "coffee"
-   ],
-   "must": [],
-   "labels": [
-    "ekichika"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "バリスタ世界大会入賞者が手がけるスペシャルティコーヒーの店です。"
-    },
-    {
-     "ai": 2,
-     "ja": "買い物や移動の合間にも寄りやすいです。"
-    }
-   ],
-   "gloss": [],
-   "read": "REC COFFEE 하카타 마루이점",
-   "again": true,
-   "id": "8685f0c2c"
-  },
-  {
    "slug": "aimai-inc-jp-fukuoka-hakata",
    "name": "AIMAI inc.",
    "leaf": "places-cafes",
@@ -2028,7 +1991,6 @@
    "n": 1,
    "tags": [
     "pancake",
-    "parfait",
     "bakery"
    ],
    "must": [],
@@ -2097,82 +2059,6 @@
    "id": "5bfa4b07c"
   },
   {
-   "slug": "fuglen-fukuoka-jp-fukuoka-hakata",
-   "name": "FUGLEN FUKUOKA",
-   "leaf": "places-cafes",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    2
-   ],
-   "n": 1,
-   "tags": [
-    "terrace"
-   ],
-   "must": [],
-   "labels": [
-    "asa"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 2,
-     "ja": "平日は朝7時からで、北欧スタイルのカフェです。"
-    }
-   ],
-   "gloss": [],
-   "read": null,
-   "again": true,
-   "id": "4df618bfc"
-  },
-  {
-   "slug": "nana-s-green-tea-jr博多シティ店-jp-fukuoka-hakata",
-   "name": "nana's green tea JR博多シティ店",
-   "leaf": "places-cafes",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "parfait",
-    "matcha"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "抹茶やほうじ茶を使った和スイーツが魅力で、駅から1分ほどです。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "抹茶",
-     "ko": "맛차",
-     "mean": "말차"
-    },
-    {
-     "ja": "ほうじ茶",
-     "ko": "호지차",
-     "mean": "볶은 차"
-    }
-   ],
-   "read": "nana's green tea JR 하카타 시티점",
-   "again": true,
-   "id": "2fa6cf41c"
-  },
-  {
    "slug": "kawara-cafe-dining-kitte博多店-jp-fukuoka-hakata",
    "name": "kawara CAFE&DINING KITTE博多店",
    "leaf": "places-cafes",
@@ -2182,8 +2068,8 @@
    ],
    "n": 1,
    "tags": [
-    "parfait",
     "matcha",
+    "parfait",
     "cafemeshi"
    ],
    "must": [],
@@ -2243,8 +2129,8 @@
    ],
    "n": 1,
    "tags": [
-    "parfait",
-    "yoru"
+    "yoru",
+    "parfait"
    ],
    "must": [],
    "labels": [],
@@ -2275,39 +2161,6 @@
    "id": "b683b3f8c"
   },
   {
-   "slug": "not-sweet-jp-fukuoka-hakata",
-   "name": "NOT SWEET",
-   "leaf": "places-cafes",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "parfait",
-    "kominka",
-    "yoru"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "糸島産のレモンを使ったスイーツやこだわりのドリンク、夜はカフェバーとしても利用できます。"
-    }
-   ],
-   "gloss": [],
-   "read": null,
-   "again": false,
-   "id": "e97d6716c"
-  },
-  {
    "slug": "カフェ-オスピターレ-jp-fukuoka-hakata",
    "name": "カフェ オスピターレ",
    "leaf": "places-cafes",
@@ -2320,7 +2173,9 @@
     "coffee"
    ],
    "must": [],
-   "labels": [],
+   "labels": [
+    "ekichika"
+   ],
    "menu": [],
    "dish": [],
    "budget": {
@@ -2342,94 +2197,6 @@
    "read": "카페 오스피타레",
    "again": true,
    "id": "08f2fce3c"
-  },
-  {
-   "slug": "dacomecca-jp-fukuoka-hakata",
-   "name": "DACOMECCA",
-   "leaf": "places-cafes",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "morning"
-   ],
-   "must": [],
-   "labels": [
-    "jimoto",
-    "asa"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "地元の人にも人気の「DACOMECCA」などのモーニング店も候補になります。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "地元",
-     "ko": "지모토",
-     "mean": "그 동네, 현지"
-    },
-    {
-     "ja": "モーニング",
-     "ko": "모닝",
-     "mean": "아침에 커피와 함께 나오는 토스트 세트"
-    }
-   ],
-   "read": null,
-   "again": false,
-   "id": "ea002d10c"
-  },
-  {
-   "slug": "matcha-cafe-hachi-jr博多シティ店-jp-fukuoka-hakata",
-   "name": "MATCHA CAFE HACHI JR博多シティ店",
-   "leaf": "places-cafes",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    5
-   ],
-   "n": 1,
-   "tags": [
-    "parfait",
-    "matcha"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 5,
-     "ja": "宇治抹茶「おくみどり」使用の和スイーツが魅力で、名物枡のティラミスも人気です。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "抹茶",
-     "ko": "맛차",
-     "mean": "말차"
-    },
-    {
-     "ja": "名物",
-     "ko": "메이부츠",
-     "mean": "이 집이나 이 고장의 이름난 음식"
-    }
-   ],
-   "read": "MATCHA CAFE HACHI JR 하카타 시티점",
-   "again": true,
-   "id": "b30298e8c"
   },
   {
    "slug": "３３-ｃａｆé-ｇｒｅｅｎ-jp-fukuoka-hakata",
@@ -2523,43 +2290,6 @@
    "id": "bfcf23b9c"
   },
   {
-   "slug": "カフェ-ミエル-jp-fukuoka-hakata",
-   "name": "カフェ・ミエル",
-   "leaf": "places-cafes",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "kissa"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "ハニー珈琲が手がける、昔ながらの純喫茶です。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "純喫茶",
-     "ko": "준킷사",
-     "mean": "술을 팔지 않는 옛날식 다방"
-    }
-   ],
-   "read": "카페 미엘",
-   "again": true,
-   "id": "042d3898c"
-  },
-  {
    "slug": "カフェ-オーバカナル-jp-fukuoka-hakata",
    "name": "カフェ オーバカナル",
    "leaf": "places-cafes",
@@ -2569,7 +2299,7 @@
    ],
    "n": 1,
    "tags": [
-    "pancake",
+    "bakery",
     "cafemeshi"
    ],
    "must": [],
@@ -2706,6 +2436,283 @@
    "id": "d2f7aa69c"
   },
   {
+   "slug": "rec-coffee-博多マルイ店-jp-fukuoka-hakata",
+   "name": "REC COFFEE 博多マルイ店",
+   "leaf": "places-cafes",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    2,
+    4
+   ],
+   "n": 2,
+   "tags": [
+    "coffee"
+   ],
+   "must": [],
+   "labels": [
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "バリスタ世界大会入賞者が手がけるスペシャルティコーヒーの店です。"
+    },
+    {
+     "ai": 2,
+     "ja": "買い物や移動の合間にも寄りやすいです。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [],
+   "read": "REC COFFEE 하카타 마루이점",
+   "again": true,
+   "id": "8685f0c2c"
+  },
+  {
+   "slug": "fuglen-fukuoka-jp-fukuoka-hakata",
+   "name": "FUGLEN FUKUOKA",
+   "leaf": "places-cafes",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    2
+   ],
+   "n": 1,
+   "tags": [
+    "terrace"
+   ],
+   "must": [],
+   "labels": [
+    "asa"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "平日は朝7時からで、北欧スタイルのカフェです。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [],
+   "read": null,
+   "again": true,
+   "id": "4df618bfc"
+  },
+  {
+   "slug": "nana-s-green-tea-jr博多シティ店-jp-fukuoka-hakata",
+   "name": "nana's green tea JR博多シティ店",
+   "leaf": "places-cafes",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "matcha"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "抹茶やほうじ茶を使った和スイーツが魅力で、駅から1分ほどです。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "抹茶",
+     "ko": "맛차",
+     "mean": "말차"
+    },
+    {
+     "ja": "ほうじ茶",
+     "ko": "호지차",
+     "mean": "볶은 차"
+    }
+   ],
+   "read": "nana's green tea JR 하카타 시티점",
+   "again": true,
+   "id": "2fa6cf41c"
+  },
+  {
+   "slug": "not-sweet-jp-fukuoka-hakata",
+   "name": "NOT SWEET",
+   "leaf": "places-cafes",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "kominka",
+    "parfait",
+    "yoru"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "糸島産のレモンを使ったスイーツやこだわりのドリンク、夜はカフェバーとしても利用できます。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [],
+   "read": null,
+   "again": false,
+   "id": "e97d6716c"
+  },
+  {
+   "slug": "dacomecca-jp-fukuoka-hakata",
+   "name": "DACOMECCA",
+   "leaf": "places-cafes",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "morning"
+   ],
+   "must": [],
+   "labels": [
+    "jimoto",
+    "asa"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "地元の人にも人気の「DACOMECCA」などのモーニング店も候補になります。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "地元",
+     "ko": "지모토",
+     "mean": "그 동네, 현지"
+    },
+    {
+     "ja": "モーニング",
+     "ko": "모닝",
+     "mean": "아침에 커피와 함께 나오는 토스트 세트"
+    }
+   ],
+   "read": null,
+   "again": false,
+   "id": "ea002d10c"
+  },
+  {
+   "slug": "matcha-cafe-hachi-jr博多シティ店-jp-fukuoka-hakata",
+   "name": "MATCHA CAFE HACHI JR博多シティ店",
+   "leaf": "places-cafes",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "matcha"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "宇治抹茶「おくみどり」使用の和スイーツが魅力で、名物枡のティラミスも人気です。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "抹茶",
+     "ko": "맛차",
+     "mean": "말차"
+    },
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    }
+   ],
+   "read": "MATCHA CAFE HACHI JR 하카타 시티점",
+   "again": true,
+   "id": "b30298e8c"
+  },
+  {
+   "slug": "カフェ-ミエル-jp-fukuoka-hakata",
+   "name": "カフェ・ミエル",
+   "leaf": "places-cafes",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "kissa"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "ハニー珈琲が手がける、昔ながらの純喫茶です。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "純喫茶",
+     "ko": "준킷사",
+     "mean": "술을 팔지 않는 옛날식 다방"
+    }
+   ],
+   "read": "카페 미엘",
+   "again": true,
+   "id": "042d3898c"
+  },
+  {
    "slug": "博多一幸舎-博多デイトス店-jp-fukuoka-hakata",
    "name": "博多一幸舎 博多デイトス店",
    "leaf": "places-dining",
@@ -2767,7 +2774,7 @@
    "tags": [
     "gai",
     "sushi",
-    "kaisen",
+    "mizutaki",
     "mentaiko"
    ],
    "must": [],
@@ -2979,8 +2986,8 @@
    ],
    "n": 2,
    "tags": [
-    "kaisen",
     "kyodo",
+    "kaisen",
     "nabe",
     "mentaiko"
    ],
@@ -3163,134 +3170,6 @@
    "id": "a3fff8f7"
   },
   {
-   "slug": "新三浦-博多本店-jp-fukuoka-hakata",
-   "name": "新三浦 博多本店",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "mizutaki",
-    "washoku"
-   ],
-   "must": [],
-   "labels": [
-    "shinise",
-    "koshitsu",
-    "kinenbi",
-    "settai"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "白濁した濃厚で旨味たっぷりのスープが絶品で、伝統的な水炊きを落ち着いた個室や和の空間で楽しめます。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "水炊き",
-     "ko": "미즈타키",
-     "mean": "닭 육수 전골"
-    },
-    {
-     "ja": "個室",
-     "ko": "고시츠",
-     "mean": "방"
-    }
-   ],
-   "read": "신미우라 하카타 본점",
-   "again": true,
-   "id": "039b717c"
-  },
-  {
-   "slug": "博多もつ鍋-おおやま-kitte博多店-jp-fukuoka-hakata",
-   "name": "博多もつ鍋 おおやま KITTE博多店",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    2
-   ],
-   "n": 1,
-   "tags": [
-    "motsunabe"
-   ],
-   "must": [],
-   "labels": [
-    "koshitsu",
-    "ekichika"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 2,
-     "ja": "もつ鍋を初めて食べる人にも利用しやすいお店です。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "もつ鍋",
-     "ko": "모츠나베",
-     "mean": "곱창 전골"
-    }
-   ],
-   "read": "하카타 모츠나베 오오야마 KITTE 하카타점",
-   "again": true,
-   "id": "3a93126f"
-  },
-  {
-   "slug": "博多華味鳥-jp-fukuoka-hakata",
-   "name": "博多華味鳥",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "mizutaki",
-    "yakitori"
-   ],
-   "must": [],
-   "labels": [
-    "yasui"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "自社養鶏のブランド鶏「華味鳥」を使った水炊きがリーズナブルに味わえる人気店。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "水炊き",
-     "ko": "미즈타키",
-     "mean": "닭 육수 전골"
-    }
-   ],
-   "read": "하카타 하나미도리",
-   "again": true,
-   "id": "79b76372"
-  },
-  {
    "slug": "博多華味鳥-博多駅前店-離れ-jp-fukuoka-hakata",
    "name": "博多華味鳥 博多駅前店 離れ",
    "leaf": "places-dining",
@@ -3343,6 +3222,7 @@
      "mean": "예약"
     }
    ],
+   "same": 1,
    "read": "하카타 하나미도리 하카타역앞점 하나레",
    "again": false,
    "id": "68fe59a6"
@@ -3390,49 +3270,6 @@
    "id": "57f3a52e"
   },
   {
-   "slug": "とりまぶし-博多本店-jp-fukuoka-hakata",
-   "name": "とりまぶし 博多本店",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "yakitori",
-    "mizutaki"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "香ばしい鶏皮やモモ肉を、薬味や自家製の水炊きスープで何通りもの食べ方で味わえます。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "鶏皮",
-     "ko": "토리카와",
-     "mean": "닭 껍질 꼬치"
-    },
-    {
-     "ja": "水炊き",
-     "ko": "미즈타키",
-     "mean": "닭 육수 전골"
-    }
-   ],
-   "read": "토리마부시 하카타 본점",
-   "again": true,
-   "id": "cb66437d"
-  },
-  {
    "slug": "喜水亭-和樂-くうてん博多店-jp-fukuoka-hakata",
    "name": "喜水亭 和樂 くうてん博多店",
    "leaf": "places-dining",
@@ -3475,35 +3312,6 @@
    "read": "키스이테이 와라쿠 쿠텐 하카타점",
    "again": false,
    "id": "faa42295"
-  },
-  {
-   "slug": "博多華味鳥-博多駅前店-jp-fukuoka-hakata",
-   "name": "博多華味鳥 博多駅前店",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "mizutaki"
-   ],
-   "must": [],
-   "labels": [
-    "hitori",
-    "ekichika"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "하카타 하나미도리 하카타역앞점",
-   "again": true,
-   "id": "fe43137f"
   },
   {
    "slug": "ザ-ライブリーキッチン-jp-fukuoka-hakata",
@@ -3575,106 +3383,6 @@
    "read": "이치란 본사 총본점",
    "again": true,
    "id": "366dada8"
-  },
-  {
-   "slug": "鉄板焼-天-hakata-jp-fukuoka-hakata",
-   "name": "鉄板焼 天 HAKATA",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "steak",
-    "hotel"
-   ],
-   "must": [],
-   "labels": [
-    "kinenbi"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "博多駅周辺のホテルや商業施設内にあり、記念日や少し贅沢をしたいディナーにぴったりの鉄板焼き・ステーキ店。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "ディナー",
-     "ko": "디나",
-     "mean": "저녁"
-    },
-    {
-     "ja": "鉄板焼",
-     "ko": "텟판야키",
-     "mean": "철판 구이"
-    },
-    {
-     "ja": "ステーキ",
-     "ko": "스테키",
-     "mean": "스테이크"
-    }
-   ],
-   "read": "텟판야키 텐 HAKATA",
-   "again": false,
-   "id": "b691f838"
-  },
-  {
-   "slug": "ステーキハウス-ミディアムレア-jp-fukuoka-hakata",
-   "name": "ステーキハウス ミディアムレア",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "steak",
-    "hotel"
-   ],
-   "must": [],
-   "labels": [
-    "kinenbi"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "博多駅周辺のホテルや商業施設内にあり、記念日や少し贅沢をしたいディナーにぴったりの鉄板焼き・ステーキ店。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "ディナー",
-     "ko": "디나",
-     "mean": "저녁"
-    },
-    {
-     "ja": "鉄板焼",
-     "ko": "텟판야키",
-     "mean": "철판 구이"
-    },
-    {
-     "ja": "ステーキ",
-     "ko": "스테키",
-     "mean": "스테이크"
-    }
-   ],
-   "read": "스테이크하우스 미디엄레어",
-   "again": false,
-   "id": "16861df2"
   },
   {
    "slug": "博多-たつみ寿司-総本店-jp-fukuoka-hakata",
@@ -3763,135 +3471,6 @@
    "id": "9115e45e"
   },
   {
-   "slug": "大地のうどん-博多駅ちかてん-jp-fukuoka-hakata",
-   "name": "大地のうどん 博多駅ちかてん",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "udon"
-   ],
-   "must": [],
-   "labels": [
-    "ekichika"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "다이치노 우동 하카타역 치카텐",
-   "again": true,
-   "id": "87f41adf"
-  },
-  {
-   "slug": "河太郎-博多駅店-jp-fukuoka-hakata",
-   "name": "河太郎 博多駅店",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "kaisen"
-   ],
-   "must": [],
-   "labels": [
-    "yasui"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "가와타로 하카타역점",
-   "again": true,
-   "id": "ca31074a"
-  },
-  {
-   "slug": "鳥鶏研究団-博多-jp-fukuoka-hakata",
-   "name": "鳥鶏研究団 博多",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "yakitori"
-   ],
-   "must": [],
-   "labels": [
-    "hyakumeiten"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "토리토리켄큐단 하카타",
-   "guess": 1,
-   "again": false,
-   "id": "0856e2cf"
-  },
-  {
-   "slug": "和久伊-jp-fukuoka-hakata",
-   "name": "和久伊",
-   "leaf": "places-dining",
-   "region": "jp-fukuoka-hakata",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "teishoku"
-   ],
-   "must": [],
-   "labels": [
-    "shinise"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "老舗感と温かさ溢れるコスパ最強定食屋「和久伊」などが紹介されています。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "老舗",
-     "ko": "시니세",
-     "mean": "오래된 집"
-    },
-    {
-     "ja": "定食",
-     "ko": "테이쇼쿠",
-     "mean": "밥, 국, 반찬이 딸린 한 상"
-    }
-   ],
-   "read": "와쿠이",
-   "again": false,
-   "id": "39a0f3f9"
-  },
-  {
    "slug": "鉄板焼天神ホルモン-博多駅店-jp-fukuoka-hakata",
    "name": "鉄板焼天神ホルモン 博多駅店",
    "leaf": "places-dining",
@@ -3901,8 +3480,8 @@
    ],
    "n": 1,
    "tags": [
-    "yakiniku",
     "steak",
+    "yakiniku",
     "teishoku"
    ],
    "must": [],
@@ -3920,6 +3499,7 @@
    "closed": null,
    "quotes": [],
    "gloss": [],
+   "same": 2,
    "read": "텟판야키 덴진 호르몬 하카타역점",
    "again": false,
    "id": "2a26e093"
@@ -3959,6 +3539,449 @@
    "id": "43efb116"
   },
   {
+   "slug": "新三浦-博多本店-jp-fukuoka-hakata",
+   "name": "新三浦 博多本店",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "mizutaki",
+    "washoku"
+   ],
+   "must": [],
+   "labels": [
+    "shinise",
+    "koshitsu",
+    "kinenbi",
+    "settai"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "白濁した濃厚で旨味たっぷりのスープが絶品で、伝統的な水炊きを落ち着いた個室や和の空間で楽しめます。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "水炊き",
+     "ko": "미즈타키",
+     "mean": "닭 육수 전골"
+    },
+    {
+     "ja": "個室",
+     "ko": "고시츠",
+     "mean": "방"
+    }
+   ],
+   "read": "신미우라 하카타 본점",
+   "again": true,
+   "id": "039b717c"
+  },
+  {
+   "slug": "博多もつ鍋-おおやま-kitte博多店-jp-fukuoka-hakata",
+   "name": "博多もつ鍋 おおやま KITTE博多店",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    2
+   ],
+   "n": 1,
+   "tags": [
+    "motsunabe"
+   ],
+   "must": [],
+   "labels": [
+    "koshitsu",
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "もつ鍋を初めて食べる人にも利用しやすいお店です。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "もつ鍋",
+     "ko": "모츠나베",
+     "mean": "곱창 전골"
+    }
+   ],
+   "read": "하카타 모츠나베 오오야마 KITTE 하카타점",
+   "again": true,
+   "id": "3a93126f"
+  },
+  {
+   "slug": "博多華味鳥-jp-fukuoka-hakata",
+   "name": "博多華味鳥",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "mizutaki",
+    "yakitori"
+   ],
+   "must": [],
+   "labels": [
+    "yasui"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "自社養鶏のブランド鶏「華味鳥」を使った水炊きがリーズナブルに味わえる人気店。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "水炊き",
+     "ko": "미즈타키",
+     "mean": "닭 육수 전골"
+    }
+   ],
+   "same": 1,
+   "read": "하카타 하나미도리",
+   "again": true,
+   "id": "79b76372"
+  },
+  {
+   "slug": "とりまぶし-博多本店-jp-fukuoka-hakata",
+   "name": "とりまぶし 博多本店",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "yakitori",
+    "mizutaki"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "香ばしい鶏皮やモモ肉を、薬味や自家製の水炊きスープで何通りもの食べ方で味わえます。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "鶏皮",
+     "ko": "토리카와",
+     "mean": "닭 껍질 꼬치"
+    },
+    {
+     "ja": "水炊き",
+     "ko": "미즈타키",
+     "mean": "닭 육수 전골"
+    }
+   ],
+   "read": "토리마부시 하카타 본점",
+   "again": true,
+   "id": "cb66437d"
+  },
+  {
+   "slug": "博多華味鳥-博多駅前店-jp-fukuoka-hakata",
+   "name": "博多華味鳥 博多駅前店",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "mizutaki"
+   ],
+   "must": [],
+   "labels": [
+    "hitori",
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "thin": 1,
+   "gloss": [],
+   "same": 1,
+   "read": "하카타 하나미도리 하카타역앞점",
+   "again": true,
+   "id": "fe43137f"
+  },
+  {
+   "slug": "鉄板焼-天-hakata-jp-fukuoka-hakata",
+   "name": "鉄板焼 天 HAKATA",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "steak",
+    "hotel"
+   ],
+   "must": [],
+   "labels": [
+    "kinenbi"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "博多駅周辺のホテルや商業施設内にあり、記念日や少し贅沢をしたいディナーにぴったりの鉄板焼き・ステーキ店。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "ディナー",
+     "ko": "디나",
+     "mean": "저녁"
+    },
+    {
+     "ja": "鉄板焼",
+     "ko": "텟판야키",
+     "mean": "철판 구이"
+    },
+    {
+     "ja": "ステーキ",
+     "ko": "스테키",
+     "mean": "스테이크"
+    }
+   ],
+   "same": 2,
+   "read": "텟판야키 텐 HAKATA",
+   "again": false,
+   "id": "b691f838"
+  },
+  {
+   "slug": "ステーキハウス-ミディアムレア-jp-fukuoka-hakata",
+   "name": "ステーキハウス ミディアムレア",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "steak",
+    "hotel"
+   ],
+   "must": [],
+   "labels": [
+    "kinenbi"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "博多駅周辺のホテルや商業施設内にあり、記念日や少し贅沢をしたいディナーにぴったりの鉄板焼き・ステーキ店。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "ディナー",
+     "ko": "디나",
+     "mean": "저녁"
+    },
+    {
+     "ja": "鉄板焼",
+     "ko": "텟판야키",
+     "mean": "철판 구이"
+    },
+    {
+     "ja": "ステーキ",
+     "ko": "스테키",
+     "mean": "스테이크"
+    }
+   ],
+   "read": "스테이크하우스 미디엄레어",
+   "again": false,
+   "id": "16861df2"
+  },
+  {
+   "slug": "大地のうどん-博多駅ちかてん-jp-fukuoka-hakata",
+   "name": "大地のうどん 博多駅ちかてん",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "udon"
+   ],
+   "must": [],
+   "labels": [
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "thin": 1,
+   "gloss": [],
+   "read": "다이치노 우동 하카타역 치카텐",
+   "again": true,
+   "id": "87f41adf"
+  },
+  {
+   "slug": "河太郎-博多駅店-jp-fukuoka-hakata",
+   "name": "河太郎 博多駅店",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "kaisen"
+   ],
+   "must": [],
+   "labels": [
+    "yasui"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "thin": 1,
+   "gloss": [],
+   "read": "가와타로 하카타역점",
+   "again": true,
+   "id": "ca31074a"
+  },
+  {
+   "slug": "鳥鶏研究団-博多-jp-fukuoka-hakata",
+   "name": "鳥鶏研究団 博多",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "yakitori"
+   ],
+   "must": [],
+   "labels": [
+    "hyakumeiten"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "thin": 1,
+   "gloss": [],
+   "read": "토리토리켄큐단 하카타",
+   "guess": 1,
+   "again": false,
+   "id": "0856e2cf"
+  },
+  {
+   "slug": "和久伊-jp-fukuoka-hakata",
+   "name": "和久伊",
+   "leaf": "places-dining",
+   "region": "jp-fukuoka-hakata",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "teishoku"
+   ],
+   "must": [],
+   "labels": [
+    "shinise"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "老舗感と温かさ溢れるコスパ最強定食屋「和久伊」などが紹介されています。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "老舗",
+     "ko": "시니세",
+     "mean": "오래된 집"
+    },
+    {
+     "ja": "定食",
+     "ko": "테이쇼쿠",
+     "mean": "밥, 국, 반찬이 딸린 한 상"
+    }
+   ],
+   "read": "와쿠이",
+   "again": false,
+   "id": "39a0f3f9"
+  },
+  {
    "slug": "博多もつ鍋-徳永屋-総本店-jp-fukuoka-hakata",
    "name": "博多もつ鍋 徳永屋 総本店",
    "leaf": "places-dining",
@@ -3979,6 +4002,7 @@
    "hours": null,
    "closed": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
    "read": "하카타 모츠나베 토쿠나가야 총본점",
    "again": false,
@@ -4005,6 +4029,7 @@
    "hours": null,
    "closed": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
    "read": "하카타 모츠나베 야마나카 하카타점",
    "again": false,
@@ -4031,7 +4056,9 @@
    "hours": null,
    "closed": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
+   "same": 1,
    "read": "하카타 하나미도리 하카타역 지쿠시구치점",
    "again": true,
    "id": "a2e85417"
@@ -4057,6 +4084,7 @@
    "hours": null,
    "closed": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
    "read": "시로야 하카타역 지쿠시구치점",
    "again": false,
@@ -4083,6 +4111,7 @@
    "hours": null,
    "closed": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
    "read": "마키노 우동 하카타 버스터미널점",
    "again": false,
@@ -4109,6 +4138,7 @@
    "hours": null,
    "closed": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
    "read": "스시 야스키치",
    "again": false,
@@ -4135,6 +4165,7 @@
    "hours": null,
    "closed": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
    "read": "텐푸라도코로 히라오 본점",
    "again": false,
@@ -4161,6 +4192,7 @@
    "hours": null,
    "closed": null,
    "quotes": [],
+   "thin": 1,
    "gloss": [],
    "read": "하카타 나다이 요시즈카 우나기야",
    "again": true,

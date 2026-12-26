@@ -48,15 +48,13 @@ const coast = await readJson('data/geo/coast.json', { rings: [] });
 const fx = await readJson('data/fx.json', { rate: 9, date: '' });
 const holidays = await readJson('data/holidays.json', { days: {}, ko: {} });
 const status = await readJson('data/status.json', { ok: true });
-// 첫 화면의 전등판에 올리는 이름. 첫 이름이 켜진 채로 나온다
-const HOME_NAMES = ['이치란', '규카츠 모토무라', '스시로', '잇푸도', '토리키조쿠', '551 호라이', '야바톤', '조조엔'];
 const minify = (css) => { const at = css.indexOf('*/') + 2; return css.slice(0, at) + css.slice(at).replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/\s*([{};,>])\s*/g, '$1').replace(/:\s+/g, ':'); };
 const css = minify(await readFile(path.join(ROOT, 'src/ui/style.css'), 'utf8'));
 const v = `${ed.week.replace(/-/g, '')}-${Date.now().toString(36).slice(-5)}`;
 const byslug = new Map(regions.map((r) => [r.slug, r]));
 const edText = editionText(ed), weekText = `${monthDay(ed.week)} 주 측정`;
 const c = {
-  base: BASE, ed, edText, weekText, fx, status, v, geo, coast,
+  base: BASE, ed, edText, weekText, fx, status, v, geo, coast, staleText: `GenRank.com에서 새 자료를 받지 못해 ${edText} 자료를 그대로 보여 드려요.`, lastDay: facts.again ? monthDay(facts.again.from) : '',
   region: (slug) => byslug.get(slug), children: (slug) => regions.filter((r) => r.parent === slug),
   nation: Object.fromEntries(PANELS.map((p) => [p.leaf, Object.fromEntries([...facts.nation[p.leaf].buttons, ...facts.dish[p.leaf]])])),
 };
@@ -70,16 +68,15 @@ async function put(rel, html, prio = 0.5) {
   if (prio) pages.push({ loc: rel ? `/${rel}/` : '/', prio });
 }
 const nameOf = (slug) => byslug.get(slug).name_ko;
-const rlink = (slug, leaf = 'places-dining') => `<a href="${BASE}${machinePath(slug, leaf)}">${esc(nameOf(slug))}</a>`;
 const aiName = (i) => ed.ais[i].name;
 const tname = (t) => (t.read ? esc(t.read) : ja(t.name));
 const D = facts.silent['places-dining'], A = facts.agree['places-dining'], AG = facts.again;
 /** 두 번 물은 사이의 날수와, 그동안 새로 나온 집의 비율 */
 const gap = AG ? Math.round((Date.parse(AG.to) - Date.parse(AG.from)) / 864e5) : 0, freshOf = (leaf) => pct(AG[leaf].fresh, AG[leaf].now);
 const K = facts.known, ichiran = K.names.find((k) => k.ja === '一蘭');
-/** 이치란이 몇 편에 나왔는지. 새 판에서 숫자가 달라져도 말이 틀리지 않게 나눠 적는다 */
-const rare = ichiran.answers / K.answers < 0.01;
-const heroFact = `한국에서 유명한 이치란은 AI의 일본어 답 ${num(K.answers)}편 ${!ichiran.answers ? '어디에도 안 나와요' : `중 ${ichiran.answers}편에${rare ? '만' : ''} 나와요`}. ${rare ? '대신 어떤 집이 나왔는지' : '함께 나온 집은'} 버튼을 눌러 보세요.`;
+// 남성 전용이라고 한 답이 있는 목욕 시설을 AI 가 H.told 번 추천했는데, 그 가운데 mute 번은 그 말이 없다
+const H = facts.hush, mute = H.told - H.said;
+const muteFact = mute ? `남성 전용이라고 적힌 ${WHAT['places-bathhouses']}을 AI가 ${H.told}번 추천했는데, 그중 ${mute}번은 남성 전용이라는 말이 없었어요.` : '';
 const src = `출처: <a href="${GR}" rel="noopener">GenRank.com</a> 일본 지수, ${esc(edText)}`;
 /** 자료를 보여 주는 묶음마다 다는 출처. 그 질문들이 모여 있는 GenRank.com 일본 지수의 종류별 쪽으로 간다 */
 const from = (...leaves) => `<p class="from">출처: GenRank.com 일본 ${leaves.map((l) => `<a href="${grCategory(l)}" rel="noopener">${WHAT[l]}</a>`).join(', ')} 질문, ${weekText}</p>`;
@@ -103,7 +100,7 @@ c.dishes = foods.length;
 
 // ── 지도: 동네마다 유난히 자주 나온 음식 ──
 const standOf = (r) => r.standout.find((s) => s.leaf === 'places-dining') || null;
-const LABELS_ON_MAP = [['jp-hokkaido-sapporo', -22, -14, 'end'], ['jp-iwate-morioka', 26, 2], ['jp-miyagi-sendai', 24, 6], ['jp-tochigi-utsunomiya', 34, 4], ['jp-nagano', -34, -34, 'end'], ['jp-fukui', -26, -26, 'end'], ['jp-shizuoka-hamamatsu', 16, 36], ['jp-hyogo-kobe', 8, 54], ['jp-hiroshima', -10, -40, 'middle'], ['jp-kagawa-takamatsu', -4, 74], ['jp-fukuoka-hakata', 5, -20, 'middle'], ['jp-nagasaki', -4, 46], ['jp-okinawa-naha', 18, -30, 'middle']];
+const LABELS_ON_MAP = [['jp-hokkaido-sapporo', -22, -14, 'end'], ['jp-iwate-morioka', 26, 2], ['jp-miyagi-sendai', 24, 6], ['jp-tochigi-utsunomiya', 34, 4], ['jp-nagano', -34, -34, 'end'], ['jp-fukui', -26, -26, 'end'], ['jp-shizuoka-hamamatsu', 16, 36], ['jp-hyogo-kobe', 8, 54], ['jp-hiroshima', -10, -40, 'middle'], ['jp-kagawa-takamatsu', -4, 74], ['jp-fukuoka-hakata', 5, -20, 'middle'], ['jp-nagasaki', -4, 58], ['jp-okinawa-naha', 18, -30, 'middle']];
 const standMap = (id) => mapSvg(c,
   regions.map((r) => { const s = standOf(r); return { slug: r.slug, r: s ? 4 : 2.6, paper: s ? BUTTON[s.id].paper : 'none', title: s ? `${r.name_ko}, ${BUTTON[s.id].ko} ${s.shops}집` : r.name_ko }; }),
   LABELS_ON_MAP.map(([slug, dx, dy, anchor]) => { const r = byslug.get(slug), s = r && standOf(r); return s ? { slug, dx, dy, anchor, town: r.name_ko, text: BUTTON[s.id].ko } : null; }).filter(Boolean),
@@ -124,20 +121,15 @@ const stubOf = (id, leaf) => { const re = MUST.find((m) => m.id === id).re; cons
   const title = '식권 자판기: 일본어로 물어 찾은 일본 맛집';
   const desc = `일본 여행 중 오늘 먹을 집을 뽑는 자판기예요. 일본 동네 ${ed.counts.regions}곳에서 일본어로 물었을 때 AI가 추천한 식당, 카페, 사우나를 음식 버튼으로 고르고, 가게 앞에서는 점원에게 보여줄 일본어를 띄워요. 출처 GenRank.com`;
   const jsonld = { '@context': 'https://schema.org', '@type': 'WebApplication', name: '식권 자판기', url: url('/'), applicationCategory: 'TravelApplication', inLanguage: 'ko', description: desc, isAccessibleForFree: true, operatingSystem: 'Any', isBasedOn: grCategory(DINING) };
-  const body = `<section class="hero"><h1>일본어로 물어 찾은 일본 맛집</h1><p>일본에서 숙소를 나서며 오늘 먹을 집을 뽑는 자판기예요. ${heroFact}</p><p class="hero-src">출처: <a href="${grCategory(DINING)}" rel="noopener">GenRank.com</a>, ${weekText}</p></section>
+  const body = `<section class="hero"><h1>일본어로 물어 찾은 <span class="nb">일본 맛집</span></h1><div><p>숙소를 나서며 오늘 먹을 집을 뽑는 자판기예요. 버튼을 누르면 AI가 일본어로 추천한 집이 식권으로 나와요.</p><p class="hero-src">출처: <a href="${grCategory(DINING)}" rel="noopener">GenRank.com</a>, ${weekText}</p></div></section>
 ${towns(HOME, DINING, c)}
 ${machine(R, DINING, c, { home: true })}
+<section class="sec" id="door"><h2>모르고 가면 문 앞에서 돌아서는 집</h2><p>${muteFact || `남성 전용, 예약 필수 같은 말은 긴 답 속에 한 줄씩 묻혀 있어요.`} AI 한 곳에만 물으면 모르고 갈 수 있어서, 여러 답을 모아 식권 맨 위에 찍었어요.</p>
+<ul class="stubs">${stubOf('men', BATH)}${stubOf('booking', DINING)}${stubOf('cash', 'places-cafes')}</ul><p>옆에 적은 일본어는 답에 나온 낱말이라 가게 문의 안내문과 맞춰 볼 수 있어요. <a class="nb" href="${BASE}/facts/#door">그렇게 적힌 집 모두 보기</a></p>${from(...LEAVES)}</section>
 <section class="sec talk"><div><h2>말이 안 통해도 괜찮아요</h2><p>식권에서 ‘점원에게 보여주기’를 누르면 일본어가 화면 가득 떠요. 휴대폰을 앞으로 기울이면 글자가 점원 쪽으로 돌아서고, 소리로 읽어 주기도 해요.</p><p>새우나 메밀처럼 못 먹는 음식은 한 번만 골라 두면 다음 가게에서도 그대로 나와요.</p><p><button class="btn btn-red" type="button" data-show>지금 열어 보기</button></p></div>
 <div class="phones" aria-hidden="true"><div class="phone"><p class="ph-ja" lang="ja">えびが<br>食べられません。<br>この料理に<br>入っていますか？</p><p class="ph-ko">새우를 못 먹어요. 이 음식에 들어 있나요?</p></div><div class="phone is-tilt"><p class="ph-ja" lang="ja">えびが<br>食べられません。<br>この料理に<br>入っていますか？</p></div></div></section>
-<section class="sec" id="known"><h2>낯익은 이름은 거의 안 나와요</h2>
-<div class="two"><div><p>전등 하나가 일본어로 물은 식당 답 한 편이에요. 이름을 누르면 그 집이 나온 답에 불이 들어와요.</p>
-${lamps(K, c, HOME_NAMES.map((ko) => K.names.find((k) => k.ko === ko)))}
-<p class="fine">이름은 우리가 골랐어요. ‘추천 레스토랑’을 묻는 말이라 체인점은 원래 잘 안 나와요. 맛과는 상관없어요. <a href="${BASE}/facts/#known">이름 ${K.names.length}개 모두 보기</a></p></div>
-<div><h3>대신 이런 집이 나와요</h3><ul class="rows">${TOUR.filter((s) => full.has(s)).map((s) => full.get(s).shops.filter((t) => t.leaf === DINING && !KNOWN.some((k) => k.re.test(t.name)))[0]).map((t) => `<li><a href="${BASE}${ticketPath(t)}"><b>${tname(t)}</b><span>${esc(nameOf(t.region))} ${esc(kindText(t)[0].ko)}</span></a>${seen(t)}</li>`).join('')}</ul><p class="fine">동네마다 자판기가 가장 먼저 내주는 식권이에요.</p></div></div>${from(DINING)}</section>
-<section class="sec" id="door"><h2>모르고 가면 문 앞에서 돌아서는 집</h2><p>${WHAT[BATH]} 식권 ${num(N[BATH].shops)}장 중 ${facts.must[BATH].men}장은 남성 전용, ${facts.must[BATH].ladiesday}장은 여성이 정해진 날에만 들어가는 곳이라고 적혀 있어요. 예약해야 들어가는 집은 ${mustAll('booking')}장, 현금만 받는 집은 ${mustAll('cash')}장이에요. 긴 답 속에 묻혀 있던 말이라 식권 맨 위로 올려 찍었어요. 옆에 적은 일본어는 답에 나온 낱말이라 가게 문의 안내문과 맞춰 볼 수 있어요.</p>
-<ul class="stubs">${stubOf('men', BATH)}${stubOf('booking', DINING)}${stubOf('cash', 'places-cafes')}</ul><p><a href="${BASE}/facts/#door">그렇게 적힌 집 모두 보기</a></p>${from(...LEAVES)}</section>
-<section class="sec"><h2>동네마다 대표 버튼이 달라요</h2><div class="two two-map"><div><p>일본어 답에 유난히 자주 나온 음식을 동네마다 하나씩 골라 찍었어요. ${pairs.length > 1 ? `답을 세기만 했는데 ${esc(pairs.join(', '))}${josa(lastPair, '이', '가')} 나와요.` : ''}</p>${mapKey}<ul class="rows">${facts.standout.filter((x) => x.leaf === DINING).slice(0, 6).map((x) => `<li><a href="${BASE}${machinePath(x.region, DINING)}#${x.id}"><b>${esc(BUTTON[x.id].ko)}</b><span>${esc(nameOf(x.region))}, ${liftText(x.shops, x.lift, inJapan(DINING, x.id))}</span></a>${ask(DINING, x.region)}</li>`).join('')}</ul>${from(DINING)}<p>지도의 점을 누르면 그 동네 자판기로 가요. <a href="${BASE}/d/">음식 이름으로 찾기</a></p></div>${standMap('map-home')}</div></section>
-${AG ? `<section class="sec"><h2>떠나기 전에 한 번 더 뽑아 보세요</h2><div class="two"><div><p>같은 AI에 같은 질문을 ${gap}일 뒤에 다시 물었더니 추천한 식당의 ${freshOf(DINING)}%가 새 집이었어요. 일본 자료는 매달 1일에 새로 나와요.</p></div><div><p>마음에 드는 식권은 담아 두세요. 새 자료에도 그 집이 있는지, 가려는 날이 일본 공휴일인지 알려 드려요.</p><p><a class="btn" href="${BASE}/wallet/">내 식권 열기</a></p></div></div>${from(DINING)}</section>` : ''}`;
+<section class="sec"><h2>동네마다 대표 버튼이 달라요</h2><div class="two two-map"><div><p>일본어 답에 유난히 자주 나온 음식을 동네마다 하나씩 골라 찍었어요. ${pairs.length > 1 ? `답을 세기만 했는데 ${esc(pairs.join(', '))}${josa(lastPair, '이', '가')} 나와요.` : ''} 지도의 점을 누르면 그 동네 자판기로 가요.</p><ul class="rows">${facts.standout.filter((x) => x.leaf === DINING).slice(0, 6).map((x) => `<li><a href="${BASE}${machinePath(x.region, DINING)}#${x.id}"><b>${esc(BUTTON[x.id].ko)}</b><span>${esc(nameOf(x.region))}, ${liftText(x.shops, x.lift, inJapan(DINING, x.id))}</span></a>${ask(DINING, x.region)}</li>`).join('')}</ul>${from(DINING)}<p><a href="${BASE}/d/">음식 이름으로 찾기</a></p></div><div>${standMap('map-home')}${mapKey}</div></div></section>
+${AG ? `<section class="sec"><h2>떠나기 전에 한 번 더 뽑아 보세요</h2><p>GenRank.com이 같은 AI에 같은 질문을 ${gap}일 뒤에 다시 물었더니 추천한 식당의 ${freshOf(DINING)}%가 새 집이었어요. 일본 자료는 한 달에 한 번 새로 나와요.</p><p>마음에 드는 식권은 담아 두세요. 새 자료에도 그 집이 있는지, 가려는 날이 일본 공휴일인지 알려 드려요.</p><p><a class="btn" href="${BASE}/wallet/">내 식권 열기</a></p>${from(DINING)}</section>` : ''}`;
   await put('', page({ title, desc, url: url('/'), image: og('home'), c, jsonld }, body), 1);
   ogJobs.push({ out: 'home', kind: 'home', title: '일본어로 물어 찾은\n일본 맛집', sub: `일본 동네 ${ed.counts.regions}곳의 식당, 카페, 사우나`, keys: ['mizutaki', 'ramen', 'sushi', 'gyutan', 'unagi', 'curry', 'udon', 'izakaya'].map((id) => [BUTTON[id].ko, BUTTON[id].ja, BUTTON[id].paper]) });
 }
@@ -148,7 +140,8 @@ const ogOf = (slug, leaf) => `r/${slug}${leaf === DINING ? '' : `-${SUB[leaf].sl
 for (const r of regions) for (const leaf of LEAVES.filter((l) => r.count[l])) {
   const R = full.get(r.slug), [, prefKo] = prefOf(r.slug), st = R.standout.find((x) => x.leaf === leaf), n = R.count[leaf], Q = R.questions[leaf], here = machinePath(r.slug, leaf);
   const title = `${r.name_ko} ${NOUN[leaf]}, 일본어로 물으면 나오는 ${n}곳 | 식권 자판기`;
-  const desc = `${prefKo} ${r.name_ko}에서 일본어로 「${Q.text}」라고 물었을 때 AI가 추천한 ${WHAT[leaf]} ${n}곳.${st ? ` ${BUTTON[st.id].ko}${josa(BUTTON[st.id].ko, '이', '가')} 유난히 자주 나와요.` : ''} 버튼을 누르면 답에 적힌 값, 역, 메뉴가 식권으로 나와요. 출처 GenRank.com, ${edText}`;
+  const mine = R.shops.filter((t) => t.leaf === leaf), count = (f) => mine.filter(f).length, told = [['값', count((t) => t.budget || t.meals)], ['가는 길', count((t) => t.access)], ['여는 때', count((t) => t.hours || t.differ)]].filter(([, k]) => k).map(([w, k], i) => `${w}${josa(w, '은', '는')} ${k}곳${i ? '' : '에'}`).join(', ').replace(/곳$/, '곳에 적혀 있어요');
+  const desc = `${prefKo} ${r.name_ko}에서 일본어로 「${Q.text}」라고 물었을 때 AI가 추천한 ${WHAT[leaf]} ${n}곳.${st ? ` ${BUTTON[st.id].ko}${josa(BUTTON[st.id].ko, '이', '가')} 유난히 자주 나와요.` : ''}${told ? ` ${told}.` : ''} 출처 GenRank.com, ${edText}`;
   const others = regions.filter((x) => x.slug !== r.slug && x.count[leaf] && geo[x.slug] && geo[r.slug]).map((x) => ({ x, d: Math.hypot((geo[x.slug].lon - geo[r.slug].lon) * 0.8, geo[x.slug].lat - geo[r.slug].lat) })).sort((a, b) => a.d - b.d).slice(0, 8);
   const body = `${towns(r.slug, leaf, c)}
 ${machine(R, leaf, c)}
@@ -197,13 +190,13 @@ for (const b of BUTTONS) {
   const link = (r) => `${machinePath(r.slug, b.leaf)}#${b.id}`;
   const map = mapSvg(c, rows.map((x) => ({ slug: x.r.slug, r: 2.4 + Math.sqrt(x.n) * 1.7, paper: b.paper, href: link(x.r), title: `${x.r.name_ko} ${x.n}${u}` })), [], { id: `map-${b.id}`, title: `${b.ko} 추천이 많은 동네` });
   const body = `<p class="crumbs"><a href="${BASE}/">자판기</a> <a href="${BASE}/regions/">동네</a></p>
-<section class="sec sec-first"><h1 class="dish"><span class="dish-key paper-${b.paper}">${esc(b.ko)}<small lang="ja">${esc(b.ja)}</small></span>${rows.length ? '많이 추천받은 동네' : '이번 답에는 없어요'}</h1>
-<p>${esc(b.gloss)}. 일본어로 물었을 때 AI가 추천한 ${WHAT[b.leaf]} 식권 ${num(facts.nation[b.leaf].shops)}장 가운데 ${num(total)}장이 이 버튼에 들어 있어요.</p>
-${rows.length ? `<div class="two two-map"><ul class="rows rows-n">${rows.slice(0, 30).map((x) => `<li><a href="${BASE}${link(x.r)}"><b>${esc(x.r.name_ko)}</b> ${ja(x.r.name_ja)}<span>${x.n}${u}${x.lift >= 2 && x.n >= 3 ? `, ${liftText(x.n, x.lift, total)}` : ''}</span></a>${ask(b.leaf, x.r.slug)}</li>`).join('')}</ul>${map}</div>${from(b.leaf)}` : ''}</section>
+<section class="sec sec-first"><h1 class="kind"><i class="paper-${b.paper}"></i>${esc(b.ko)}${rows.length ? `${josa(b.ko, '이', '가')} 나오는 동네` : `${josa(b.ko, '은', '는')} 이번 답에 없어요`} <small lang="ja">${esc(b.ja)}</small></h1>
+<p>${esc(b.gloss)}. 일본어로 물었을 때 AI가 추천한 ${WHAT[b.leaf]} 식권 ${num(facts.nation[b.leaf].shops)}장 가운데 ${num(total)}장이 이 버튼에 들어 있어요. 누르면 그 동네 자판기에서 뽑을 수 있어요.</p>
+${rows.length ? `<div class="two two-map"><ul class="rows rows-t">${rows.slice(0, 30).map((x) => `<li><a href="${BASE}${link(x.r)}"><b>${esc(x.r.name_ko)}</b> ${ja(x.r.name_ja)}<span>${x.n}${u}${x.lift >= 2 && x.n >= 3 ? `, ${liftText(x.n, x.lift, total)}` : ''}</span></a>${ask(b.leaf, x.r.slug)}</li>`).join('')}</ul>${map}</div>${from(b.leaf)}` : ''}</section>
 ${best.length ? `<section class="sec"><h2>여러 AI가 함께 추천한 ${esc(b.ko)} ${u}</h2><ul class="rows rows-2">${best.map((t) => `<li><a href="${BASE}/shop/${t.id}/"><b>${tname(t)}</b><span>${esc(nameOf(t.region))}, AI ${t.n}곳</span></a>${seen(t)}</li>`).join('')}</ul>${from(b.leaf)}</section>` : ''}
-<p class="fine sec">가게 이름이나 그 집을 소개한 문장에 ${ja(wordsOf(b).join('、'))} 같은 말이 있으면 이 버튼에 넣었어요. 맛의 순위가 아니에요.</p>`;
+<p class="fine sec">가게 이름이나 그 집을 소개한 문장에 ${ja(wordsOf(b).join('、'))} 같은 말이 있으면 이 버튼에 넣었어요. 맛이나 품질의 순위가 아니에요.</p>`;
   await put(`d/${b.id}`, page({ title, desc, url: url(`/d/${b.id}/`), image: og(`d/${b.id}`), c }, body), 0.6);
-  ogJobs.push({ out: `d/${b.id}`, kind: 'dish', title: b.ko, ja: b.ja, sub: '많이 추천받은 동네', foot: rows.slice(0, 3).map((x) => `${x.r.name_ko} ${x.n}${u}`).join('  '), paper: b.paper });
+  ogJobs.push({ out: `d/${b.id}`, kind: 'dish', title: b.ko, ja: b.ja, sub: '일본어 답에 나온 동네', foot: rows.slice(0, 3).map((x) => `${x.r.name_ko} ${x.n}${u}`).join('  '), paper: b.paper });
 }
 
 // ── 음식 이름 하나: 답에 그 음식이 나온 집 ──
@@ -223,11 +216,11 @@ for (const x of dishes) {
   const near = dishes.filter((o) => o.d.paper === d.paper && o.d.leaf === d.leaf && o !== x).sort((a, b) => b.list.length - a.list.length).slice(0, 10);
   const long = n > 80, leaves = LEAVES.filter((l) => list.some((t) => t.leaf === l));
   const body = `<p class="crumbs"><a href="${BASE}/">자판기</a> <a href="${BASE}/d/">음식 이름</a></p>
-<section class="sec sec-first"><h1 class="dish"><span class="dish-key paper-${d.paper}">${esc(d.ko)}<small lang="ja">${esc(d.ja)}</small></span>답에 나온 집 ${num(n)}곳</h1>
+<section class="sec sec-first"><h1 class="kind"><i class="paper-${d.paper}"></i>${esc(d.ko)}, 답에 나온 집 ${num(n)}곳 <small lang="ja">${esc(d.ja)}</small></h1>
 <p>${esc(d.gloss)}. AI가 일본어로 그 집을 소개한 글에 ${ja(d.ja)} 같은 말이 나온 집이에요.${where ? ` ${where}` : ''}</p>
-<div class="two two-map">${long ? `<ul class="rows rows-n">${groups.slice(0, 30).map((g) => `<li><a href="${BASE}${dishAt(g.r.slug, leafOf(g.ts), d.id)}"><b>${esc(g.r.name_ko)}</b> ${ja(g.r.name_ja)}<span>${g.ts.length}${u}</span></a>${ask(leafOf(g.ts), g.r.slug)}</li>`).join('')}</ul>`
-    : `<div>${groups.map((g) => `<h2 class="at" id="${g.r.slug}"><a href="${BASE}${dishAt(g.r.slug, leafOf(g.ts), d.id)}">${esc(g.r.name_ko)}</a> <small>${g.ts.length}${u}</small></h2><ul class="rows">${g.ts.map((t) => row(t)).join('')}</ul>`).join('')}</div>`}<div class="map-side">${map}</div></div>${from(...leaves)}</section>
-${long ? `<section class="sec"><h2>여러 AI가 함께 추천한 집</h2><ul class="rows rows-2">${[...list].sort((a, b) => b.n - a.n).slice(0, 30).map((t) => row(t, true)).join('')}</ul>${from(...leaves)}</section>` : ''}
+<div class="two two-map">${long ? `<ul class="rows rows-t">${groups.slice(0, 30).map((g) => `<li><a href="${BASE}${dishAt(g.r.slug, leafOf(g.ts), d.id)}"><b>${esc(g.r.name_ko)}</b> ${ja(g.r.name_ja)}<span>${g.ts.length}${u}</span></a>${ask(leafOf(g.ts), g.r.slug)}</li>`).join('')}</ul>`
+    : `<div>${groups.map((g) => `<h2 class="at" id="${g.r.slug}"><a href="${BASE}${dishAt(g.r.slug, leafOf(g.ts), d.id)}">${esc(g.r.name_ko)}</a> <small>${g.ts.length}${u}</small></h2><ul class="rows rows-t">${g.ts.map((t) => row(t)).join('')}</ul>`).join('')}</div>`}<div class="map-side">${map}</div></div>${from(...leaves)}</section>
+${long ? `<section class="sec"><h2>여러 AI가 함께 추천한 집</h2><ul class="rows rows-t rows-2">${[...list].sort((a, b) => b.n - a.n).slice(0, 30).map((t) => row(t, true)).join('')}</ul>${from(...leaves)}</section>` : ''}
 <section class="sec"><h2>비슷한 것</h2><p class="hit-chips">${near.map((o) => `<a class="chip" href="${BASE}/d/${o.d.id}/">${esc(o.d.ko)} ${o.list.length}</a>`).join('')}<a class="chip" href="${BASE}/d/">모두 보기</a></p>
 <p class="fine">답의 글에 있는 말로 골랐어요. 가게의 차림표를 본 것이 아니라서 지금은 팔지 않을 수도 있어요. 맛의 순위가 아니에요.</p></section>`;
   await put(`d/${d.id}`, page({ title, desc, url: url(`/d/${d.id}/`), image: og(`d/${d.id}`), c }, body), n < 3 ? 0 : 0.5); // 세 집이 안 되는 음식 쪽은 내용이 적어 사이트맵에서만 뺀다
@@ -235,20 +228,20 @@ ${long ? `<section class="sec"><h2>여러 AI가 함께 추천한 집</h2><ul cla
 }
 /** 한 고장에 몰린 음식의 표. 음식, 답에 나온 식권 수, 그 가운데 그 고장의 식권 수 */
 const origins = facts.origin.filter((o) => dishShops.get(o.id).length);
-const originRows = (max) => origins.slice(0, max).map((o) => `<li><a href="${BASE}/d/${o.id}/"><b>${esc(BUTTON[o.id].ko)}</b> ${ja(BUTTON[o.id].ja)}<span>${o.all}장 ${o.n === o.all ? '모두' : `중 ${o.n}장`} ${esc(o.pref)}</span></a></li>`).join('');
+const originRow = (o) => `<li><a href="${BASE}/d/${o.id}/"><b>${esc(BUTTON[o.id].ko)}</b> ${ja(BUTTON[o.id].ja)}<span>${o.all}장 ${o.n === o.all ? '모두' : `중 ${o.n}장`} ${esc(o.pref)}</span></a></li>`, originRows = (max) => origins.slice(0, max).map(originRow).join('');
 
 // ── 음식 이름 목록 ──
 {
   // 종이색은 식당, 카페, 목욕에서 저마다 다른 뜻으로 쓰므로 먼저 셋으로 나누고, 식당만 종이색으로 다시 나눈다
-  const kinds = [['면', 'men'], ['해산물', 'umi'], ['고기', 'niku'], ['밥과 반찬', 'meshi'], ['양식', 'yo'], ['술집과 식당가', 'sake'], ['찻집', 'cha'], ['목욕', 'yu']];
+  const kinds = [['면', 'men'], ['해산물', 'umi'], ['고기', 'niku'], ['밥과 반찬', 'meshi'], ['양식', 'yo'], ['술집과 식당가', 'sake'], ['카페', 'cha'], ['목욕', 'yu']];
   const kindOf = (b) => (b.leaf === BATH ? 'yu' : b.leaf !== DINING ? 'cha' : b.paper === 'yu' ? 'sake' : b.paper);
-  const chip = (id, ko, n) => `<a class="chip" href="${BASE}/d/${id}/">${esc(ko)} ${num(n)}</a>`;
+  const chip = (id, ko, n, paper) => `<a class="chip paper-${paper}" href="${BASE}/d/${id}/"><b>${esc(ko)}</b> ${num(n)}</a>`, name = (id, ko, n) => `<a href="${BASE}/d/${id}/">${esc(ko)}</a>&nbsp;${num(n)}`;
   const total = (b) => inJapan(b.leaf, b.id), groups = kinds.map(([ko, paper]) => [ko, paper, BUTTONS.filter((b) => b.re && kindOf(b) === paper && total(b)).sort((a, b) => total(b) - total(a)), dishes.filter((x) => kindOf(x.d) === paper).sort((a, b) => b.list.length - a.list.length)]).filter((g) => g[2].length + g[3].length);
   const title = `일본 음식 이름 ${foods.length}가지로 맛집 찾기 | 식권 자판기`;
   const desc = `도미밥, 규카츠, 명란, 수프 카레처럼 먹고 싶은 음식 이름으로 찾아요. 일본어로 물은 AI의 답에 그 음식이 나온 식당, 카페, 사우나를 모았어요. 출처 GenRank.com, ${edText}`;
-  const body = `<section class="sec sec-first"><h1>무엇을 드시고 싶으세요?</h1><p>AI가 일본어로 가게를 소개한 글에서 음식 이름 ${foods.length}가지와 목욕 시설 이름 ${dishes.length - foods.length}가지를 찾아 모았어요. 숫자는 그 말이 나온 식권의 수예요.</p></section>
-${origins.length ? `<section class="sec"><h2>한 고장에 몰린 음식</h2><p>묻는 말에는 음식 이름이 없어요. 그런데도 답에 나온 음식은 제 고장을 찾아가 있었어요.</p><ul class="rows rows-2">${originRows(16)}</ul>${from(DINING, 'places-cafes')}</section>` : ''}
-${groups.map(([ko, paper, bs, ds]) => `<section class="sec"><h2 class="kind"><i class="paper-${paper}"></i>${ko}</h2><p class="hit-chips">${bs.map((b) => chip(b.id, b.ko, total(b))).join('')}</p>${ds.length ? `<p class="hit-chips">${ds.map((x) => chip(x.d.id, x.d.ko, x.list.length)).join('')}</p>` : ''}</section>`).join('\n')}`;
+  const body = `<section class="sec sec-first"><h1>무엇을 드시고 싶으세요?</h1><p>색칠한 것은 자판기 버튼이고, 그 아래는 더 잘게 나눈 음식 이름 ${foods.length}가지와 목욕 시설 이름 ${dishes.length - foods.length}가지예요. 숫자는 AI가 일본어로 소개한 글에 그 말이 나온 식권의 수예요. ${weekText}.</p></section>
+${origins.length ? `<section class="sec"><h2>한 고장에 몰린 음식</h2><p>묻는 말에는 음식 이름이 없어요. 그런데도 답에 나온 음식은 제 고장을 찾아가 있었어요.</p><ul class="rows rows-t rows-2">${originRows(16)}</ul>${from(DINING, 'places-cafes')}</section>` : ''}
+${groups.map(([ko, paper, bs, ds]) => `<section class="sec"><h2 class="kind"><i class="paper-${paper}"></i>${ko}</h2><p class="hit-chips">${bs.map((b) => chip(b.id, b.ko, total(b), b.paper)).join('')}</p>${ds.length ? `<p class="names">${ds.map((x) => `<span>${name(x.d.id, x.d.ko, x.list.length)}</span>`).join(' ')}</p>` : ''}</section>`).join('\n')}`;
   await put('d', page({ title, desc, url: url('/d/'), image: og('d'), c }, body), 0.7);
   ogJobs.push({ out: 'd', kind: 'home', title: '무엇을\n드시고 싶으세요?', sub: `일본어 답에 나온 음식 이름 ${foods.length}가지`, keys: ['taimeshi', 'gyukatsu', 'mentaiko', 'soup-curry', 'turkey-rice', 'kurobuta', 'purin', 'omurice'].filter((id) => dishShops.get(id).length).map((id) => [BUTTON[id].ko, BUTTON[id].ja, BUTTON[id].paper]) });
 }
@@ -261,13 +254,14 @@ ${groups.map(([ko, paper, bs, ds]) => `<section class="sec"><h2 class="kind"><i 
   const total = (r) => Object.values(r.count).reduce((a, b) => a + b, 0);
   const blocks = AREAS.map(([area, areaKo]) => {
     const prefs = Object.keys(PREF).filter((p) => PREF[p][2] === area && byPref[p]);
-    const inner = prefs.map((p) => `<li data-pref><h3>${esc(PREF[p][1])}</h3><p>${byPref[p].sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0) || total(b) - total(a)).map((r) => `<a class="chip" href="${BASE}/r/${r.slug}/" data-i="${regions.indexOf(r)}" data-find="${esc(hay(r))}">${esc(r.name_ko)}</a>`).join('')}</p></li>`).join('');
+    const solo = prefs.filter((p) => byPref[p].length === 1 && PREF[p][1].startsWith(byPref[p][0].name_ko)), town = (r) => `<a class="chip" href="${BASE}/r/${r.slug}/" data-i="${regions.indexOf(r)}" data-find="${esc(hay(r))}">${esc(r.name_ko)}</a>`;
+    const inner = (solo.length ? `<li class="is-solo"><p>${solo.map((p) => town(byPref[p][0])).join('')}</p></li>` : '') + prefs.filter((p) => !solo.includes(p)).map((p) => `<li data-pref><h3>${esc(PREF[p][1])}</h3><p>${byPref[p].sort((a, b) => (a.parent ? 1 : 0) - (b.parent ? 1 : 0) || total(b) - total(a)).map(town).join('')}</p></li>`).join('');
     return `<section class="area" data-area><h2>${areaKo}</h2><ul>${inner}</ul></section>`;
   }).join('');
   const title = `일본 동네 ${regions.length}곳에서 고르기 | 식권 자판기`;
   const desc = `후쿠오카, 오사카, 도쿄, 교토, 삿포로, 나하까지 일본 동네 ${regions.length}곳. 동네나 가게 이름으로 찾으면 일본어로 물었을 때 AI가 추천한 식당, 카페, 사우나가 나와요. 출처 GenRank.com`;
   const body = `<section class="sec sec-first"><h1>어느 동네에서 드세요?</h1>
-<form class="finds" role="search" action="${BASE}/regions/" data-find-form><label for="q">동네, 음식, 가게 이름</label><input class="find" id="q" name="q" type="search" placeholder="난바, 라멘, 이치란" autocomplete="off" enterkeyhint="go"><button class="btn btn-red" type="submit">찾기</button><button class="btn" type="button" data-near>내 주변</button></form>
+<form class="finds" role="search" action="${BASE}/regions/" data-find-form><label for="q">동네, 음식, 가게 이름</label><input class="find" id="q" name="q" type="search" placeholder="하카타역, 라멘, 이치란" autocomplete="off" enterkeyhint="go"><button class="btn btn-red" type="submit">찾기</button><button class="btn" type="button" data-near>내 주변</button></form>
 <p class="fine" data-tip>‘후쿠오카 모츠나베’처럼 함께 넣어도 돼요. <a href="${BASE}/d/">음식 이름 ${foods.length}가지에서 고르기</a></p>
 <div data-hits aria-live="polite" hidden></div></section>
 <div class="two two-map sec" data-all><div>${blocks}</div><div class="map-side">${standMap('map-regions')}${mapKey}${from(DINING)}</div></div>`;
@@ -280,84 +274,85 @@ ${groups.map(([ko, paper, bs, ds]) => `<section class="sec"><h2 class="kind"><i 
   const row = (leaf) => facts.silent[leaf], P = PANELS;
   const table = (head, rows) => `<div class="scroll"><table class="tbl"><thead><tr><th>${head}</th>${P.map((p) => `<th class="n">${WHAT[p.leaf]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
   const silentTbl = table('답에 적힌 것', [...SPOKEN, ...SILENT].map((t) => `<tr><td>${esc(t.ko)}</td>${P.map((p) => { const n = row(p.leaf).terms[t.id].n; return `<td class="n">${num(n)}번<small>${share(n, row(p.leaf).mentions)}</small></td>`; }).join('')}</tr>`).join(''));
-  const says = (id, k = 3) => D.terms[id].ex.slice(0, k).map((e) => `<li><q lang="ja">${esc(e.text)}</q><span>${rlink(e.region)}, ${esc(aiName(e.ai))} ${ask(DINING, e.region)}</span></li>`).join('');
   const doors = MUST.map((m) => ({ ...m, all: mustAll(m.id), list: doorOf(m.id) })).filter((m) => m.all).sort((a, b) => b.all - a.all);
-  const doorTbl = table('답에 적힌 말', doors.map((m) => `<tr><td>${esc(m.ko)}${ja(m.ja).replace('<span', ' <span')}</td>${P.map((p) => { const n = facts.must[p.leaf][m.id] || 0; return `<td class="n${n ? '' : ' is-zero'}">${n ? `${n}장` : '0'}</td>`; }).join('')}</tr>`).join(''));
-  const doorList = doors.filter((m) => m.list.length).map((m) => `<details class="more"><summary>${esc(m.ko)}, ${m.list.length}장 모두 보기</summary><ul class="rows">${m.list.map((t) => `<li><a href="${BASE}${ticketPath(t)}"><b>${tname(t)}</b><span>${esc(nameOf(t.region))} ${esc(kindText(t)[0].ko)}</span></a>${seen(t)}</li>`).join('')}</ul></details>`).join('');
+  const doorRow = (m) => `<tr><td>${esc(m.ko)}${ja(m.ja).replace('<span', ' <span')}</td>${P.map((p) => { const n = facts.must[p.leaf][m.id] || 0; return `<td class="n${n ? '' : ' is-zero'}">${n ? `${n}장` : '0'}</td>`; }).join('')}</tr>`;
+  const doorTbl = `${table('답에 적힌 말', doors.slice(0, 8).map(doorRow).join(''))}${doors.length > 8 ? `<details class="more"><summary>드물게 나온 말 ${doors.length - 8}가지 더 보기</summary>${table('답에 적힌 말', doors.slice(8).map(doorRow).join(''))}</details>` : ''}`;
+  const shopRow = (t, more) => `<li><a href="${BASE}${ticketPath(t)}"><b>${tname(t)}</b><span>${more}</span></a>${seen(t)}</li>`;
+  const doorList = `<details class="more"><summary>그렇게 적힌 집 모두 보기</summary>${doors.filter((m) => m.list.length).map((m) => `<h3>${esc(m.ko)} ${m.list.length}장</h3><ul class="rows">${m.list.map((t) => shopRow(t, `${esc(nameOf(t.region))} ${esc(kindText(t)[0].ko)}`)).join('')}</ul>`).join('')}</details>`;
+  // 남성 전용이라고 한 답과 그 말이 없는 답이 섞여 있는 곳. 두 편 이상이 그렇게 적은 곳을 앞에 두고, 그 안에서는 말이 없는 답이 많은 곳부터
+  const men = doorOf('men', BATH), muted = men.filter((t) => t.by?.men && t.by.men < t.told).sort((a, b) => (b.by.men > 1) - (a.by.men > 1) || (b.told - b.by.men) - (a.told - a.by.men) || b.told - a.told), muteRow = (t) => shopRow(t, `${esc(nameOf(t.region))}, 답 ${t.told}편 중 ${t.by.men}편만 남성 전용이라고 적음`);
   const dishes = N[DINING].buttons.filter((x) => BUTTON[x[0]].re).slice(0, 14), maxN = dishes[0][1];
   const western = ['italian', 'french', 'yoshoku', 'steak', 'hotel', 'kakkoku', 'cafe'];
-  const bars = `<ul class="bars">${dishes.map(([id, n]) => `<li><a href="${BASE}/d/${id}/">${esc(BUTTON[id].ko)}</a><span><i class="paper-${western.includes(id) ? 'yo' : 'umi'}" style="width:${((n / maxN) * 100).toFixed(1)}%"></i></span><b>${num(n)}</b></li>`).join('')}</ul><p class="bar-key"><i class="paper-yo"></i> 서양식 <i class="paper-umi"></i> 일본·아시아 음식</p>`;
+  const bars = `<ul class="bars">${dishes.map(([id, n]) => `<li><a href="${BASE}/d/${id}/">${esc(BUTTON[id].ko)}</a><span><i${western.includes(id) ? ' class="paper-yo"' : ''} style="width:${((n / maxN) * 100).toFixed(1)}%"></i></span><b>${num(n)}</b></li>`).join('')}</ul><p class="bar-key"><i class="paper-yo"></i> 서양식 <i></i> 일본·아시아 음식. 숫자는 식권의 수</p>`;
   const most = BUTTON[dishes[0][0]].ko, ra = dishes[0][0] === 'ramen' ? null : dishes.find((x) => x[0] === 'ramen')?.[1];
   const known = [...K.names].sort((a, b) => b.answers - a.answers), never = known.filter((k) => !k.answers).length;
-  const men = facts.must[BATH].men, title = `이치란은 일본어 답 ${num(K.answers)}편 중 ${ichiran.answers}편 | 식권 자판기`;
-  const desc = `일본어로 물은 AI의 답 ${num(ed.counts.answers)}편을 세었어요. 이치란은 식당 답 ${num(K.answers)}편 중 ${ichiran.answers}편에 나오고, ${WHAT[BATH]} 식권 ${num(N[BATH].shops)}장 중 ${men}장은 남성 전용이에요. 세는 방법과 근거를 함께 적었어요. 출처 GenRank.com`;
+  const title = mute ? `남성 전용이라는 말이 빠진 일본 사우나 추천 ${mute}번 | 식권 자판기` : '답을 세어 알아낸 것 | 식권 자판기';
+  const desc = `${muteFact || `일본어로 물은 AI의 답 ${num(ed.counts.answers)}편을 세었어요.`} 예약해야 들어간다고 적힌 집, ${gap ? `${gap}일 뒤에 다시 물으면 바뀌는 집, ` : ''}한 고장에 몰린 음식을 세는 방법과 함께 적었어요. 출처 GenRank.com, ${edText}`;
   const fresh = AG ? freshOf(DINING) : 0;
+  const some = (list, k, row, more) => `<ul class="rows rows-t">${list.slice(0, k).map(row).join('')}</ul>${list.length > k ? `<details class="more"><summary>${more}</summary><ul class="rows rows-t">${list.slice(k).map(row).join('')}</ul></details>` : ''}`;
+  const zero = known.filter((k) => !k.answers), named = known.filter((k) => k.answers);
   const body = `<article class="read"><h1>답을 세어 알아낸 것</h1>
 <p>GenRank.com이 일본어로 물어 모은 답 ${num(ed.counts.answers)}편을 세었어요. 동네 ${ed.counts.regions}곳의 식당, 카페, ${WHAT[BATH]} 질문 ${ed.counts.questions}개의 답이에요. 아래 숫자는 우리가 센 것이고 GenRank.com의 점수나 순위가 아니에요. ${src}</p>
 
-<section id="known"><h2>낯익은 이름은 거의 안 나와요</h2>
-<p class="big"><b>${num(K.answers)}편 중 ${ichiran.answers}편</b>일본어로 물은 식당 답 가운데 이치란이 나온 답</p>
-<p>한국 여행자에게 낯익은 이름 ${known.length}개를 우리가 골라 찾아봤어요. ${never ? `${never}개는 한 번도 나오지 않았고, ` : ''}가장 많이 나온 ${esc(known[0].ko)}도 ${known[0].answers}편이에요. 전등 하나가 답 한 편이에요. 이름을 눌러 보세요.</p>
-${lamps(K, c)}
-<p>적게 나온다고 맛이 없다는 뜻은 아니에요. 질문이 ‘추천 레스토랑’이라 체인점은 원래 잘 안 나와요.</p>
-<div class="scroll"><table class="tbl"><thead><tr><th>이름</th><th class="n">나온 답</th><th>GenRank.com의 그 답</th></tr></thead><tbody>${known.map((k) => `<tr><td>${esc(k.ko)} ${ja(k.ja)}</td><td class="n">${k.answers}편</td><td>${k.regions.slice(0, 8).map((s) => (byslug.has(s) ? `<a href="${grQuestion(`${DINING}--${s}`)}" rel="noopener">${esc(nameOf(s))}</a>` : esc(s))).join(', ') || '없음'}${k.regions.length > 8 ? ` 외 ${k.regions.length - 8}곳` : ''}</td></tr>`).join('')}</tbody></table></div>${from(DINING)}</section>
-
-<section id="door"><h2>모르고 가면 문 앞에서 돌아서는 집</h2>
-<p class="big"><b>${men}장</b>${WHAT[BATH]} 식권 ${num(N[BATH].shops)}장 중 남성 전용이라고 적힌 것</p>
-<p>추천 이유를 길게 적은 답 속에 ‘남성 전용’, ‘예약 필수’ 같은 말이 한 줄씩 묻혀 있어요. 그런 말이 있는 집은 식권 맨 위에 크게 찍었어요. 답마다 말이 다른 집은 한쪽을 고르지 않고 다르다고 적었어요.</p>
-${doorTbl}
+<section id="door"><h2>남성 전용이라는 말이 빠진 추천이 있어요</h2>
+${mute ? `<p class="big"><b>${H.told}번 중 ${mute}번</b>남성 전용이라고 적힌 목욕 시설을 그 말 없이 추천</p>
+<p>동네마다 AI 여러 곳의 답을 모아 보니 ${WHAT[BATH]} 식권 ${H.shops}장에 남성 전용이라는 말이 있었어요. 그런데 AI가 그곳들을 추천한 ${H.told}번 가운데 ${mute}번은 남자 이야기가 한 마디도 없어요. 두 편 이상이 남성 전용이라고 적은 ${H.sure.shops}장만 따로 세어도 ${H.sure.told}번 가운데 ${H.sure.told - H.sure.said}번이 그래요.</p>
+<p>말이 없는 답이 틀렸다는 뜻은 아니에요. 그사이 여성도 들어가게 바뀌었을 수도 있어요. 어느 쪽인지 답만 보고는 알 수 없어서, 식권에는 몇 편이 그렇게 적었는지 함께 찍었어요.</p>
+${some(muted, 6, muteRow, `나머지 ${muted.length - 6}장 보기`)}` : ''}
+<p>남성 전용 말고도 모르고 가면 돌아서게 되는 말이 긴 답 속에 한 줄씩 묻혀 있어요. 그런 말이 있는 집은 식권 맨 위에 크게 찍었어요.</p>
+${doorTbl}${mute && men.length > H.shops ? `<p class="fine">남성 전용 ${men.length}장 가운데 ${men.length - H.shops}장은 같은 시설을 말한 이웃 동네의 답에서 옮겨 적었어요.</p>` : ''}
 ${doorList}${from(...LEAVES)}</section>
 
-${AG ? `<section id="again"><h2>${gap}일 뒤에 다시 물으니 식당 ${fresh >= 46 && fresh <= 56 ? '절반이' : `${fresh}%가`} 새 집이에요</h2>
-<p class="big"><b>${fresh}%</b>이번에 새로 나온 식당의 비율</p>
-<p>${monthDay(AG.from)}과 ${monthDay(AG.to)}에 같은 질문을 같은 AI에 물은 답을 견줬어요. 이름 표기가 조금 달라도 같은 집이면 같은 집으로 셌어요. 카페는 ${freshOf('places-cafes')}%, ${WHAT[BATH]}은 ${freshOf(BATH)}%가 새 집이에요. 두 번 다 나온 집은 식권에 그렇게 적어 두었어요. 일본 자료는 매달 1일에 새로 나오니, 여행 날짜가 다가오면 다시 뽑아 보세요.</p>${from(...LEAVES)}</section>` : ''}
-
 <section id="standout"><h2>세기만 했는데 향토 음식 지도가 나왔어요</h2>
-<p class="big"><b>${facts.originOf}가지 중 ${facts.origin.length}가지</b>식권 다섯 장 이상에 나온 음식 가운데, 그 식권의 절반 이상이 한 현에 몰린 것</p>
-<p>묻는 말은 ${ja('「松山でおすすめのレストランは？」')}처럼 추천 식당이나 카페를 묻는 것뿐이고, 질문 ${num(ed.counts.questions)}개 어디에도 음식 이름은 없어요. 답에 나온 음식 이름을 세어 봤더니 ${esc(facts.origin.slice(0, 3).map((o) => `${BUTTON[o.id].ko}${josa(BUTTON[o.id].ko, '은', '는')} ${o.all}장 ${o.n === o.all ? '모두' : `중 ${o.n}장이`} ${o.pref}`).join(', '))}에서 나왔어요.</p>
-<ul class="rows rows-2">${originRows(facts.origin.length)}</ul>
-<p class="fine">도쿄처럼 식권이 원래 많은 현은 무엇이든 많이 나와요. 그래서 그 현의 몫보다 다섯 배 넘게 몰린 것만 넣었어요.</p>
+<p>묻는 말은 ${ja('「松山でおすすめのレストランは？」')}처럼 추천 식당이나 카페를 묻는 것뿐이고, 질문 ${num(ed.counts.questions)}개 어디에도 음식 이름은 없어요. 그런데 식권 다섯 장 이상에 나온 음식 ${facts.originOf}가지 가운데 ${facts.origin.length}가지는 그 식권의 절반 이상이 한 현에 몰려 있어요.</p>
 ${standMap('map-facts')}${mapKey}
-<p>지도는 동네마다 유난히 자주 나온 음식을 하나씩 찍은 거예요. 세 장 이상이고 전국 평균의 두 배가 넘는 것 가운데, 장수와 배수를 함께 봐서 골라요. 이 음식이 그 동네 자판기의 큰 버튼이 돼요.</p>${from(DINING, 'places-cafes')}</section>
+<p class="fine">지도에는 동네마다 유난히 자주 나온 음식을 하나씩 찍었어요. 세 장 이상이고 전국 평균의 두 배가 넘는 것 가운데 장수와 배수를 함께 봐서 골라요. 이 음식이 그 동네 자판기의 큰 버튼이 돼요.</p>
+${some(origins, 6, originRow, `나머지 ${origins.length - 6}가지 보기`)}
+<p class="fine">도쿄처럼 식권이 원래 많은 현은 무엇이든 많이 나와요. 그래서 그 현의 몫보다 다섯 배 넘게 몰린 것만 넣었어요.</p>${from(DINING, 'places-cafes')}</section>
+
+${AG ? `<section id="again"><h2>${gap}일 뒤에 다시 물으니 식당의 <span class="nb">${fresh}%가</span> 새 집이에요</h2>
+<p>GenRank.com이 ${monthDay(AG.from)}과 ${monthDay(AG.to)}에 같은 질문을 같은 AI에 물은 답을 견줬어요. 이름 표기가 조금 달라도 같은 집이면 같은 집으로 셌어요. 카페는 ${freshOf('places-cafes')}%, ${WHAT[BATH]}은 ${freshOf(BATH)}%가 새 집이에요. 한 번 나온 추천이 그 동네의 정답은 아니라는 뜻이에요. 두 번 다 나온 집은 식권에 그렇게 적어 두었어요.</p>${from(...LEAVES)}</section>` : ''}
 
 <section id="word"><h2>‘레스토랑’이라고 물으면 ${esc(most)}${josa(most, '이', '가')} 가장 많아요</h2>
-<p class="big"><b>${num(maxN)}집</b>${esc(most)}${ra ? `. 라멘은 ${num(ra)}집` : ''}</p>
-<p>GenRank.com의 질문은 ${ja('「博多でおすすめのレストランは？」')}처럼 생겼어요. 음식 이름을 넣지 않고 묻는 말이라 라멘집이나 우동집은 뒤로 밀리고, 서양 음식점이 앞에 나와요. 그래서 답을 그대로 늘어놓지 않고 음식 버튼으로 다시 나눴어요.</p>
+<p>${esc(most)} 식권이 ${num(maxN)}장${ra ? `이고 라멘은 ${num(ra)}장` : ''}이에요. GenRank.com의 질문은 ${ja('「博多でおすすめのレストランは？」')}처럼 생겨서, 라멘집이나 우동집은 뒤로 밀리고 서양 음식점이 앞에 나와요. 그래서 답을 그대로 늘어놓지 않고 음식 버튼으로 다시 나눴어요.</p>
 ${bars}${from(DINING)}</section>
 
+<section id="known"><h2>낯익은 이름은 거의 안 나와요</h2>
+<p>한국 여행자에게 낯익은 이름 ${known.length}개를 우리가 골라 식당 답 ${num(K.answers)}편에서 찾아봤어요. 전등 하나가 답 한 편이에요. 이름을 누르면 그 집이 나온 답에 불이 들어와요.</p>
+${lamps(K, c)}
+<p>가장 많이 나온 ${esc(known[0].ko)}도 ${known[0].answers}편이에요.${zero.length ? ` ${esc(zero.map((k) => k.ko).join(', '))}${josa(zero.at(-1).ko, '은', '는')} 한 번도 나오지 않았어요.` : ''} 맛이 없다는 뜻은 아니에요. 질문이 ‘추천 레스토랑’이라 체인점은 원래 잘 안 나와요.</p>
+<details class="more"><summary>이름마다 나온 답 보기</summary><div class="scroll"><table class="tbl"><thead><tr><th>이름</th><th class="n">나온 답</th><th>GenRank.com 원문</th></tr></thead><tbody>${named.map((k) => `<tr><td>${esc(k.ko)}<small lang="ja">${esc(k.ja)}</small></td><td class="n">${k.answers}편</td><td>${k.regions.slice(0, 8).map((s) => (byslug.has(s) ? `<a href="${grQuestion(`${DINING}--${s}`)}" rel="noopener">${esc(nameOf(s))}</a>` : esc(s))).join(', ')}${k.regions.length > 8 ? ` 외 ${k.regions.length - 8}곳` : ''}</td></tr>`).join('')}</tbody></table></div></details>${from(DINING)}</section>
+
 <section id="silent"><h2>쉬는 날은 거의 알려 주지 않아요</h2>
-<p class="big"><b>${D.terms.teikyu.n}번</b>식당을 ${num(D.mentions)}번 소개하는 동안 쉬는 날을 말한 횟수</p>
-<p>값은 ${pct(D.terms.yosan.n, D.mentions)}%, 역에서 걷는 시간은 ${pct(D.terms.toho.n, D.mentions)}%가 적어 줘요. 하지만 쉬는 날, 현금만 받는지, 외국어 메뉴가 있는지는 거의 없어요. 그래서 식권마다 지도 단추를 두고, 점원에게 물어볼 말을 넣었어요.</p>
-${silentTbl}
-${says('teikyu') ? `<h3>드물게 쉬는 날을 알려 준 답</h3><ul class="says">${says('teikyu')}</ul>` : ''}${from(...LEAVES)}</section>
+<p>식당을 ${num(D.mentions)}번 소개하는 동안 쉬는 날을 말한 것은 ${D.terms.teikyu.n}번이에요. 값은 ${pct(D.terms.yosan.n, D.mentions)}%, 역에서 걷는 시간은 ${pct(D.terms.toho.n, D.mentions)}%가 적어 줘요. 현금만 받는지, 외국어 메뉴가 있는지도 거의 없어요. 그래서 식권마다 지도 단추를 두고, 점원에게 물어볼 말을 넣었어요.</p>
+${silentTbl}${from(...LEAVES)}</section>
 </article>`;
   await put('facts', page({ title, desc, url: url('/facts/'), image: og('facts'), c }, body), 0.9);
-  ogJobs.push({ out: 'facts', kind: 'fact', title: `${num(K.answers)}편 중 ${ichiran.answers}편`, sub: '일본어로 물은 식당 답에 이치란이 나온 수', at: ichiran.at, all: K.answers });
+  ogJobs.push(mute ? { out: 'facts', kind: 'fact', title: `${H.told}번 중 ${mute}번`, sub: '남성 전용이라고 적힌 사우나를 그 말 없이 추천', at: Array.from({ length: mute }, (_, i) => i), all: H.told } : { out: 'facts', kind: 'fact', title: `${num(K.answers)}편 중 ${ichiran.answers}편`, sub: '일본어로 물은 식당 답에 이치란이 나온 수', at: ichiran.at, all: K.answers });
 }
 
 // ── 만든 방법과 한계 ──
 {
-  const title = '만든 방법과 한계 | 식권 자판기';
+  const title = '만든 방법과 한계 | 식권 자판기', dine = (f) => shopsAll.filter((t) => t.leaf === DINING && f(t)).length;
   const desc = `GenRank.com API로 받은 일본어 답 ${num(ed.counts.answers)}편이 식권 ${num(ed.counts.shops)}장이 되기까지, 어떤 규칙을 썼고 무엇을 믿으면 안 되는지 적었어요.`;
   const body = `<article class="read"><h1>만든 방법과 한계</h1>
-<section><h2>누구를 위한 자판기인가요</h2><p>일본에서 저녁 먹을 집을 정해야 하는데 일본어를 모르는 여행자요. 숙소를 나서면서 동네와 음식을 골라 식권을 뽑고, 가게 문 앞에서 점원에게 보여주면 돼요. 일본어로 묻고 읽어야 나오는 답을 한국어 버튼으로 바꿨어요.</p></section>
-<section><h2>식권은 이렇게 만들어요</h2><ol class="steps"><li>GenRank.com이 매달 1일 일본에서 AI ${ed.ais.length}곳에 일본어로 물은 답을 API로 받아요. 동네 ${ed.counts.regions}곳, 질문 ${ed.counts.questions}개예요. 식당 질문은 ${ja('「博多でおすすめのレストランは？」')} 꼴이고 동네 이름만 바뀌어요. 질문 하나마다 자판기 쪽이 하나씩 있어요.</li><li>답에서 가게 하나를 소개한 부분만 떼어 음식, 값, 역, 여는 때를 규칙으로 읽어요. 못 읽으면 비워 둬요. 그래서 값이나 역이 없는 식권도 있어요. AI에게 요약이나 번역을 시키지 않아요.</li><li>‘남성 전용’, ‘예약 필수’처럼 모르고 가면 돌아서게 되는 말은 식권 맨 위에 찍어요. 답마다 여는 때가 다르면 하나를 고르지 않고 모두 적어요.</li><li>음식 낱말로 버튼 ${BUTTONS.filter((b) => b.re).length}개에 나눠 담아요. 낱말 목록은 미리 정해 두었고, 어느 버튼에 들어갈지는 답의 글이 정해요. 도미밥, 규카츠처럼 더 잘게 나눈 음식 이름 ${foods.length}가지도 찾아서 식권의 메뉴에 적고, 전국 식권의 15% 이상이 한 동네에 몰린 음식은 그 동네 자판기의 버튼으로 올려요.</li><li>서로 다른 회사의 AI가 많이 추천한 집부터 내줘요. AI ${ed.ais.length}곳 중 ${ed.ais.filter((a) => a.provider === 'Google').length}곳이 구글 것이라, AI 수만 세면 구글 답에 기울어요. 같으면 답에서 먼저 나온 집이 앞이고, 이름만 나온 집은 맨 뒤예요. 식당 식권 ${num(A.shops)}장 중 ${num(A.one)}장은 AI 한 곳만 추천한 집이에요.</li></ol></section>
-<section><h2>믿으면 안 되는 것</h2><ul class="dots"><li>AI가 추천했다는 건 맛있다는 뜻이 아니에요. 답에 이름이 나왔다는 뜻이에요.</li><li>문을 닫았거나 이름이 바뀐 가게가 섞여 있을 수 있어요. 값과 여는 때도 옛날 것일 수 있어요. 가기 전에 지도를 꼭 확인하세요.</li><li>질문 하나에 AI마다 답이 하나씩이라, 다시 물으면 다른 집이 나올 수 있어요.</li><li>일본 자료는 한 달에 한 번 새로 나와요. 지금 자료는 ${esc(edText)}이에요.</li><li>가게 이름의 한글 읽기는 틀릴 수 있어요. 사람이나 가게 이름은 같은 한자도 여러 가지로 읽어요. 읽는 법이 확실하지 않은 ${num(ed.counts.guess)}장에는 ‘읽기는 짐작이에요’라고 적었어요. 점원에게는 일본어 이름을 보여 주세요. 메뉴는 낱말표로 끝까지 풀리는 것만 우리말로 적었어요.</li><li>낱말표, 가게 이름 읽기, 점원에게 보여주는 일본어 문장은 AI 도구(Claude)로 만들었어요. 일본어를 모어로 쓰는 사람의 확인은 아직 받지 못했어요. 알레르기가 심하면 화면만 믿지 말고 가게에 꼭 다시 확인하세요.</li></ul></section>
+<section><h2>누구를 위한 자판기인가요</h2><p>일본에서 오늘 먹을 집을 정해야 하는데 일본어를 모르는 여행자예요. 숙소를 나서면서 동네와 음식을 골라 식권을 뽑고, 가게 문 앞에서 점원에게 보여주면 돼요. 일본어로 묻고 읽어야 나오는 답을 한국어 버튼으로 바꿨어요.</p></section>
+<section><h2>식권은 이렇게 만들어요</h2><ol class="steps"><li>GenRank.com이 한 달에 한 번 AI ${ed.ais.length}곳에 일본어로 물은 답을 API로 받아요. 동네 ${ed.counts.regions}곳, 질문 ${ed.counts.questions}개예요. 식당 질문은 ${ja('「博多でおすすめのレストランは？」')} 꼴이고 동네 이름만 바뀌어요. 질문 하나마다 자판기 쪽이 하나씩 있어요.</li><li>답에서 가게 하나를 소개한 부분만 떼어 음식, 값, 역, 여는 때를 규칙으로 읽어요. 답에 없거나 못 읽으면 비워 둬요. 식당 식권 ${num(A.shops)}장 가운데 값이 적힌 것은 ${pct(dine((t) => t.budget || t.meals), A.shops)}%, 가는 길은 ${pct(dine((t) => t.access), A.shops)}%, 여는 때는 ${pct(dine((t) => t.hours || t.differ), A.shops)}%뿐이에요. AI에게 요약이나 번역을 시키지 않아요.</li><li>‘남성 전용’, ‘예약 필수’처럼 모르고 가면 돌아서게 되는 말은 식권 맨 위에 찍어요. 답마다 여는 때가 다르면 하나를 고르지 않고 모두 적어요.</li><li>음식 낱말로 버튼 ${BUTTONS.filter((b) => b.re).length}개에 나눠 담아요. 낱말 목록은 미리 정해 두었고, 가게 이름과 답의 글에 그 낱말이 있으면 넣어요. 스시로, 이치란처럼 이름난 체인은 답에 이름만 나올 때가 많아 따로 적어 둔 표를 보고 넣어요. 도미밥, 규카츠처럼 더 잘게 나눈 음식 이름 ${foods.length}가지도 찾아서 식권의 메뉴에 적고, 전국 식권의 15% 이상이 한 동네에 몰린 음식은 그 동네 자판기의 버튼으로 올려요.</li><li>서로 다른 회사의 AI가 많이 추천한 집부터 내줘요. AI ${ed.ais.length}곳 중 ${ed.ais.filter((a) => a.provider === 'Google').length}곳이 구글 것이라, AI 수만 세면 구글 답에 기울어요. 같으면 답에서 먼저 나온 집이 앞이에요. 값도 가는 길도 여는 때도 메뉴도 없는 집은 뒤로, 이름만 나온 집은 맨 뒤로 보내고, 지점이 여럿인 이름은 한 장만 먼저 내줘요. 식당 식권 ${num(A.shops)}장 중 ${num(A.one)}장은 AI 한 곳만 추천한 집이에요.</li></ol></section>
+<section><h2>믿으면 안 되는 것</h2><ul class="dots"><li>AI가 추천했다는 건 맛있다는 뜻이 아니에요. 답에 이름이 나왔다는 뜻이에요.</li><li>문을 닫았거나 이름이 바뀐 가게가 섞여 있을 수 있어요. 값과 여는 때도 옛날 것일 수 있어요. 가기 전에 지도를 꼭 확인하세요.</li><li>질문 하나에 AI마다 답이 하나씩이라, 다시 물으면 다른 집이 나올 수 있어요.</li><li>일본 자료는 한 달에 한 번 새로 나오니 그사이 바뀐 것은 몰라요. 지금 자료는 ${esc(edText)}이에요.</li><li>가게 이름의 한글 읽기는 틀릴 수 있어요. 사람이나 가게 이름은 같은 한자도 여러 가지로 읽어요. 읽는 법이 확실하지 않은 ${num(ed.counts.guess)}장에는 ‘읽기는 짐작이에요’라고 적었어요. 점원에게는 일본어 이름을 보여 주세요. 메뉴는 낱말표로 끝까지 풀리는 것만 우리말로 적었어요.</li><li>가게 이름 읽기와 점원에게 보여주는 일본어 문장은 일본어를 모어로 쓰는 사람의 확인을 아직 받지 못했어요. 일본 가게에서 써 보지도 못했어요. 알레르기가 심하면 화면만 믿지 말고 가게에 꼭 다시 확인하세요.</li></ul></section>
 <section><h2>쓴 자료</h2>
-<h3>GenRank.com API v2, 일본 지수</h3><ul class="dots"><li><code>/runs</code> 새 측정이 끝났는지 날마다 확인해요.</li><li><code>/regions</code>, <code>/models</code> 측정하는 동네와 AI 목록이에요.</li><li><code>/questions/results</code>, <code>/questions/{slug}/results</code> 이번 측정과 지난 측정의 답이에요.</li></ul>
-<p>답 전체는 싣지 않아요. 가게를 소개한 문장을 답마다 하나까지만 따오고, 나머지는 GenRank.com 링크로 볼 수 있게 했어요. API 열쇠는 자료를 받을 때만 쓰고 사이트에는 들어 있지 않아요.</p>
+<h3>GenRank.com API, 일본 지수</h3><p>이번 측정과 지난 측정의 답, 측정하는 동네와 AI 목록을 받아요. 새 측정이 끝났는지는 날마다 확인해요. 답 전체는 싣지 않아요. 가게를 소개한 문장을 답마다 하나까지만 따오고, 나머지는 GenRank.com 링크로 볼 수 있게 했어요. API 열쇠는 자료를 받을 때만 쓰고 사이트에는 들어 있지 않아요.</p>
 <h3>함께 쓴 자료</h3><ul class="dots"><li>환율: 유럽중앙은행 고시(frankfurter.dev)</li><li>일본 공휴일: 일본 내각부 공개 자료</li><li>동네 위치: GeoNames(CC BY 4.0)</li><li>지도 바탕: Natural Earth</li><li>글꼴: IBM Plex Sans KR·JP, 갈무리11(모두 OFL)</li></ul></section>
-<section><h2>AI마다 답한 수</h2><div class="scroll"><table class="tbl"><thead><tr><th>AI</th><th class="n">답한 질문</th><th class="n">추천한 가게</th></tr></thead><tbody>${facts.ai.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.answered}/${a.asked}</td><td class="n">${num(a.shops)}</td></tr>`).join('')}</tbody></table></div></section>
 <section><h2>만든 까닭</h2><p>GenRank.com 개발·영상 공모전 2027에 낸 작품이에요. GenRank.com이 만들거나 보증한 서비스가 아니에요.${REPO ? ` 코드는 <a href="${esc(REPO)}" rel="noopener">GitHub</a>에 있어요.` : ''}</p></section></article>`;
   await put('about', page({ title, desc, url: url('/about/'), image: og('home'), c }, body), 0.5);
 }
 
 // ── 내 식권, 없는 쪽 ──
 {
-  const body = `<section class="sec sec-first"><h1>내 식권</h1><p>담아 둔 식권은 이 휴대폰에만 남아요. 로그인은 없고 인터넷이 끊겨도 열려요.</p>
-<p class="notice" data-book-state hidden></p><div class="book" data-book></div>
-<div data-book-empty hidden><p>아직 담은 식권이 없어요. 자판기에서 식권을 뽑고 ‘담기’를 눌러 보세요.</p><p><a class="btn btn-red" href="${BASE}/">자판기로</a></p></div></section>
-<section class="sec"><h2>다녀온 곳</h2><p>‘다녀왔어요’를 누르면 식권이 반으로 찢겨 여기에 남아요.</p><div class="book" data-stubs></div>
+  const body = `<section class="sec sec-first"><h1>내 식권</h1><p>담아 둔 식권은 이 휴대폰에만 남고, 인터넷이 끊겨도 열려요.</p>
+<p class="notice" data-book-state hidden></p><div class="book" data-book></div><p><button class="btn" type="button" data-pass-all hidden>모두 보내기</button></p>
+<div class="blank" data-book-empty hidden><p class="tk-top"><span lang="ja">食券</span><b>아직 빈 식권이에요</b></p><p>자판기에서 뽑은 식권에 있는 <span class="nb">‘담기’를</span> 누르면 여기에 모여요. 갈 날을 정하고, 한꺼번에 일행에게 보낼 수 있어요.</p><p><a class="btn btn-red" href="${BASE}/">자판기로</a></p></div>
+<p class="fine">지금 자료는 ${esc(edText)}이에요. 일본 자료는 한 달에 한 번 새로 나와요. 담아 둔 집이 새 자료에서 빠지면 그 식권에 적어 드려요.</p></section>
+<section class="sec"><h2>다녀온 곳</h2><p>‘다녀왔어요’를 누르면 식권이 여기로 옮겨져요.</p><div class="book" data-stubs></div>
 <noscript><p>내 식권은 자바스크립트를 켜야 볼 수 있어요. 자판기와 식권은 꺼져 있어도 볼 수 있어요.</p></noscript></section>`;
   await put('wallet', page({ title: '내 식권 | 식권 자판기', desc: '식권 자판기에서 담은 식권을 모아 봐요. 갈 날을 정하면 일본 공휴일인지 알려 주고, 새 자료에도 그 집이 나오는지 알려 줘요.', url: url('/wallet/'), image: og('home'), c }, body), 0);
   await writeFile(path.join(OUT, '404.html'), page({ title: '없는 쪽이에요 | 식권 자판기', desc: '찾는 쪽이 없어요.', url: url('/404.html'), image: og('home'), c }, `<section class="sec sec-first"><h1>품절이에요 ${ja('売切')}</h1><p>주소가 틀렸거나, 새 자료에서 그 가게가 빠졌어요.</p><p><a class="btn btn-red" href="${BASE}/">자판기로</a> <a class="btn" href="${BASE}/regions/">동네 고르기</a></p></section>`));
@@ -391,7 +386,7 @@ await writeFile(path.join(OUT, 'style.css'), css);
 // 점원에게 보여 줄 말은 인터넷이 끊겨도 떠야 해서 app.js 안에 넣는다
 const appJs = await readFile(path.join(ROOT, 'src/ui/app.js'), 'utf8');
 if (!appJs.includes('/*WORDS*/null')) throw new Error('app.js 에 /*WORDS*/null 자리가 없습니다.');
-await writeFile(path.join(OUT, 'app.js'), appJs.replace('/*WORDS*/null', JSON.stringify({ scenes: SCENES, people: PEOPLE, avoid: AVOID, panel: Object.fromEntries(BUTTONS.map((b) => [b.id, [SUB[b.leaf], b.ko, b.ja, unit(b.leaf), b.paper, ...(b.re ? [`${b.ko} ${b.ja} ${ALSO[b.id] || ''}`, inJapan(b.leaf, b.id)] : [])]]).concat(dishes.map(({ d, list }) => [d.id, [SUB[d.leaf], d.ko, d.ja, unit(d.leaf), d.paper, `${d.ko.replace(/ /g, '')} ${d.ja} ${d.also}`, list.length]]))), same: SAME, parts: PARTS, known: K.names.map((k) => [k.ko, k.ja, k.answers]), spots: nearSpots, dining: K.answers, stale: `GenRank.com에서 새 자료를 받지 못해 ${edText} 자료를 그대로 보여 드려요.` })));
+await writeFile(path.join(OUT, 'app.js'), appJs.replace('/*WORDS*/null', JSON.stringify({ scenes: SCENES, people: PEOPLE, avoid: AVOID, panel: Object.fromEntries(BUTTONS.map((b) => [b.id, [SUB[b.leaf], b.ko, b.ja, unit(b.leaf), b.paper, ...(b.re ? [`${b.ko} ${b.ja} ${ALSO[b.id] || ''}`, inJapan(b.leaf, b.id)] : [])]]).concat(dishes.map(({ d, list }) => [d.id, [SUB[d.leaf], d.ko, d.ja, unit(d.leaf), d.paper, `${d.ko.replace(/ /g, '')} ${d.ja} ${d.also}`, list.length]]))), same: SAME, parts: PARTS, known: K.names.map((k) => [k.ko, k.ja, k.answers]), spots: nearSpots, dining: K.answers, stale: c.staleText, src: from(...LEAVES) })));
 await writeFile(path.join(OUT, 'sw.js'), (await readFile(path.join(ROOT, 'src/ui/sw.js'), 'utf8')).replaceAll('__V__', v).replaceAll('__BASE__', BASE));
 await writeFile(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: '식권 자판기', short_name: '식권', description: '일본어로 물어 찾은 일본 맛집을 식권으로', start_url: `${BASE}/`, scope: `${BASE}/`, display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', lang: 'ko', icons: [{ src: `${BASE}/icon-192.png`, sizes: '192x192', type: 'image/png' }, { src: `${BASE}/icon-512.png`, sizes: '512x512', type: 'image/png' }, { src: `${BASE}/icon.svg`, sizes: 'any', type: 'image/svg+xml' }] }));
 await writeFile(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`);

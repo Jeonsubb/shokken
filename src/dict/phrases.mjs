@@ -1,6 +1,7 @@
 // 점원에게 보여 주는 말. 미리 정해 둔 문장만 쓰고, 화면에서 새로 지어내지 않는다.
 // 문장은 AI 도구(Claude)로 썼다. 일본어를 모어로 쓰는 사람의 확인은 아직 받지 않았다.
 // {n} 인원, {menu} 답 원문의 따옴표 속 메뉴, {x} 못 먹는 것(우리말에서는 {x} 새우를, {y} 새우). say 는 소리 내어 읽는 법이고 {N} 은 인원의 소리(니메이), {s} 는 못 먹는 것의 소리.
+// allergy 는 ‘알레르기예요’를 켰을 때 바꿔 쓰는 말이다.
 // ja 의 | 는 글자가 커서 줄이 바뀔 때 끊어도 되는 자리다. 화면과 소리에는 나오지 않는다.
 const card = { id: 'card', tab: '카드', ko: '카드로 낼 수 있나요?', ja: 'カードは|使えますか？', say: '카도와 츠카에마스카?' };
 const wait = { id: 'wait', tab: '대기 시간', ko: '얼마나 기다려야 하나요?', ja: 'どのくらい|待ちますか？', say: '도노쿠라이 마치마스카?' };
@@ -9,8 +10,10 @@ const order = { id: 'order', tab: '메뉴 이름', ko: '{menu} 하나 주세요.
 const best = { id: 'best', tab: '인기 메뉴', ko: '가장 많이 나가는 걸로 주세요.', ja: '一番人気の|ものを|お願いします。', say: '이치방 닌키노 모노오 오네가이시마스.' };
 const menuko = { id: 'menuko', tab: '한국어 메뉴', ko: '한국어나 영어 메뉴판이 있나요?', ja: '韓国語か英語の|メニューは|ありますか？', say: '칸코쿠고카 에이고노 메뉴와 아리마스카?' };
 const point = { id: 'point', tab: '이거 주세요', ko: '이걸로 주세요.', ja: 'これを|ください。', say: '코레오 쿠다사이.' };
-const avoid = { id: 'avoid', tab: '들어 있는지', ko: '{x} 못 먹어요. 이 음식에 들어 있나요?', ja: '{x}が|食べられません。|この料理に|入っていますか？', say: '{s}가 타베라레마셍. 코노 료리니 하잇테이마스카?', needs: 'avoid' };
-const allergy = { id: 'allergy', tab: '알레르기', ko: '{y} 알레르기가 있어요. 이 음식에 들어 있나요?', ja: '{x}の|アレルギーが|あります。|この料理に|入っていますか？', say: '{s}노 아레루기가 아리마스. 코노 료리니 하잇테이마스카?', needs: 'avoid' };
+const avoid = { id: 'avoid', tab: '들어 있는지', ko: '{x} 못 먹어요. 이 음식에 들어 있나요?', ja: '{x}が|食べられません。|この料理に|入っていますか？', say: '{s}가 타베라레마셍. 코노 료리니 하잇테이마스카?', needs: 'avoid',
+  allergy: { ko: '{y} 알레르기가 있어요. 이 음식에 들어 있나요?', ja: '{x}の|アレルギーが|あります。|この料理に|入っていますか？', say: '{s}노 아레루기가 아리마스. 코노 료리니 하잇테이마스카?' } };
+const without = { id: 'without', tab: '안 든 메뉴', ko: '{x} 못 먹어요. 안 들어간 메뉴가 있나요?', ja: '{x}が|食べられません。|入っていない|メニューは|ありますか？', say: '{s}가 타베라레마셍. 하잇테이나이 메뉴와 아리마스카?', needs: 'avoid',
+  allergy: { ko: '{y} 알레르기가 있어요. 안 들어간 메뉴가 있나요?', ja: '{x}の|アレルギーが|あります。|入っていない|メニューは|ありますか？', say: '{s}노 아레루기가 아리마스. 하잇테이나이 메뉴와 아리마스카?' } };
 const kaikei = { id: 'kaikei', tab: '계산', ko: '계산해 주세요.', ja: 'お会計を|お願いします。', say: '오카이케이오 오네가이시마스.' };
 const split = { id: 'split', tab: '따로 계산', ko: '따로 계산할 수 있나요?', ja: 'お会計は|別々に|できますか？', say: '오카이케이와 베츠베츠니 데키마스카?' };
 const receipt = { id: 'receipt', tab: '영수증', ko: '영수증 주세요.', ja: 'レシートを|ください。', say: '레시토오 쿠다사이.' };
@@ -22,7 +25,7 @@ export const SCENES = {
       { id: 'seat', tab: '자리', ko: '{n}명이에요. 들어갈 수 있나요?', ja: '{n}名です。|入れますか？', say: '{N}데스. 하이레마스카?', needs: 'n' },
       walkin, wait, card] },
     { scene: 'order', ko: '주문할 때', list: [order, best, menuko, { id: 'shokken', tab: '식권 사기', ko: '식권은 어디서 사나요?', ja: '食券は|どこで|買えますか？', say: '숏켄와 도코데 카에마스카?' }, point] },
-    { scene: 'avoid', ko: '못 먹는 것', list: [avoid, allergy, { id: 'mild', tab: '안 맵게', ko: '맵지 않게 해 주실 수 있나요?', ja: '辛くしないで|もらえますか？', say: '카라쿠 시나이데 모라에마스카?' }] },
+    { scene: 'avoid', ko: '못 먹는 것', list: [avoid, without, { id: 'mild', tab: '안 맵게', ko: '맵지 않게 해 주실 수 있나요?', ja: '辛くしないで|もらえますか？', say: '카라쿠 시나이데 모라에마스카?' }] },
     { scene: 'pay', ko: '계산할 때', list: [kaikei, split, receipt, { id: 'thanks', tab: '잘 먹었어요', ko: '잘 먹었습니다.', ja: 'ごちそうさま|でした。', say: '고치소사마데시타.' }] },
     way,
   ],
@@ -34,7 +37,7 @@ export const SCENES = {
     { scene: 'use', ko: '앉아 있을 때', list: [
       { id: 'wifi', tab: '와이파이', ko: '와이파이를 쓸 수 있나요?', ja: 'Wi-Fiは|使えますか？', say: '와이화이와 츠카에마스카?' },
       { id: 'outlet', tab: '콘센트', ko: '콘센트를 써도 되나요?', ja: 'コンセントを|使っても|いいですか？', say: '콘센토오 츠캇테모 이이데스카?' }] },
-    { scene: 'avoid', ko: '못 먹는 것', list: [avoid, allergy] },
+    { scene: 'avoid', ko: '못 먹는 것', list: [avoid, without] },
     { scene: 'pay', ko: '계산할 때', list: [kaikei, split, receipt] },
     way,
   ],

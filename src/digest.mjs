@@ -46,6 +46,19 @@ export function mentionedIn(responses) {
   return ({ id, name }) => { const s = stem(name); return ids.has(id) || names.has(s) || (s.length >= 3 && ownLetters(s) >= 2 && text.includes(s)); };
 }
 
+/**
+ * 지점이 여럿이거나 이름이 두 가지로 적힌 집에 같은 번호(same)를 붙인다. 버튼을 눌렀을 때 하나미도리 넉 장이 잇달아 나오지 않고 서로 다른 집이 먼저 나오게 하는 데 쓴다.
+ * 동네 이름을 뗀 나머지가 한쪽 이름의 머리나 꼬리와 같으면 같은 이름으로 본다.
+ */
+export function markSame(list, place = []) {
+  const bare = (t) => { let s = t.hall ? '' : stem(t.name); for (const p of place) { const n = norm(p); if (n.length >= 2 && s.length > n.length + 2) s = s.startsWith(n) ? s.slice(n.length) : s.endsWith(n) ? s.slice(0, -n.length) : s; } return place.some((p) => norm(p) === s) ? '' : s; };
+  const s = list.map(bare), g = list.map((_, i) => i), root = (i) => (g[i] === i ? i : root(g[i]));
+  for (let i = 0; i < s.length; i++) for (let j = 0; j < i; j++) { const [a, b] = s[i].length < s[j].length ? [s[i], s[j]] : [s[j], s[i]]; if (a.length >= 3 && ownLetters(a) >= 3 && (b.startsWith(a) || b.endsWith(a))) g[root(i)] = root(j); }
+  const by = new Map(); list.forEach((t, i) => by.set(root(i), [...(by.get(root(i)) || []), t]));
+  let k = 0; for (const x of by.values()) if (x.length > 1) { k++; for (const t of x) t.same = k; }
+  return list;
+}
+
 /** 답에 이름만 나온 집: 값도 길도 메뉴도 따올 문장도 없다 */
 export const isBare = (t) => !(t.budget || t.access || t.hours || t.differ || t.closed || t.menu.length || t.dish.some((d) => d[1]) || t.labels.length || t.must.length || t.quotes.length);
 
@@ -109,7 +122,7 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
   // 내주는 차례: 문을 닫았다는 집과 이름만 나온 집은 맨 뒤, 값도 길도 때도 메뉴도 없는 집은 그 앞. 나머지는 서로 다른 회사의 AI 가 많이 추천한 집부터(구글 것만 셋이라 AI 수만 세면 기운다), 추천한 AI 가 많은 집, 답에서 먼저 나온 집 순
   const late = (t) => (t.must.includes('closed') ? 3 : isBare(t) ? 2 : isThin(t) ? 1 : 0), firms = (t) => new Set(t.ai.map(firmOf)).size;
   out.sort((a, b) => late(a) - late(b) || firms(b) - firms(a) || b.n - a.n || a.best - b.best || a.name.localeCompare(b.name, 'ja'));
-  return out;
+  return markSame(out, place);
 }
 
 /**
@@ -237,9 +250,9 @@ async function main() {
       buttons[leaf] = [...Object.entries(c).map(([b, k]) => [b, k, lift(k, nation[b])]), ...local]
         .sort((a, b) => (b[0].startsWith('sonota') ? -1 : 0) - (a[0].startsWith('sonota') ? -1 : 0) || b[1] - a[1] || b[2] - a[2]);
     }
-    // 가장 두드러진 버튼: 가게가 셋 이상이고 몫이 전국의 두 배를 넘는 것 가운데 하나. 배수만 보면 드문 음식일수록 커지고 장수만 보면 어디나 있는 음식이 이겨서, 장수에 배수의 로그를 곱해 견준다(말뭉치에서 어느 글에 유난히 많은 낱말을 고르는 셈). 질문(식당, 카페, 목욕)마다 하나씩
+    // 가장 두드러진 버튼(체인 카페는 빼고): 가게가 셋 이상이고 몫이 전국의 두 배를 넘는 것 가운데 하나. 배수만 보면 드문 음식일수록 커지고 장수만 보면 어디나 있는 음식이 이겨서, 장수에 배수의 로그를 곱해 견준다(말뭉치에서 어느 글에 유난히 많은 낱말을 고르는 셈). 질문(식당, 카페, 목욕)마다 하나씩
     const weight = (x) => x.shops * Math.log(x.lift);
-    const stand = Object.entries(buttons).flatMap(([leaf, list]) => list.filter((b) => b[1] >= 3 && b[2] >= 2 && !b[0].startsWith('sonota')).map((b) => ({ leaf, id: b[0], shops: b[1], lift: b[2] }))).sort((a, b) => weight(b) - weight(a)).filter((x, i, a) => a.findIndex((y) => y.leaf === x.leaf) === i);
+    const stand = Object.entries(buttons).flatMap(([leaf, list]) => list.filter((b) => b[1] >= 3 && b[2] >= 2 && !b[0].startsWith('sonota') && b[0] !== 'chain').map((b) => ({ leaf, id: b[0], shops: b[1], lift: b[2] }))).sort((a, b) => weight(b) - weight(a)).filter((x, i, a) => a.findIndex((y) => y.leaf === x.leaf) === i);
     const parent = cur.regions.find((r) => r.id === meta.parent_id);
     const rec = { slug, name_ko: meta.name_ko, name_ja: meta.name_ja || meta.name_en, name_en: meta.name_en, level: meta.level, parent: parent?.slug || null, count, standout: stand };
     regionsOut.push(rec);
@@ -262,9 +275,10 @@ async function main() {
   }
   // 가기 전에 알 것이 적힌 집의 수
   facts.must = Object.fromEntries(LEAVES.map((leaf) => [leaf, Object.fromEntries(MUST.map((m) => [m.id, all.filter((t) => t.leaf === leaf && t.must.includes(m.id)).length]))]));
-  // 남성 전용이라고 한 답이 있는 목욕 시설을, 그 말 없이 추천한 답이 몇 편인가. 식권 띠의 "답 5편 중 3편"을 더한 것과 같다
-  const men = all.filter((t) => t.leaf === 'places-bathhouses' && t.by?.men), sum = (f) => men.reduce((n, t) => n + f(t), 0);
-  facts.hush = { shops: men.length, told: sum((t) => t.told), said: sum((t) => t.by.men), some: men.filter((t) => t.by.men < t.told).length };
+  // 남성 전용이라고 한 답이 있는 목욕 시설을, AI 가 몇 번 추천했고 그 가운데 몇 번이 그 말을 했나. 식권 띠의 "답 5편 중 3편"을 더한 것과 같다.
+  // 한 답이 두 곳을 추천하면 두 번으로 센다. sure 는 두 편 이상이 남성 전용이라고 적은 식권만 센 것
+  const men = all.filter((t) => t.leaf === 'places-bathhouses' && t.by?.men), count = (l) => ({ shops: l.length, told: l.reduce((n, t) => n + t.told, 0), said: l.reduce((n, t) => n + t.by.men, 0) });
+  facts.hush = { ...count(men), sure: count(men.filter((t) => t.by.men > 1)) };
   // 2. AI 여럿이 함께 댄 집
   facts.agree = {};
   for (const leaf of LEAVES) {
