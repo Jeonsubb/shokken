@@ -155,7 +155,7 @@
     const d = dataOf(current(tray));
     if (on('[data-keep]')) {
       const s = read();
-      if (s.kept[d.id]) delete s.kept[d.id]; else s.kept[d.id] = { ...d, at: Date.now() };
+      if (s.kept[d.id]) delete s.kept[d.id]; else s.kept[d.id] = { ...d, at: Date.now(), gr: $('.tk-foot a[href*="genrank.com/"]', current(tray))?.href };
       if (!write(s)) return;
       dress(tray); countKept();
       if (s.kept[d.id] && navigator.serviceWorker?.controller) navigator.serviceWorker.controller.postMessage({ type: 'keep', url: `${base}${d.url.split('#')[0]}` });
@@ -336,7 +336,7 @@
     function draw() {
       const all = Object.values(read().kept).sort((a, b) => (a.day || '9').localeCompare(b.day || '9') || b.at - a.at), live = all.filter((k) => !k.torn), torn = all.filter((k) => k.torn);
       $('[data-book-empty]').hidden = live.length > 0;
-      book.innerHTML = live.map((k) => `<div class="kept" data-t='${esc(JSON.stringify(k))}'><h2><a href="${base}${k.url || `/shop/${k.id}/`}">${title(k)}</a></h2><p>${esc(k.rko)} ${esc(k.kind)}, ${day(k.at)}에 담음</p>${index && !index.has(k.id) ? '<p>새 자료에는 이 집이 없어요. 담아 둔 식권은 그대로 둘게요.</p>' : ''}<p><label>갈 날 <input type="date" data-day value="${esc(k.day || '')}"></label> <span>${noteFor(k.day)}</span>${k.day ? ` <a download="shokken-${k.id}.ics" href="${ics(k)}">달력에 넣기</a>` : ''}</p><div class="kept-acts"><button class="btn btn-red" type="button" data-show>점원에게 보여주기</button><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${k.name} ${k.rja}`)}" rel="noopener">지도</a><button class="btn" type="button" data-torn>다녀왔어요</button><button class="link" type="button" data-drop>빼기</button></div></div>`).join('');
+      book.innerHTML = live.map((k) => `<div class="kept" data-t='${esc(JSON.stringify(k))}'><h2><a href="${base}${k.url || `/shop/${k.id}/`}">${title(k)}</a></h2><p>${esc(k.rko)} ${esc(k.kind)}, ${day(k.at)}에 담음${k.gr ? `. <a href="${esc(k.gr)}" rel="noopener">GenRank.com에서 보기</a>` : ''}</p>${index && !index.has(k.id) ? '<p>새 자료에는 이 집이 없어요. 담아 둔 식권은 그대로 둘게요.</p>' : ''}<p><label>갈 날 <input type="date" data-day value="${esc(k.day || '')}"></label> <span>${noteFor(k.day)}</span>${k.day ? ` <a download="shokken-${k.id}.ics" href="${ics(k)}">달력에 넣기</a>` : ''}</p><div class="kept-acts"><button class="btn btn-red" type="button" data-show>점원에게 보여주기</button><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${k.name} ${k.rja}`)}" rel="noopener">지도</a><button class="btn" type="button" data-torn>다녀왔어요</button><button class="link" type="button" data-drop>빼기</button></div></div>`).join('');
       stubs.innerHTML = torn.length ? torn.map((k) => `<div class="kept is-torn" data-t='${esc(JSON.stringify(k))}'><h2>${title(k)}</h2><p>${esc(k.rko)} ${esc(k.kind)}, ${day(k.torn)}에 다녀왔어요. <button class="link" type="button" data-untorn>되돌리기</button></p></div>`).join('') : '<p>아직 없어요.</p>';
       countKept();
     }

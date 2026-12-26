@@ -15,7 +15,9 @@ export const josa = (w, a, b) => { const c = String(w).replace(/[^가-힣0-9A-Za
 export const GR = 'https://www.genrank.com/ko-kr';
 export const grEntity = (slug) => `${GR}/e/${encodeURIComponent(slug)}`;
 export const grQuestion = (slug) => `${GR}/q/${slug}`;
-export const grRegion = (leaf, region) => `${GR}/c/${leaf}/r/${region}`;
+export const grCategory = (leaf) => `https://www.genrank.com/ja-jp/c/${leaf}`; // 일본 지수의 종류별 쪽은 ja-jp 아래에 있다
+/** 숫자 바로 옆에 다는 작은 링크. 그 숫자를 센 GenRank.com 의 질문이나 가게 쪽으로 간다 */
+export const origin = (href, what) => `<a class="gr" href="${esc(href)}" rel="noopener" aria-label="원문, GenRank.com에서 ${esc(what)} 보기">원문</a>`;
 export const mapUrl = (name, region) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${region.name_ja}`)}`;
 
 /** 판 이름: GenRank.com 이 부르는 대로 측정을 마친 날짜로 적고, 측정한 주를 함께 적는다 */
@@ -77,7 +79,7 @@ export function ticket(t, c, { all = false, heading = 'h3' } = {}) {
 ${t.again ? '<p class="tk-again">지난번 측정에서도 추천받은 집이에요</p>' : ''}
 ${rows ? `<dl class="tk-rows">${rows}</dl>` : ''}
 ${quotes}${gloss}
-<p class="tk-foot"><a href="${esc(mapUrl(t.name, region))}" rel="noopener">지도에서 찾기</a> <a href="${esc(grEntity(t.slug))}" rel="noopener">GenRank.com에서 보기</a> <span>${esc(c.edShort)}</span></p>
+<p class="tk-foot"><a href="${esc(mapUrl(t.name, region))}" rel="noopener">지도에서 찾기</a> <a href="${esc(grEntity(t.slug))}" rel="noopener">GenRank.com에서 보기</a> <span>${esc(c.weekText)}</span></p>
 </div>
 </li>`;
 }
@@ -118,7 +120,7 @@ export function machine(R, c, { home = false } = {}) {
     return `<section class="panel" id="${p.id}" data-leaf="${p.leaf}" data-first="${first}"${pi ? ' data-later' : ''} aria-label="${p.ko}">
 <div class="keys">${keys}${any}${none.slice(0, 3).map((b) => soldKey(b, c)).join('')}</div>
 ${tray(shops.map((t) => ticket(t, c)).join('\n'))}
-<p class="asked">물어본 말 <q lang="ja">${esc(Q.text)}</q> AI ${Q.answers.length}곳 중 ${answered}곳이 답했어요. <a href="${esc(grQuestion(Q.slug))}" rel="noopener">GenRank.com에서 답 전체 보기</a></p>
+<p class="asked">물어본 말 <q lang="ja">${esc(Q.text)}</q> AI ${Q.answers.length}곳 중 ${answered}곳이 답했어요. ${esc(c.weekText)}. <a href="${esc(grQuestion(Q.slug))}" rel="noopener">GenRank.com에서 답 전체 보기</a></p>
 </section>`;
   }).join('\n');
   const H = home ? 'h2' : 'h1';
@@ -133,7 +135,7 @@ ${body}
 /** 식당 답 한 편이 전등 하나. 이름을 누르면 그 이름이 나온 답에 불이 들어온다. 자바스크립트가 없으면 첫 이름만 켜져 있다 */
 export function lamps(known, c, names = known.names) {
   const led = (k) => `${k.ko} ${known.answers}편 중 ${k.answers}편`;
-  const say = (k) => { const at = k.regions.filter((s) => c.region(s)); return at.length ? `${at.map((s) => `<a href="${c.base}/r/${s}/">${esc(c.region(s).name_ko)}</a>`).join(', ')}${josa(c.region(at.at(-1)).name_ko, '을', '를')} 묻는 말에 나왔어요.` : k.answers ? '' : '한 번도 나오지 않았어요.'; };
+  const say = (k) => { const at = k.regions.filter((s) => c.region(s)); return at.length ? `${at.map((s) => `<a href="${esc(grQuestion(`places-dining--${s}`))}" rel="noopener">${esc(c.region(s).name_ko)}</a>`).join(', ')}${josa(c.region(at.at(-1)).name_ko, '을', '를')} 물은 답에 나왔어요. 누르면 GenRank.com의 그 답이 열려요.` : k.answers ? '' : '한 번도 나오지 않았어요.'; };
   const on = new Set(names[0].at);
   return `<div class="lamps" data-lamps='${esc(JSON.stringify(names.map((k) => ({ at: k.at, led: led(k), say: say(k) }))))}'>
 <div class="lamp-names" role="group" aria-label="찾아볼 이름">${names.map((k, i) => `<button class="chip" type="button" data-lamp="${i}" aria-pressed="${!i}">${esc(k.ko)}</button>`).join('')}</div>

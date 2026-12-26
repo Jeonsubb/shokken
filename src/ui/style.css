@@ -54,6 +54,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 .hero { max-width: var(--max); margin: 0 auto; padding: 14px var(--side) 16px; }
 .hero h1 { font-size: clamp(33px, 9.6vw, 60px); line-height: 1.16; letter-spacing: -0.035em; text-wrap: balance; }
 .hero p { margin-top: 10px; max-width: 37em; font-size: 16px; }
+.hero .hero-src { margin-top: 6px; font-size: 14px; color: var(--dim); }
 .towns { display: flex; gap: 6px; max-width: var(--max); margin: 0 auto; padding: 2px var(--side) 14px; overflow-x: auto; scrollbar-width: none; }
 .towns::-webkit-scrollbar { display: none; }
 .towns .is-all { font-weight: 700; }
@@ -193,7 +194,10 @@ button:disabled { cursor: default; opacity: 0.45; }
 .sec .found p { margin: 0 0 6px; }
 .found a { font-weight: 700; }
 .rows { margin-top: 14px; border-top: 1.5px solid var(--ink); }
-.rows a { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; padding: 11px 0; border-bottom: 1px solid var(--line); text-decoration: none; line-height: 1.45; }
+.rows li { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); }
+.rows a { display: flex; flex: 1; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; padding: 11px 0; text-decoration: none; line-height: 1.45; }
+.gr, .rows .gr { flex: none; font-size: 13px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.from { margin-top: 12px; font-size: 14px; color: var(--dim); }
 .rows a:hover b { text-decoration: underline; }
 .rows a > span:last-child { margin-left: auto; font-size: 14px; color: var(--dim); text-align: right; }
 .rows a > [lang="ja"] { font-size: 14px; }
