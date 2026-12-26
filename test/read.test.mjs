@@ -216,3 +216,14 @@ test('목욕탕: 남녀가 함께인지 따로인지, 말이 없으면 비워 �
   assert.equal(whoOf(desse), null); assert.deepEqual(mustFor(desse), ['byday']);
   assert.deepEqual(mustFor(['水着着用で男女一緒に利用できる大型サウナがあります。']), []);
 });
+
+test('맺음말과 정리 문단은 가게 소개로 쓰지 않는다', () => {
+  const text = ['- **港らしいものを食べたい：みどり屋** — 港のそばのお好み焼き店。人気店なので、行列は覚悟しておくとよさそうです。', '- **さっとランチ：赤煉瓦亭 本店** — 名物「牛すじ煮」を食べるならここ。', '', '**初めてなら「みどり屋」**、手早く名物を味わうなら**「赤煉瓦亭」**が選びやすいです。予算が決まっていたら、もう少し絞っておすすめします。'].join('\n');
+  const st = storiesOf(text, [{ id: 'a', name: 'みどり屋', rank: 1 }, { id: 'b', name: '赤煉瓦亭 本店', rank: 2 }]);
+  assert.match(st.get('a').own, /お好み焼き店/); assert.doesNotMatch(st.get('a').own, /絞って/); assert.match(st.get('b').own, /牛すじ煮/);
+});
+test('두 가게를 한 제목에 묶은 줄보다 제 이름으로 시작한 줄을 고른다', () => {
+  const text = ['### 5. 【隠れ家系】カフェ 山猫 / 喫茶みどり', '- 喫茶みどり — 4.1★ — テラスからの眺めがよい喫茶店。'].join('\n');
+  const { lines, at } = locate(text, [{ id: 'a', name: 'カフェ 山猫', rank: 1 }, { id: 'b', name: '喫茶みどり', rank: 2 }]);
+  assert.match(lines[at.get('b').line], /テラス/);
+});

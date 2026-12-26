@@ -239,7 +239,9 @@ export function menuOf(text, name, others = []) {
 }
 
 const META = /^(?:住所|所在地|場所|アクセス|営業時間|定休日|公式|電話|TEL|URL|予算|価格|料金|評価|ジャンル|最寄|リンク|ウェブ|地図|口コミ|予約|支払|席数|駐車場)/i;
-const LEAD = /^(?:(?:特徴|評価|おすすめポイント|おすすめ理由|おすすめ|ポイント|魅力|こんな人に|雰囲気|概要|説明|名物|料理|人気メニュー|見どころ|メニュー|詳細|内容|コメント)[・／/と]?)+\s*[:：]\s*/;
+const LEAD = /^(?:(?:特徴|評価|おすすめポイント|おすすめ理由|おすすめ|ポイント|魅力|こんな人に|雰囲気|概要|説明|名物|料理|人気メニュー|見どころ|メニュー|詳細|内容|コメント)[・／/と]?)+\s*(?:[:：]\s*|\.\s+)/;
+// 답을 맺으며 묻는 사람에게 건네는 말(「もう少し絞っておすすめします」)은 가게 이야기가 아니다
+const CHAT = /(?:もう少し|もっと|さらに)絞っ(?:て|た)|絞って(?:紹介|おすすめ|ご案内|提案)|^私(?:は|が|の|なら)|^迷ったら、/;
 // 목록에 이름이 올랐다는 말뿐이고 어떤 집인지는 말하지 않는 문장
 const LISTED = /挙が|挙げ|選ばれてい|選出され|紹介され|掲載|載って|ランキング|ランクイン|首位|上位|候補|選択肢|入っています|名前が|リスト|検索結果|とのことです|確認して|おすすめです。?$|があります。?$|人気(?:です|があります|だそうです|とされています)。?$/;
 const TELLS = /楽しめ|味わえ|味わう|食べられ|飲める|過ごせ|自慢|名物|看板|老舗|創業|こだわ|専門|手打ち|自家製|炭火|炭焼|窯|絶品|限定|雰囲気|個室|眺め|景色|夜景|庭|古民家|レトロ|源泉|露天|サウナ|泉質|客席|カウンター|テラス|焙煎|手作り|手づくり|新鮮|濃厚|ふわ|とろ|サクサク|もちもち|ボリューム/;
@@ -271,16 +273,17 @@ export function quoteOf(text, name, { phrase = false, as = '', want = [] } = {})
       if (cut) l = cut[1].replace(LEAD, '');
     }
     for (const raw of l.split(/(?<=[。！!])/)) {
-      let s = raw.trim().replace(/[（(]出典.*$/, '').replace(/^[、。・\-—–:：\s]+/, '').replace(/^[^:：。「」\d]{1,14}[:：]\s*/, '').replace(/[（(][^）)]{0,60}(?:徒歩|駅|丁目|円|時|評価|予算|¥|[\d,]+件)[^）)]{0,40}[）)]/g, '').trim();
+      let s = raw.trim().replace(/^[」』）)】]+(?:は|も|が)?、?\s*/, '').replace(/^(?:[^—。]{1,24}\s—\s){1,3}(?=[^—]{12,}$)/, '').replace(/[（(]出典.*$/, '').replace(/^[、。・\-—–:：\s]+/, '').replace(/^[^:：。「」\d]{1,14}[:：]\s*/, '').replace(/[（(][^）)]{0,60}(?:徒歩|駅|丁目|円|時|評価|予算|¥|[\d,]+件)[^）)]{0,40}[）)]/g, '').trim();
       s = whole(s.replace(/^[^、。「」]{1,14}(?:では|なら|として|としては|の中では|に|は)、/, (m) => (/(?:では|なら|として|としては)、$/.test(m) ? '' : m)));
       if (/→|【|^\d+[.)]|\d位|\d\.\d{2}(?!\d)/.test(s) || !(phrase ? TELLS.test(s) : ENDS.test(s))) continue;
       const said = s.split(shop).join(''); // 가게 이름에 든 음식 낱말(吉塚うなぎ屋)은 설명으로 치지 않는다
       if (LISTED.test(s) && !TELLS.test(said) && !DISH.test(said) && !/百名店|ミシュラン|受賞|選べる/.test(said)) continue;
-      if (/\p{Extended_Pictographic}/u.test(s)) continue; // 그림 글자가 든 문장은 따오지 않는다. 떼어 내면 원문과 달라진다
-      if (META.test(s) || s.length < 12 || norm(s).length < n.length + 6 && norm(s).includes(n.slice(0, 4))) continue;
+      if (CHAT.test(s) || /\p{Extended_Pictographic}/u.test(s)) continue; // 그림 글자가 든 문장은 따오지 않는다. 떼어 내면 원문과 달라진다
+      const why = want.some((re) => re.test(s)); // 문 앞 조건을 말한 문장. "予約優先で、未就学児は入店できないので…。"처럼 안내 항목 같은 말로 시작해도 온전한 문장이면 받는다
+      if ((META.test(s) && !(why && /[。！!]$/.test(s))) || s.length < 12 || norm(s).length < n.length + 6 && norm(s).includes(n.slice(0, 4))) continue;
       if (!/[ぁ-ん]/.test(s) || /https?:|\d{2,4}-\d{2,4}-\d{3,4}|〒/.test(s)) continue;
       if (s.length > 90) { const cut = s.slice(0, 88); const at = Math.max(cut.lastIndexOf('、'), cut.lastIndexOf('。')); s = `${whole(`${cut.slice(0, at > 40 ? at : 86)}`) || cut.slice(0, 86)}…`; }
-      const point = 10 - Math.abs(s.length - 46) / 12 + (DISH.test(s) ? 3 : 0) + (/人気|名物|評判|自慢|楽しめ|味わえ|こだわ|おすすめ|地元|老舗|看板|絶品|雰囲気/.test(s) ? 3 : 0) - (/丁目|番地|徒歩|\d{1,2}:\d{2}/.test(s) ? 5 : 0) - (/掲載|ランキング|候補|選択肢|紹介されて|などが(?:あり|人気|挙)|Yahoo|食べログ|口コミ評価|評価は|\d\.\d{1,2}/.test(s) ? 5 : 0) - (norm(s).startsWith(n) ? 1 : 0) + (want.some((re) => re.test(s)) ? 12 : 0);
+      const point = 10 - Math.abs(s.length - 46) / 12 + (DISH.test(s) ? 3 : 0) + (/人気|名物|評判|自慢|楽しめ|味わえ|こだわ|おすすめ|地元|老舗|看板|絶品|雰囲気/.test(s) ? 3 : 0) - (/丁目|番地|徒歩|\d{1,2}:\d{2}/.test(s) ? 5 : 0) - (/掲載|ランキング|候補|選択肢|紹介されて|などが(?:あり|人気|挙)|Yahoo|食べログ|口コミ評価|評価は|\d\.\d{1,2}/.test(s) ? 5 : 0) - (norm(s).startsWith(n) ? 1 : 0) + (why ? 12 : 0);
       if (point > top) { top = point; best = s; }
     }
   }
