@@ -19,10 +19,10 @@ export const BUTTONS = [
   { id: 'ramen', leaf: D, paper: 'men', ko: '라멘', ja: 'ラーメン', gloss: '돼지뼈·간장·된장 국물 면, 츠케멘', re: /ラーメン|らーめん|らあめん|らぁめん|拉麺|中華(?:そば|蕎麦)|支那そば|つけ麺|つけめん|担々麺|担担麺|坦々麺|豚骨|とんこつ|油そば|まぜそば|家系/, name: /麺屋|麺処|ら[ぁあー]?麺|noodle|ramen/i },
   { id: 'champon', leaf: D, paper: 'men', ko: '짬뽕', ja: 'ちゃんぽん', gloss: '나가사키식 해물 면, 사라우동', re: /ちゃんぽん|チャンポン|皿うどん/ },
   { id: 'udon', leaf: D, paper: 'men', ko: '우동', ja: 'うどん', gloss: '굵은 밀가루 면', re: /うどん|饂飩|きしめん|ほうとう/, name: /udon/i },
-  { id: 'soba', leaf: D, paper: 'men', ko: '소바', ja: 'そば', gloss: '메밀국수', re: /(?<!中華)蕎麦|(?<!中華|焼き?|油|まぜ|支那|沖縄|ソーキ|の)そば(屋|処|店|切り|打ち|前|粉|がき|湯)|(手打ち|十割|二八|ざる|もり|天ざる|わんこ|へぎ|出雲|信州|戸隠|越前|おろし|鴨|かけ|日本|お|瓦)そば|せいろ/ },
+  { id: 'soba', leaf: D, paper: 'men', ko: '소바', ja: 'そば', gloss: '메밀국수', re: /(?<!中華)蕎麦|(?<!中華|焼き?|油|まぜ|支那|沖縄|ソーキ|の)そば(屋|処|店|切り|打ち|前|粉|がき|湯)|(手打ち|十割|二八|ざる|もり|天ざる|わんこ|へぎ|出雲|信州|戸隠|越前|おろし|鴨|かけ|日本|お|瓦)そば|せいろ|(?:^|[、・／/「（(\s])そば(?=[、・／/」）)]|や|が(?:名物|人気|自慢|楽し|味わ)|を(?:提供|味わ|楽し|食べ))/ },
   { id: 'sushi', leaf: D, paper: 'umi', ko: '스시', ja: '寿司', gloss: '초밥, 회전초밥', re: /寿司|鮨|(?<![でま])すし(?![くて])|鮓/, name: /寿し|sushi/i },
   { id: 'kaisen', leaf: D, paper: 'umi', ko: '해산물·회', ja: '海鮮', gloss: '사시미, 해산물 덮밥, 굴, 게, 복어', re: /海鮮|刺身|お造り|活魚|牡蠣|かき小屋|(?<!渡り)蟹(?!クリーム|コロッケ|の?トマト)|カニ料理|ふぐ|(?<!三)河豚|てっちり|雲丹(?!の?(?:クリーム)?パスタ|（うに）)|ごまさば|活イカ|イカの活|のどぐろ|白えび|藁焼き/, soft: /魚介|海の幸|鮮魚|魚料理|いくら(?!でも|か|で)|まぐろ|マグロ|鮪|しらす|かつお|鰹/, name: /魚(?!町|沼|津|住|の棚|べい)|海の幸|漁|oyster/i },
-  { id: 'unagi', leaf: D, paper: 'umi', ko: '장어', ja: 'うなぎ', gloss: '장어구이 덮밥, 히츠마부시', re: /うなぎ|鰻|(?<!牛|鶏の|贅沢な)ひつまぶし(?!の鶏|風|スタイル|のよう)|穴子|あなご|うな重|うな丼|うな富士/ },
+  { id: 'unagi', leaf: D, paper: 'umi', ko: '장어', ja: 'うなぎ', gloss: '장어구이 덮밥, 히츠마부시', re: /うなぎ|鰻(?!谷)|(?<!牛|鶏の|贅沢な)ひつまぶし(?!の鶏|風|スタイル|のよう)|穴子|あなご|うな重|うな丼|うな富士/ },
   { id: 'tempura', leaf: D, paper: 'umi', ko: '텐푸라', ja: '天ぷら', gloss: '튀김, 튀김 덮밥(텐동)', re: /天ぷら|天麩羅|てんぷら|天婦羅|天丼|かき揚げ/, name: /tempura/i },
   { id: 'yakiniku', leaf: D, paper: 'niku', ko: '야키니쿠', ja: '焼肉', gloss: '고기 구이, 호르몬(곱창)', re: /焼肉|焼き肉|ホルモン|カルビ/, name: /yakiniku/i },
   { id: 'gyutan', leaf: D, paper: 'niku', ko: '규탄', ja: '牛タン', gloss: '소 혀 구이', re: /牛タン|牛たん/ },
@@ -33,21 +33,21 @@ export const BUTTONS = [
   { id: 'jingisukan', leaf: D, paper: 'niku', ko: '징기스칸', ja: 'ジンギスカン', gloss: '양고기 철판 구이', re: /ジンギスカン|ラム肉|羊肉/ },
   { id: 'motsunabe', leaf: D, paper: 'niku', ko: '모츠나베', ja: 'もつ鍋', gloss: '곱창 전골', re: /もつ鍋|モツ鍋/ },
   { id: 'mizutaki', leaf: D, paper: 'niku', ko: '미즈타키', ja: '水炊き', gloss: '닭 육수 전골', re: /水炊き/ },
-  { id: 'nabe', leaf: D, paper: 'niku', ko: '샤부샤부·스키야키', ja: '鍋', gloss: '전골, 오뎅, 창코나베', re: /しゃぶしゃぶ|すき焼|すきやき|ちゃんこ|鍋料理|おでん|湯豆腐/ },
+  { id: 'nabe', leaf: D, paper: 'niku', ko: '전골·오뎅', ja: '鍋・おでん', gloss: '샤부샤부, 스키야키, 창코나베, 오뎅', re: /しゃぶしゃぶ|すき焼|すきやき|ちゃんこ|鍋料理|おでん|湯豆腐/ },
   { id: 'okonomiyaki', leaf: D, paper: 'meshi', ko: '오코노미야키', ja: 'お好み焼き', gloss: '철판 부침, 몬자야키, 야키소바', re: /お好み焼|もんじゃ|焼きそば|広島焼/ },
   { id: 'takoyaki', leaf: D, paper: 'meshi', ko: '타코야키', ja: 'たこ焼き', gloss: '문어 풀빵', re: /たこ焼|タコ焼/ },
   { id: 'akashiyaki', leaf: D, paper: 'meshi', ko: '아카시야키', ja: '明石焼き', gloss: '달걀 반죽에 문어를 넣고 국물에 찍어 먹는 풀빵', re: /明石焼|玉子焼き?(?:\s?本家|専門店)/ },
   { id: 'gyoza', leaf: D, paper: 'meshi', ko: '교자', ja: '餃子', gloss: '군만두', re: /餃子|ギョーザ|ぎょうざ/, name: /gyo[uz]/i },
-  { id: 'chuka', leaf: D, paper: 'meshi', ko: '중화요리', ja: '中華', gloss: '마파두부, 딤섬, 볶음밥', re: /中華料理|中国料理|小籠包|麻婆|点心|飲茶|炒飯|チャーハン|台湾料理|四川|広東|上海料理|北京ダック|町中華|中華(?!そば|蕎麦)/, name: /飯店|菜館|酒家|chinese/i },
+  { id: 'chuka', leaf: D, paper: 'meshi', ko: '중화요리', ja: '中華', gloss: '마파두부, 딤섬, 볶음밥', re: /中華料理|中国料理|北京料理|小籠包|麻婆|点心|飲茶|炒飯|チャーハン|台湾料理|四川|広東|上海料理|北京ダック|町中華|中華(?!そば|蕎麦)/, name: /飯店|菜館|酒家|chinese/i },
   { id: 'curry', leaf: D, paper: 'meshi', ko: '카레', ja: 'カレー', gloss: '카레라이스, 수프 카레', re: /カレー/, name: /curry|spice/i },
   { id: 'yoshoku', leaf: D, paper: 'yo', ko: '경양식', ja: '洋食', gloss: '오므라이스, 하야시라이스, 나폴리탄', re: /洋食|オムライス|ハヤシライス|ビーフシチュー|ナポリタン|グラタン|ドリア|エビフライ|コロッケ|トルコライス/ },
-  { id: 'teishoku', leaf: D, paper: 'meshi', ko: '정식·덮밥', ja: '定食・丼', gloss: '밥과 국이 딸린 한 상, 오반자이, 솥밥', re: /定食|食堂|親子丼|牛丼|海鮮丼|おばんざい|丼|御膳|釜飯|釜めし|おにぎり|お茶漬け|鯛めし|鶏飯/ },
-  { id: 'washoku', leaf: D, paper: 'meshi', ko: '일식 코스', ja: '和食・会席', gloss: '가이세키, 갓포, 료테이, 교토 요리', re: /和食|会席|懐石|割烹|料亭|日本料理|京料理|精進料理|卓袱|しっぽく/ },
-  { id: 'izakaya', shop: '이자카야', leaf: D, paper: 'sake', ko: '이자카야', ja: '居酒屋', gloss: '술과 안주, 로바타, 야타이(포장마차)', re: /居酒屋|酒場|炉端|ろばた|炉ばた|立ち飲み|屋台|ビアホール|(?<!ティ|ニ|カー|バイ)バル(?![サコセバトブーカナド])/, soft: /日本酒|焼酎|地酒|クラフトビール/, name: /(?<!中国)酒(?!家|楼)|呑/ },
+  { id: 'teishoku', leaf: D, paper: 'meshi', ko: '정식·덮밥', ja: '定食・丼', gloss: '밥과 국이 딸린 한 상, 오반자이, 솥밥', re: /定食|(?<!イタリア|イタリアン|欧風|洋風|洋食|ワイン|フレンチ|スペイン|アジアン|エスニック|韓国|中華|大衆|餃子|焼肉|ホルモン)食堂|大衆食堂|親子丼|牛丼|海鮮丼|おばんざい|丼|御膳|釜飯|釜めし|おにぎり|お茶漬け|鯛めし|鶏飯/ },
+  { id: 'washoku', leaf: D, paper: 'meshi', ko: '일식', ja: '和食・会席', gloss: '두루 내는 일식집, 가이세키, 갓포, 료테이, 교토 요리', re: /和食|会席|懐石|割烹|料亭|日本料理|京料理|精進料理|卓袱|しっぽく/ },
+  { id: 'izakaya', shop: '이자카야', leaf: D, paper: 'sake', ko: '이자카야', ja: '居酒屋', gloss: '술과 안주, 로바타, 야타이(포장마차)', re: /居酒屋|酒場|炉端|ろばた|炉ばた|立ち飲み|屋台(?!の(?:よう|雰囲気)|風|感)|ビアホール|(?<!ティ|ニ|カー|バイ)バル(?![サコセバトブーカナド])/, soft: /日本酒|焼酎|地酒|クラフトビール/, name: /(?<!中国)酒(?!家|楼)|呑/ },
   { id: 'kyodo', leaf: D, paper: 'meshi', ko: '향토 요리', ja: '郷土料理', gloss: '그 고장에서만 먹는 음식', re: /郷土料理|ご当地|名物料理|郷土の味|馬刺|きりたんぽ|せんべい汁|味噌煮込|台湾ラーメン|あんかけスパ|明太|治部煮|ずんだ|芋煮|(?:盛岡|別府)冷麺|じゃじゃ麺|柿の葉|湯葉|鱧|太平燕|佐世保バーガー|富山ブラック/ },
   { id: 'okinawa', leaf: D, paper: 'meshi', ko: '오키나와 요리', ja: '沖縄料理', gloss: '오키나와 소바, 고야 참푸루, 타코라이스', re: /沖縄そば|沖縄料理|ゴーヤ|タコライス|ソーキ|琉球料理|あぐー|アグー/ },
-  { id: 'italian', shop: '이탈리안 식당', leaf: D, paper: 'yo', ko: '이탈리안', ja: 'イタリアン', gloss: '파스타, 피자', re: /イタリアン|イタリア料理|パスタ|ピザ|ピッツァ|ピッツェ|トラットリア|リストランテ|オステリア|スパゲッ/, name: /italian|trattoria|ristorante|osteria|pizz|cucina|pasta/i },
-  { id: 'french', shop: '프렌치 식당', leaf: D, paper: 'yo', ko: '프렌치', ja: 'フレンチ', gloss: '프랑스 요리, 비스트로', re: /フレンチ(?!トースト|フライ|プレス|ドレ|ブル)|フランス料理|ビストロ|ガストロノミー/, name: /bistro|brasserie|french/i },
+  { id: 'italian', shop: '이탈리안 식당', leaf: D, paper: 'yo', ko: '이탈리안', ja: 'イタリアン', gloss: '파스타, 피자', re: /イタリアン|イタリア(?:料理|食堂|家庭料理)|パスタ|ピザ|ピッツァ|ピッツェ|トラットリア|リストランテ|オステリア|スパゲッ/, name: /italian|trattoria|ristorante|osteria|pizz|cucina|pasta/i },
+  { id: 'french', shop: '프렌치 식당', leaf: D, paper: 'yo', ko: '프렌치', ja: 'フレンチ', gloss: '프랑스 요리, 비스트로', re: /フレンチ(?!トースト|フライ|プレス|ドレ|ブル)|フランス(?:料理|郷土料理|家庭料理)|ビストロ|ワイン食堂|ガストロノミー/, name: /bistro|brasserie|french/i },
   { id: 'kakkoku', leaf: D, paper: 'yo', ko: '다른 나라 요리', ja: '各国料理', gloss: '태국, 인도, 스페인, 멕시코, 한국 요리', re: /韓国料理|タイ料理|インド料理|ベトナム料理|メキシコ|メキシカン|スペイン料理|エスニック|ネパール|トルコ料理|ロシア料理|ハワイアン|(?<!「)アメリカン|ハンバーガー/ },
   { id: 'hotel', shop: '호텔 식당·뷔페', leaf: D, paper: 'yo', ko: '호텔·뷔페', ja: 'ホテル・ビュッフェ', gloss: '호텔 식당, 뷔페, 전망 레스토랑', re: /ビュッフェ|ブッフェ|バイキング|ホテル(?!のよう|ライク|出身|クオリティ)|スカイレストラン|展望レストラン/, name: /hotel|buffet/i },
   { id: 'cafe', shop: '카페 겸 식당', leaf: D, paper: 'cha', ko: '카페·디저트', ja: 'カフェ', gloss: '카페에서 먹는 밥과 디저트', re: /カフェ|喫茶|パンケーキ|パフェ|ベーカリー/, soft: /スイーツ/, name: /cafe|café|coffee/i },
@@ -58,10 +58,10 @@ export const BUTTONS = [
   { id: 'kissa', shop: '킷사텐', leaf: C, paper: 'cha', ko: '킷사텐', ja: '喫茶店', gloss: '옛날식 다방, 레트로', re: /(?<!(?:カフェ|ショップ|スイーツ|軽食|ダイニング|バー|パン|ベーカリー)\s?[・、/／]\s?)喫茶(?!(?:店|室)?\s?[・、/／]\s?(?:カフェ|軽食|スイーツ|コーヒー))/, soft: /レトロ|昭和/ },
   { id: 'coffee', shop: '스페셜티 커피 집', leaf: C, paper: 'cha', ko: '스페셜티 커피', ja: '自家焙煎', gloss: '직접 볶는 집, 핸드드립', re: /スペシャ(?:ル|リ)ティ|自家焙煎|焙煎|ロースター|ハンドドリップ|ラテアート|コーヒースタンド|サイフォン|ネルドリップ/, soft: /エスプレッソ/ },
   { id: 'morning', shop: '모닝 세트가 있는 카페', leaf: C, paper: 'meshi', ko: '모닝 세트', ja: 'モーニング', gloss: '아침에 커피와 함께 나오는 토스트 세트', re: /モーニング|朝食|朝ごはん|早朝/ },
-  { id: 'pancake', shop: '팬케이크 카페', leaf: C, paper: 'yo', ko: '팬케이크', ja: 'パンケーキ', gloss: '핫케이크, 프렌치토스트, 와플', re: /パンケーキ|ホットケーキ|フレンチトースト|ワッフル/ },
-  { id: 'parfait', shop: '파르페·케이크 카페', leaf: C, paper: 'yo', ko: '파르페·케이크', ja: 'パフェ・ケーキ', gloss: '타르트, 푸딩, 빙수, 젤라토', re: /パフェ|ケーキ|タルト|スイーツ|プリン|シュークリーム|ドーナツ|モンブラン|ジェラート|ソフトクリーム|かき氷/ },
-  { id: 'matcha', shop: '말차·일본 디저트 카페', leaf: C, paper: 'cha', ko: '말차·일본 디저트', ja: '抹茶・甘味', gloss: '화과자, 안미쓰, 와라비모치, 일본 차', re: /抹茶|和カフェ|甘味|和菓子|あんみつ|ぜんざい|わらび餅|団子|日本茶|ほうじ茶|茶寮/, soft: /茶房/ },
-  { id: 'bakery', shop: '빵과 샌드위치가 있는 카페', leaf: C, paper: 'meshi', ko: '빵·샌드위치', ja: 'パン・サンド', gloss: '빵집 카페, 토스트, 크루아상', re: /ベーカリー|パン屋|ブーランジェリー|サンドイッチ|サンドウィッチ|クロワッサン|(?<!フレンチ)トースト/ },
+  { id: 'pancake', shop: '팬케이크 카페', leaf: C, paper: 'yo', ko: '팬케이크', ja: 'パンケーキ', gloss: '핫케이크, 와플', re: /パンケーキ|ホットケーキ|ワッフル/ },
+  { id: 'parfait', shop: '파르페·케이크 카페', leaf: C, paper: 'yo', ko: '파르페·케이크', ja: 'パフェ・ケーキ', gloss: '타르트, 푸딩, 빙수, 젤라토', re: /パフェ|(?<!パン|ホット)ケーキ|タルト|(?<!和)スイーツ|プリン|シュークリーム|ドーナツ|モンブラン|ミルフィーユ|カヌレ|クレープ|パティスリー|洋菓子|ジェラート|ソフトクリーム|アイスクリーム|かき氷/ },
+  { id: 'matcha', shop: '말차·일본 디저트 카페', leaf: C, paper: 'cha', ko: '말차·일본 디저트', ja: '抹茶・甘味', gloss: '화과자, 안미쓰, 와라비모치, 일본 차', re: /抹茶|和カフェ|和スイーツ|甘味|和菓子|あんみつ|ぜんざい|わらび餅|団子|日本茶|ほうじ茶|茶寮/, soft: /茶房/ },
+  { id: 'bakery', shop: '빵과 샌드위치가 있는 카페', leaf: C, paper: 'meshi', ko: '빵·샌드위치', ja: 'パン・サンド', gloss: '빵집 카페, 토스트, 프렌치토스트, 크루아상', re: /ベーカリー|パン屋|ブーランジェリー|サンドイッチ|サンドウィッチ|クロワッサン|トースト/ },
   { id: 'cafemeshi', shop: '밥 되는 카페', leaf: C, paper: 'meshi', ko: '카페 밥', ja: 'カフェごはん', gloss: '점심 플레이트, 카레, 파스타', re: /ランチ|プレート|カレー|パスタ|オムライス|ごはん|定食|ハンバーグ/ },
   { id: 'kominka', shop: '옛집을 고친 카페', leaf: C, paper: 'men', ko: '옛집 카페', ja: '古民家カフェ', gloss: '오래된 민가, 상가, 창고, 양옥을 고쳐 쓰는 곳', re: /古民家|町家|町屋|長屋|土蔵|蔵造り(?!の(?:町|街)並み)|蔵を(?:改|リノベ|活用|再生)|洋館(?!の中にいるよう|の図書館)|武家屋敷(?!跡|が並|通り)|築(?:約)?(?:\d{2,3}|[一二三四五六七八九十百]+)年/ },
   { id: 'tea', shop: '홍차를 내는 카페', leaf: C, paper: 'niku', ko: '홍차·스콘', ja: '紅茶', gloss: '밀크티, 스콘, 애프터눈 티', re: /紅茶|アフタヌーンティー|スコーン|(?<!パー)ティー(?:ルーム|サロン|ハウス)/ },
@@ -76,22 +76,22 @@ export const BUTTONS = [
   { id: 'onsen', shop: '천연 온천', leaf: B, paper: 'yu', ko: '천연 온천', ja: '天然温泉', gloss: '땅에서 솟는 온천수, 가케나가시(흘려보내기)', re: /天然温泉|源泉|(?<!水の?|水を)(?:かけ流し|掛け流し)|(?<!人工)温泉/ },
   { id: 'sento', shop: '동네 목욕탕', leaf: B, paper: 'yu', ko: '동네 목욕탕', ja: '銭湯', gloss: '센토, 공중목욕탕', re: /(?<!スーパー)銭湯|公衆浴場/ },
   { id: 'sauna', shop: '사우나', leaf: B, paper: 'niku', ko: '사우나', ja: 'サウナ', gloss: '로우류, 냉탕, 바깥 바람 쐬기', re: /サウナ|ロウリュ|アウフグース|ととの|水風呂|外気浴/ },
-  { id: 'super', shop: '대형 목욕 시설', leaf: B, paper: 'meshi', ko: '대형 목욕 시설', ja: 'スーパー銭湯', gloss: '슈퍼센토, 건강랜드, 암반욕, 만화방', re: /スーパー銭湯|健康ランド|(?<![ァ-ヴー])スパ(?![ァ-ヴー])|スパリゾート|岩盤浴|リラクゼーション|漫画|マンガ/, soft: /温浴施設/ },
+  { id: 'super', shop: '대형 목욕 시설', leaf: B, paper: 'meshi', ko: '대형 목욕 시설', ja: 'スーパー銭湯', gloss: '슈퍼센토, 건강랜드, 암반욕, 만화방', re: /スーパー銭湯|健康ランド|(?<![ァ-ヴー])スパ(?![ァ-ヴー])|スパリゾート|岩盤浴|リラクゼーション|漫画|マンガ|コミック/, soft: /温浴施設/, name: /(?<![a-z])spa(?![a-z])/i },
   { id: 'roten', shop: '노천탕이 있는 곳', leaf: B, paper: 'umi', ko: '노천탕', ja: '露天風呂', gloss: '바깥에 있는 탕', re: /露天/ },
   { id: 'kashikiri', shop: '개인실·가족탕이 있는 곳', leaf: B, paper: 'cha', ko: '개인실·가족탕', ja: '個室・貸切', gloss: '혼자나 일행끼리만 쓰는 탕과 사우나', re: /個室|貸切|家族風呂|プライベート/ },
   { id: 'shinya', shop: '심야·24시간 목욕 시설', leaf: B, paper: 'sake', ko: '심야·24시간', ja: '深夜・24時間', gloss: '밤새 여는 곳, 캡슐 호텔이 딸린 곳', re: /24時間|深夜|オールナイト|朝まで|カプセル/ },
-  { id: 'higaeri', shop: '당일치기 온천', leaf: B, paper: 'yo', ko: '당일치기 온천', ja: '日帰り', gloss: '묵지 않고 탕만 쓰는 곳이라고 한 곳', re: /日帰り|立ち寄り湯|外来入浴|宿泊者以外/ },
+  { id: 'higaeri', shop: '당일 입욕이 되는 곳', leaf: B, paper: 'yo', ko: '당일 입욕', ja: '日帰り', gloss: '묵지 않고 탕만 쓸 수 있다고 한 곳', re: /日帰り|立ち寄り湯|外来入浴|宿泊者以外/ },
   { id: 'sonota-b', shop: '사우나·목욕탕', leaf: B, paper: 'yu', ko: '그 밖의 곳', ja: 'その他', gloss: '위 버튼의 낱말이 답에 없는 곳', re: null },
 ];
 
 /** 찾기 칸에서 이렇게 쳐도 그 버튼이 나오게 하는 말 */
 export const ALSO = {
   ramen: '라면 츠케멘 돈코츠 시오라멘', champon: '나가사키짬뽕 사라우동', udon: '가락국수 사누키', soba: '메밀 메밀국수', sushi: '초밥 회전초밥 스시야 오마카세', kaisen: '회 사시미 해산물 카이센동 굴 게 복어', unagi: '우나기 히츠마부시 장어덮밥', tempura: '덴푸라 튀김 텐동 덴뿌라',
-  yakiniku: '고기 소고기 와규 호르몬 곱창 불고기', gyutan: '우설 소혀 규탕', steak: '스테이크 함바그 함박 고베규 철판', yakitori: '닭꼬치 야끼토리 테바사키 닭날개', tonkatsu: '돈까스 돈가스 규카츠 카츠동 미소카츠', kushikatsu: '꼬치튀김 쿠시아게', jingisukan: '양고기 칭기즈칸', motsunabe: '곱창전골 모쓰나베', mizutaki: '닭백숙 닭전골', nabe: '샤브샤브 스키야키 전골 오뎅 창코나베',
-  okonomiyaki: '오코노미야끼 몬자 몬쟈 야키소바 히로시마야키', takoyaki: '타코야끼 문어빵', gyoza: '만두 군만두 교쟈', chuka: '중국집 중식 딤섬 마파두부', curry: '커리 수프카레 스프카레', yoshoku: '오므라이스 하야시라이스 나폴리탄 양식', teishoku: '정식 덮밥 규동 백반 오야코동', washoku: '가이세키 오마카세 일식 갓포', izakaya: '술집 선술집 포장마차 야타이 이자까야', kyodo: '향토 명물',
+  yakiniku: '고기 소고기 와규 호르몬 곱창 불고기', gyutan: '우설 소혀 규탕', steak: '스테이크 함바그 함박 고베규 철판', yakitori: '닭꼬치 야끼토리 테바사키 닭날개', tonkatsu: '돈까스 돈가스 규카츠 카츠동 미소카츠', kushikatsu: '꼬치튀김 쿠시아게', jingisukan: '양고기 칭기즈칸', motsunabe: '곱창전골 모쓰나베', mizutaki: '닭백숙 닭전골', nabe: '샤브샤브 샤부샤부 스키야키 전골 오뎅 창코나베',
+  okonomiyaki: '오코노미야끼 몬자 몬쟈 야키소바 히로시마야키', takoyaki: '타코야끼 문어빵', gyoza: '만두 군만두 교쟈', chuka: '중국집 중식 딤섬 마파두부', curry: '커리 수프카레 스프카레', yoshoku: '오므라이스 하야시라이스 나폴리탄 양식', teishoku: '정식 덮밥 규동 백반 오야코동', washoku: '일식코스 가이세키 오마카세 갓포', izakaya: '술집 선술집 포장마차 야타이 이자까야', kyodo: '향토 명물',
   okinawa: '고야참푸루 타코라이스', italian: '파스타 피자 이태리 이탈리아', french: '프랑스 비스트로', kakkoku: '한식 태국 인도 베트남 멕시코 할랄', hotel: '뷔페 전망 조식', cafe: '디저트 브런치', gai: '시장 푸드코트 식당가',
-  kissa: '다방 레트로 깃사텐', coffee: '핸드드립 원두 로스터리', morning: '아침 조식 토스트', pancake: '와플 핫케이크 프렌치토스트', parfait: '디저트 케이크 푸딩 빙수 파르페', matcha: '녹차 화과자 당고 안미츠', bakery: '빵 빵집 샌드위치', kominka: '고민가 고택 한옥 옛날집', tea: '밀크티 애프터눈티 티룸 스콘', cafemeshi: '브런치 점심 오므라이스', dengen: '노트북 작업 콘센트 와이파이', yoru: '밤 심야 늦게', terrace: '전망 바다 테라스 뷰', hon: '북카페 고양이 갤러리', chain: '스타벅스 코메다 도토루 블루보틀',
-  onsen: '온천 천연온천', sento: '센토 대중탕 목욕탕', sauna: '사우나 로우류 냉탕', super: '대욕장 찜질방 건강랜드 암반욕 슈퍼센토', roten: '노천온천 로텐부로', kashikiri: '가족탕 전세탕 프라이빗 개인사우나', shinya: '캡슐호텔 24시간 심야', higaeri: '당일온천 히가에리',
+  kissa: '다방 레트로 깃사텐', coffee: '핸드드립 원두 로스터리', morning: '아침 조식 토스트', pancake: '와플 핫케이크', parfait: '디저트 케이크 푸딩 빙수 파르페', matcha: '녹차 화과자 당고 안미츠', bakery: '빵 빵집 샌드위치 토스트 프렌치토스트', kominka: '고민가 고택 한옥 옛날집', tea: '밀크티 애프터눈티 티룸 스콘', cafemeshi: '브런치 점심 오므라이스', dengen: '노트북 작업 콘센트 와이파이', yoru: '밤 심야 늦게', terrace: '전망 바다 테라스 뷰', hon: '북카페 고양이 갤러리', chain: '스타벅스 코메다 도토루 블루보틀',
+  onsen: '온천 천연온천', sento: '센토 대중탕 목욕탕', sauna: '사우나 로우류 냉탕', super: '대욕장 찜질방 건강랜드 암반욕 슈퍼센토', roten: '노천온천 로텐부로', kashikiri: '가족탕 전세탕 프라이빗 개인사우나', shinya: '캡슐호텔 24시간 심야', higaeri: '당일온천 당일치기온천 히가에리',
 };
 
 /** 번호로 찾는 표. 한 동네에 몰린 음식은 그 동네 자판기에서 버튼이 되므로 음식 이름도 함께 담는다 */
@@ -106,22 +106,33 @@ export const OTHER = { 'places-dining': 'sonota', 'places-cafes': 'sonota-c', 'p
 /**
  * 가게 이름과 그 가게를 말한 대목들에서 버튼을 고른다. said 는 [{ own, common }].
  * 이름에 낱말이 있으면 3점, 대목에 있으면 대목마다 1점. 점수가 높은 버튼 셋까지. 널리 알려진 체인은 이름만으로 안다(brands.mjs).
- * 여러 가게를 한 줄에 적은 대목은 이 가게 몫(own)에서 먼저 찾고, 거기 단서가 없을 때만 모두에게 걸리는 말(common)을 본다.
+ * 여러 가게를 한 줄에 적은 대목은 이 가게 몫(own)에서 먼저 찾고, 거기 단서가 없을 때만 모두에게 걸리는 말(common), 그다음 묶음 제목(sect, "### 寿司・海鮮")을 본다.
+ * 점수가 같으면 답에 먼저 적힌 말이 앞이다: "ナポリピッツァのほか、生牡蠣も" 는 이탈리안이 먼저다.
  */
+/** 묶음 제목이 가리키는 버튼 하나. "### 焼肉・ホルモン" 은 야키니쿠지만 "### ランチ・ラーメン" 이나 "### 寿司・海鮮" 으로는 그 집이 어느 쪽인지 모른다 */
+export function sectKind(mine, sect = '') {
+  const parts = (sect.split('\n').pop() || '').replace(/^[#\s\d.．、)）*•・-]+/, '').replace(/[（(【][^）)】]*[）)】]/g, '').replace(/(?:の)?(?:おすすめ|人気|名店|専門店|お店|店|系)+(?:\d+選)?/g, '').split(/[・、／/&＆+＋|｜]|(?<=.)と(?=.)/).filter((x) => x.trim());
+  const hit = parts.map((x) => mine.filter((b) => b.re.test(x)));
+  return parts.length && hit.every((h) => h.length === 1 && h[0] === hit[0][0]) ? hit[0][0] : null;
+}
+
 export function buttonsFor(leaf, name, said) {
   const mine = BUTTONS.filter((b) => b.leaf === leaf && b.re), known = leaf === 'places-dining' && brandOf(name);
-  const point = new Map(), sure = new Set(); // sure: 약한 낱말 말고 굳은 낱말에 걸린 버튼
+  const point = new Map(), sure = new Set(), first = new Map(); // sure: 약한 낱말 말고 굳은 낱말에 걸린 버튼, first: 그 말이 처음 나온 자리
+  // 이 가게 이름 앞에 적힌 말은 앞 가게 이야기일 수 있어 뒤로 민다: "「○○」（イタリアン）、天厨菜館（北京料理）"
+  const seen = (b, text, raw) => { const n = raw ? text.indexOf(raw) : -1, tail = n >= 0 ? text.slice(n + raw.length).search(b.re) : text.search(b.re), at = tail >= 0 ? tail : 1000 + text.search(b.re); if (at !== 999) first.set(b.id, Math.min(first.get(b.id) ?? 1e9, at)); };
   const add = (id, n, firm = true) => { point.set(id, (point.get(id) || 0) + n); if (firm) sure.add(id); };
   if (known) add(known, 3);
   for (const b of mine) if (b.re.test(name)) add(b.id, 3); else if (b.name?.test(name)) add(b.id, 1);
   for (const s of said) for (const text of [s.own, s.common]) {
     const firm = mine.filter((b) => b.re.test(text || '')), hit = firm.length ? firm : mine.filter((b) => b.soft?.test(text || ''));
-    for (const b of hit) add(b.id, firm.length ? 1 : 0.5, !!firm.length);
+    for (const b of hit) { add(b.id, firm.length ? 1 : 0.5, !!firm.length); seen(b, text || '', s.as); }
     if (hit.length) break; // 이 가게 몫에 단서가 있으면 함께 걸리는 말은 보지 않는다
   }
+  if (!point.size) for (const s of said) { const b = sectKind(mine, s.sect); if (b) add(b.id, 0.5); }
   if (sure.size) for (const id of [...point.keys()]) if (!sure.has(id)) point.delete(id);
   if (!point.size) return [OTHER[leaf]];
   // 카페 밥, 호텔처럼 넓은 버튼은 점수가 같을 때 좁은 버튼 뒤로 민다
   const broad = new Set(['cafe', 'hotel', 'teishoku', 'washoku', 'izakaya', 'cafemeshi', 'onsen', 'higaeri']);
-  return [...point].sort((a, b) => (b[1] - (broad.has(b[0]) ? 0.5 : 0)) - (a[1] - (broad.has(a[0]) ? 0.5 : 0))).slice(0, 3).map((x) => x[0]);
+  return [...point].sort((a, b) => (b[1] - (broad.has(b[0]) ? 0.5 : 0)) - (a[1] - (broad.has(a[0]) ? 0.5 : 0)) || (first.get(a[0]) ?? 1e9) - (first.get(b[0]) ?? 1e9)).slice(0, 3).map((x) => x[0]);
 }

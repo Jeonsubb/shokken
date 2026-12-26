@@ -30,7 +30,7 @@ export function kanaToHangul(text) {
     if (ch === 'ー' || ch === '〜') continue;
     if (ch === 'ン') { out = out ? addFinal(out, 4) : '은'; continue; }
     if (ch === 'ッ') { if (out && BASE[s[i + 1]]) out = addFinal(out, 19); continue; }
-    if (ch === 'ウ' && out && ['ㅗ', 'ㅛ'].includes(vowel(out)) && i > 0 && s[i - 1] !== 'ー') continue; // 오우 -> 오
+    if (ch === 'ウ' && out && ['ㅗ', 'ㅛ'].includes(vowel(out)) && i > 0 && !'ーウ'.includes(s[i - 1])) continue; // 오우 -> 오. 쇼우운(祥雲)의 둘째 우는 남긴다
     if (ch === 'ウ' && /[ュユフク]/.test(s[i - 1] || '')) continue; // 슈우 -> 슈, 후우 -> 후. 마츠우라(松浦)처럼 낱말이 갈리는 츠우는 둔다
     out += BASE[ch] || ch;
   }

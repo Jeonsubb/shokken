@@ -13,7 +13,8 @@ const kindOf = (c) => (KANJI.test(c) ? 'k' : HIRA.test(c) ? 'h' : KATA.test(c) ?
 const SHORT_END = { バー: '바', バル: '바르', スパ: '스파' };
 // 앞말에 붙여 읽는 글자(大和屋珈琲 -> 야마토야 커피)와, 뒤의 땅 이름에 붙여 읽는 글자(東船橋 -> 히가시후나바시)
 const GLUE = /^[屋家亭舎庵苑園荘館楼樓閣軒堂坊丸川山島町県市駅港城橋口院宿座菜番平]$/, HEAD = /^[東西南北新本上下]$/;
-const runEnd = (s, i, kind) => { let j = i; while (j < s.length && kindOf(s[j]) === kind) j++; return j; };
+// 히라가나 뒤의 긴소리 표시는 히라가나에 딸린다(はーばーど)
+const runEnd = (s, i, kind) => { let j = i; while (j < s.length && (kindOf(s[j]) === kind || (kind === 'h' && j > i && s[j] === 'ー'))) j++; return j; };
 // 이것만 읽혀서는 가게 이름을 읽은 것이 아니다: 본점, 역앞점, 동쪽 출구
 const BRANCH = /^(?:총?본점|지점|분점|직영점|중앙점|역점|공원점|초메점|반가이점|가이점|도리점|히가시점|니시점|미나미점|기타점|본사|별관|본관|신관|.*역앞점?|.*출구점?)$/;
 
@@ -108,7 +109,7 @@ export function makeYomi(regions = [], read = null) {
         else out.push({ ja: w, ko: kanaToHangul(w), t: 'kana' });
         i = j; continue;
       }
-      if (k === 'K') { const j = runEnd(s, i, 'K'); const w = s.slice(i, j); if (w === 'ヶ' || w === 'ケ') out.push({ ja: w, ko: '가', t: 'join' }); else for (const [n, x] of kata(w).entries()) out.push({ ja: n ? '' : w, ko: x, t: 'kata' }); i = j; continue; }
+      if (k === 'K') { const j = runEnd(s, i, 'K'); const w = s.slice(i, j); if (w === 'ヶ' || w === 'ケ') out.push({ ja: w, ko: '가', t: 'join' }); else if (prev && (w === 'ノ' || w === 'ト') && kindOf(s[i - 1]) === 'k' && kindOf(s[j] || ' ') === 'k') out.push({ ja: w, ko: { ノ: '노', ト: '토' }[w], t: 'join' }); else for (const [n, x] of kata(w).entries()) out.push({ ja: n ? '' : w, ko: x, t: 'kata' }); i = j; continue; }
       const j = Math.max(i + 1, runEnd(s, i, 'o'));
       out.push({ ja: s.slice(i, j), ko: s.slice(i, j), t: 'latin' }); i = j;
     }
@@ -145,7 +146,7 @@ export function makeYomi(regions = [], read = null) {
     // 이름에 읽는 법이 딸려 있으면(盛喜（もりき）) 그것을 읽는다
     const paren = name.normalize('NFKC').match(/^([^()]+)\(([ぁ-ゖァ-ヺー・ &]{2,})\)(.*)$/);
     if (paren && !(/^[^A-Za-z]+$/.test(paren[1]) && /タワー|ビル|ホテル|モール|プラザ|パーク|ヒルズ|シティ/.test(paren[2]))) name = `${paren[2]} ${paren[3]}`;
-    const s = name.normalize('NFKC').replace(/[／/|｜]/g, ' / ').replace(/[・･~〜～–—‐-]/g, ' ').replace(/([（(「『【〈])/g, ' $1').replace(/([)）」』】〉])/g, '$1 ').replace(/[、，]\s*/g, ', ').replace(/。/g, ' ').replace(/(\S+) \(\1\)/g, '$1').replace(/\s+/g, ' ').trim()
+    const s = name.normalize('NFKC').replace(/([ぁ-ゖァ-ヺ])[〜～~](?=[ぁ-ゖァ-ヺ])/g, '$1').replace(/([ぁ-ゖァ-ヺ])[ゝヽ]/g, '$1$1').replace(/(?<=[ァ-ヺ])[ゃゅょぁぃぅぇぉ]/g, (c) => String.fromCharCode(c.charCodeAt(0) + 96)).replace(/[／/|｜]/g, ' / ').replace(/[・･~〜～–—‐-]/g, ' ').replace(/([（(「『【〈])/g, ' $1').replace(/([)）」』】〉])/g, '$1 ').replace(/[、，]\s*/g, ', ').replace(/。/g, ' ').replace(/(\S+) \(\1\)/g, '$1').replace(/\s+/g, ' ').trim()
       .replace(/日本橋/g, region.startsWith('jp-osaka') ? 'ニッポンバシ' : 'ニホンバシ');
     const here = Object.entries(HERE).filter(([at]) => region === at || region.startsWith(`${at}-`)).flatMap(([, list]) => list);
     if (here.length) said = new Map([...here, ...(said || [])]);
@@ -164,7 +165,9 @@ export function makeYomi(regions = [], read = null) {
         const piece = p.ko ?? p.ja;
         if (!piece) return;
         const raw = p.ko == null, prevRaw = prev && prev.ko == null;
-        const glue = !prev || p.t === 'join' || p.t === 'tail' || (raw && prevRaw) || (p.t === 'latin' && prev.t === 'latin') || (/^\d/.test(prev.ko || '') && p.t !== 'word' && p.t !== 'place')
+        // お江戸 의 お, 杉の子 의 子 처럼 한 글자로 끊기는 것과 역 이름의 역은 앞말에 붙인다
+        const short = prev && (prev.ja === 'お' || p.ja === '駅' || (/^(?:[ぁ-ゖ]*の|ノ)$|[^ァ-ヺー]の$/.test(prev.ja) && piece.length === 1 && KANJI.test(p.ja[0]) && !raw && !prevRaw));
+        const glue = !prev || short || p.t === 'join' || p.t === 'tail' || (raw && prevRaw) || (p.t === 'latin' && prev.t === 'latin') || (/^\d/.test(prev.ko || '') && p.t !== 'word' && p.t !== 'place')
           || (/점$/.test(p.ko || '') && p.ko === '점') || (p.t === 'read' && GLUE.test(p.ja) && !raw && !prevRaw && KANJI.test(prev.ja.slice(-1))) || (p.t === 'place' && HEAD.test(prev.ja) && ['read', 'word'].includes(prev.t)) || (prev.t === 'latin' && /^['&]/.test(p.ja)) || /^[”’]/.test(p.ja) || /[“‘]$/.test(prev.ja);
         text += (glue ? '' : ' ') + piece;
         if (p.guess) guess++;

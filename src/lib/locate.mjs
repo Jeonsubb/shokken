@@ -22,6 +22,12 @@ const hostAt = (name) => { const m = name.match(/^(.*\S)\s*[/／]\s*([^/／]{4,}
 // 줄머리의 꼴: 들여쓴 칸 수와 표시. 같은 목록에 든 가게는 꼴이 같다
 const shape = (l) => { const m = l.match(/^(\s*)([-*•・]|\d+[.)]|#{1,4})?/); return `${m[1].length}${(m[2] || '').replace(/\d+/, '1')}${/^\s*#{1,4}\s*\d+[.)]/.test(l) ? 'n' : ''}`; };
 
+const HEAD = /^\s*(#{1,4})\s/, LONE = /^\s*(?:[-*•・]\s+)?\*\*[^*\n]{2,60}\*\*\s*[：:]?\s*$/, INTRO = /^[^\s\-*•・#\d|][^\n]{0,60}[：:]\s*$/;
+/** 묶음의 제목인가. 바로 아래가 굵은 이름을 단 목록이면 그 줄은 가게 줄이 아니다: "**シュラスコ・肉料理**" 아래 "- **○○ ALEGRIA**：…" */
+const isGroup = (lines, i) => { if (!HEAD.test(lines[i]) && !LONE.test(lines[i])) return false; const l = lines.slice(i + 1).find((x) => x.trim()) || ''; return /^\s*(?:[-*•・]|\d+[.)])\s+\*\*/.test(l) && !LABEL.test(titleOf(l)); };
+
+/** 줄머리가 항목 이름인가. "女性にも人気の…"처럼 문장이 이어지면 항목이 아니다. 뒤에 쌍점이 붙어야 한다 */
+const labelled = (l) => { const b = l.replace(/^[\s\-*•・#\d.)]+/, ''); return LABEL.test(b) && (/^※/.test(b) || /^[^。、「」]{1,16}[：:]/.test(b) || b.length <= 12); };
 /** 목록 줄의 제목. "3. **月の湯**（駅前）: 설명" 의 月の湯 */
 const titleOf = (l) => l.replace(/^[\s\-*•・#]*(?:\d+[.)]\s*)?/, '').replace(/\*\*|\[|\]\([^)]*\)/g, '').split(/[：:—–（(\[]|\s-\s/)[0].trim();
 /** 굵은 글씨, 괄호, 쌍점으로 떼어 적은 토막들 */
@@ -63,7 +69,8 @@ export function locate(text, shops, place = []) {
   const list = shops.map((s) => ({ ...s, n: norm(s.name.replace(TOWN, '')) || norm(s.name) })).filter((s) => s.n.length >= 2).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
   // 답을 맺으며 "初めてなら「A」、手早くなら「B」が選びやすいです"처럼 가게를 둘 넘게 묶은 문단. 그 가게의 소개가 따로 있으면 그쪽이 제 줄이다
   const sums = new Set(lines.map((l, i) => i).filter((i) => !ITEM.test(lines[i]) && !ROW.test(lines[i]) && /なら|[いれ]ば|たい(?:とき|時|人|方)|重視/.test(lines[i]) && new Set(list.filter((s) => s.n.length >= 3 && flat[i].includes(s.n)).map((s) => s.n)).size >= 2));
-  const weight = (i, p, name) => (ITEM.test(lines[i]) || BOLD.test(lines[i]) ? 2 : 0) + (p < 12 || (name && ITEM.test(lines[i]) && titled(lines[i], name) && !list.some((o) => { const q = flat[i].indexOf(o.n); return o.n !== name && q >= 0 && q < p; })) ? 2 : 0) - (/\|.*\|/.test(lines[i]) ? 2 : 0) - (sums.has(i) ? 3 : 0);
+  const groups = new Set(lines.map((l, i) => i).filter((i) => isGroup(lines, i)));
+  const weight = (i, p, name) => (ITEM.test(lines[i]) || BOLD.test(lines[i]) ? 2 : 0) + (p < 12 || (name && ITEM.test(lines[i]) && titled(lines[i], name) && !list.some((o) => { const q = flat[i].indexOf(o.n); return o.n !== name && q >= 0 && q < p; })) ? 2 : 0) - (/\|.*\|/.test(lines[i]) ? 2 : 0) - (sums.has(i) || groups.has(i) ? 3 : 0);
   const at = new Map();
   for (const s of list) {
     let best = null; const bare = !s.n.replace(COMMON, ''); // "SAUNA."처럼 흔한 말뿐인 이름은 따로 떼어 적힌 곳만. 다른 가게 이름 속에도 나온다
@@ -88,7 +95,7 @@ export function locate(text, shops, place = []) {
       const m = overlap(s.n, nm, flat[i], fmarks[i]), same = (ITEM.test(lines[i]) && parts.includes(norm(titleOf(lines[i])))) || (m?.sub.length >= 4 && quotedIn(lines[i]).includes(m.sub)); if (!m || (m.core < 2 && !same) || !(m.core >= 4 || m.core / whole >= 0.5 || same || (weight(i, m.p) >= 4 && words.some((w) => m.sub.includes(w))))) continue;
       if (list.some((o) => o !== s && o.n.includes(m.sub) && flat[i].includes(o.n))) continue; // 다른 가게 이름 속에 든 글자다
       if (/^[a-z0-9]{1,3}$/.test(m.sub) && (m.sub.length < 3 || m.core / whole < 0.6) && !words.includes(m.sub) && !parts.includes(m.sub)) continue; // 로마자 두세 글자는 reviews 의 re 처럼 아무 데나 맞는다
-      if (LABEL.test(lines[i].replace(/^[\s\-*•・#\d.)]+/, ''))) continue;
+      if (labelled(lines[i])) continue;
       const w = weight(i, m.p), v = w + (m.core / whole) * 3; if (!best || v > best.v) best = { line: i, name: m.sub, w, v, how: 'part' };
     }
     if (best && best.w >= 2 && (!had || best.v >= 5)) at.set(s.id, best);
@@ -127,6 +134,17 @@ const isHead = (l, name) => norm(ROW.test(l) ? l.split('|').slice(0, 4).join('')
 /** 되묻는 말. "ご希望のジャンル（和食・焼肉…）を教えていただければ" 의 焼肉 은 가게 이야기가 아니다 */
 const ASK = /教えて(?:いただけ|ください|もらえ(?:れば|たら|ます)|くれれば)|お知らせください|お聞かせ|絞り込(?:[んめむ]|みた)|(?:絞れ|絞っ)(?:ます|てご)|絞って(?:紹介|おすすめ|提案)|ご提案(?:でき|が|し)|お探しの条件|ご希望(?:に合わせて|の(?:ジャンル|条件|エリア|時間))/;
 const sentences = (l) => l.split(/(?<=[。！!？?])(?![」』）)])/);
+
+/** 그 줄이 딸린 묶음의 제목들. "### 1. 聖地系サウナ（男性専用）" 아래에 적힌 가게에는 그 말이 함께 걸린다. heads 는 가게 이름을 내건 줄 */
+function sectionOf(lines, i, heads) {
+  const out = []; let level = lines[i].match(HEAD)?.[1].length || 9;
+  for (let j = i - 1; j >= 0 && level > 1; j--) {
+    if (heads.has(j) || !lines[j].trim()) continue;
+    const d = lines[j].match(HEAD)?.[1].length || (LONE.test(lines[j]) ? 5 : INTRO.test(lines[j]) ? 6 : 0);
+    if (d && d < level) { out.unshift(unmark(lines[j]).replace(/\*\*/g, '').trim()); level = d; }
+  }
+  return out.join('\n');
+}
 
 /** 그 줄에서 시작하는 가게 이야기가 차지한 줄 번호들. 다른 가게 줄, 같은 깊이의 다음 항목, 다음 제목에서 멈춘다 */
 function blockFrom(lines, i, stops) {
@@ -168,12 +186,12 @@ function passing(line, name, head, owner) {
  * 답 한 편을 가게마다의 이야기로 나눈다.
  * @returns Map(id -> { raw, own, common, shared, lead, name, passing })
  *   raw 원문 대목, own 그 가운데 이 가게 몫, common 함께 적힌 가게 모두에게 걸리는 말, name 답에 적힌 이름(norm)
- *   passing 추천한 가게가 아니라 이야기 속에 나온 이름
+ *   passing 추천한 가게가 아니라 이야기 속에 나온 이름, sect 그 가게가 딸린 묶음의 제목
  */
 export function storiesOf(text, shops, place = []) {
   const { lines, at, sums } = locate(text, shops, place), out = new Map(), body = [...lines];
   for (const f of at.values()) f.head = isHead(lines[f.line], f.name);
-  const block = new Map();
+  const block = new Map(), heads = new Set([...at.values()].filter((f) => f.head).map((f) => f.line));
   for (const [id, me] of at) block.set(id, blockFrom(lines, me.line, new Set([...[...at.values()].filter((f) => f.head && f.line !== me.line).map((f) => f.line), ...[...sums].filter((i) => i !== me.line)])));
   // 다른 가게의 대목 속에 지나가듯 적힌 이름은 그 문장만 제 몫이다. 그 문장은 원래 임자의 이야기에서 뺀다
   for (const [id, me] of at) {
@@ -189,7 +207,7 @@ export function storiesOf(text, shops, place = []) {
     if (!me.said && !me.head && (/^\S/.test(lines[me.line]) && !ITEM.test(lines[me.line]) || [...at.values()].some((f) => f !== me && f.line === me.line))) { const all = sentences(raw.split('\n')[0]), k = all.findIndex((x) => norm(x).includes(me.name)); if (k > 0) raw = [all.slice(k).join(''), ...raw.split('\n').slice(1)].join('\n'); } // 문단 가운데서 말이 나온 가게는 그 문장부터
     raw = raw.split('\n').map((l) => { const all = sentences(l), k = all.findIndex((x) => ASK.test(x)); return k < 0 ? l : all.slice(0, k).join(''); }).join('\n');
     const owner = me.host || [...at].some(([k, f]) => k !== id && f.line === me.line && f.head);
-    out.set(id, { raw, name: me.name, how: me.how, passing: passing(lines[me.line], me.name, me.head, owner), ...ownPart(raw, me.name, beside) });
+    out.set(id, { raw, name: me.name, how: me.how, sect: sectionOf(lines, me.line, heads), passing: passing(lines[me.line], me.name, me.head, owner), ...ownPart(raw, me.name, beside) });
   }
   return out;
 }

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { clean, norm, budgetOf, mealsOf, pauseOf, accessOf, hoursOf, agreeHours, closedOf, menuOf, quoteOf } from './lib/read.mjs';
 import { storiesOf, ownLetters } from './lib/locate.mjs';
 import { BUTTONS, PANELS, buttonsFor, OTHER } from './dict/buttons.mjs';
-import { SILENT, SPOKEN, MUST, SEX, labelsFor, mustFor, wordFor, saidBy, whoOf } from './dict/labels.mjs';
+import { SILENT, SPOKEN, MUST, SEX, labelsFor, mustFor, wordFor, saidBy, whoOf, fromSection, MANLY } from './dict/labels.mjs';
 import { kindOf } from './dict/notshop.mjs';
 import { glossOf } from './dict/glossary.mjs';
 import { menuKo } from './dict/menu.mjs';
@@ -49,6 +49,11 @@ export function mentionedIn(responses) {
 /** 답에 이름만 나온 집: 값도 길도 메뉴도 따올 문장도 없다 */
 export const isBare = (t) => !(t.budget || t.access || t.hours || t.differ || t.closed || t.menu.length || t.dish.some((d) => d[1]) || t.labels.length || t.must.length || t.quotes.length);
 
+/** 답의 어느 줄에서든 이 가게 이름과 함께 남자 이야기를 했나. 맺음말에만 적은 답도 말해 준 답으로 센다 */
+const manlyAt = (text, names) => text.split(/\n|(?<=。)/).some((l) => MANLY.test(l) && names.some((n) => n && norm(l).includes(n)));
+/** 값, 가는 길, 여는 때, 메뉴가 하나도 없는 집. 뽑아도 정할 거리가 없어 뒤에 내준다 */
+const isThin = (t) => !(t.budget || t.meals || t.access || t.hours || t.differ || t.menu.length || t.dish.some((d) => d[1]));
+
 /** 한 질문의 답들을 가게별 식권으로. place 는 그 동네를 부르는 일본어 이름들, firmOf 는 AI 를 만든 회사 */
 function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
   const leaf = leafOf(x.question.slug), region = regionOf(x.question.slug);
@@ -65,7 +70,7 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
       if (!t) by.set(e.id, (t = { eid: e.id, slug: e.slug, name: e.name.replace(/(\S+)([（(])\1[）)]/g, '$1'), leaf, region, said: [], ...(kind && { hall: 1 }) })); // 兎に角(兎に角) 처럼 겹쳐 적힌 이름은 한 번만
       if (t.said.some((s) => s.ai === ai)) continue; // 한 답에 같은 가게가 두 번 잡힌 경우
       // text 는 원문 대목, own 은 그 가운데 이 가게 몫, common 은 함께 적힌 가게 모두에게 걸리는 말, as 는 답에 적힌 이름
-      t.said.push({ ai, rank: e.rank ?? null, as: p?.name || '', text: p ? clean(p.raw).slice(0, 600) : '', own: p ? clean(p.own) : '', common: p ? clean(p.common) : '', shared: p?.shared || 0, lead: p?.lead || '' });
+      t.said.push({ ai, rank: e.rank ?? null, as: p?.name || '', text: p ? clean(p.raw).slice(0, 600) : '', own: p ? clean(p.own) : '', common: p ? clean(p.common) : '', shared: p?.shared || 0, lead: p?.lead || '', sect: p ? clean(p.sect) : '', manly: leaf === 'places-bathhouses' && manlyAt(r.response_text, [p?.name, norm(e.name)]) });
     }
   }
   const out = [];
@@ -76,9 +81,10 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
     t.n = t.ai.length;
     t.best = Math.min(...t.said.map((s) => s.rank ?? 99));
     t.tags = buttonsFor(leaf, t.name, t.said); if (t.hall) t.tags = ['gai', ...t.tags.filter((b) => b !== OTHER[leaf]).slice(0, 2)];
-    t.must = mustFor(t.said.map((s) => s.own), t.name); // 가기 전에 알 것
-    if (t.must.length) t.word = Object.fromEntries(t.must.map((id) => [id, wordFor(id, t.said.map((s) => s.own))])); // 답에 적힌 그 낱말
-    if (t.must.length) { const told = t.said.map((s) => s.own).filter(Boolean); t.told = told.length; t.by = Object.fromEntries(t.must.map((id) => [id, saidBy(id, told)])); } // 이 가게를 말한 답 가운데 몇 편이 그렇게 말했나
+    const spoke = t.said.map((s) => fromSection(s.sect) + s.own); // 묶음 제목에 걸린 문 앞 조건을 함께 본다
+    t.must = mustFor(spoke, t.name); // 가기 전에 알 것
+    if (t.must.length) t.word = Object.fromEntries(t.must.map((id) => [id, wordFor(id, spoke)])); // 답에 적힌 그 낱말
+    if (t.must.length) { const told = spoke.filter(Boolean); t.told = told.length; t.by = Object.fromEntries(t.must.map((id) => [id, saidBy(id, told)])); if (t.by.men) t.by.men = t.said.filter((s, i) => spoke[i] && (MANLY.test(s.own) || MANLY.test(s.sect) || s.manly)).length; } // 이 가게를 말한 답 가운데 몇 편이 그렇게 말했나
     t.labels = labelsFor(all, leaf).filter((l) => !(l === 'yoyaku' && t.must.includes('booking')));
     // 풀리지 않은 「○○珈琲」「○○鮨」는 메뉴가 아니라 가게 이름일 때가 많아 뺀다
     t.menu = leaf === 'places-bathhouses' ? [] : menuOf(all, t.name, names).map((ja) => ({ ja, ko: menuKo(ja) })).filter((m) => m.ko || !/珈琲|コーヒー|鮨|寿司|すし|屋/.test(m.ja));
@@ -90,17 +96,18 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
     const hours = agreeHours(t.said.map((s) => hoursOf(s.own)));
     t.hours = hours.text; if (hours.differ) t.differ = hours.differ; // AI 마다 다르게 적었으면 하나를 고르지 않고 모두 보인다
     t.closed = t.said.map((s) => closedOf(s.own)).find(Boolean) || null;
-    if (leaf === 'places-bathhouses') { const pause = t.said.map((s) => pauseOf(s.own)).find(Boolean); if (pause) t.pause = pause; if (!t.must.some((m) => SEX.includes(m) || m === 'samesex')) t.who = whoOf(t.said.map((s) => s.own)); }
+    if (leaf === 'places-bathhouses') { const pause = t.said.map((s) => pauseOf(s.own)).find(Boolean); if (pause) t.pause = pause; if (!t.must.some((m) => SEX.includes(m) || m === 'samesex')) t.who = whoOf(spoke); }
     // 화면에 따올 문장. 답마다 하나까지, 같은 문장은 한 번만. 답 전체는 싣지 않고 GenRank.com 으로 보낸다
     t.quotes = [];
     const want = MUST.filter((m) => t.must.includes(m.id)).map((m) => m.re); // 가기 전에 알 것은 그 말이 든 문장을 따와 근거로 보인다
     for (const s of [...t.said].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))) { const ja = s.own ? quoteOf(!s.shared ? s.text : s.lead ? clean(s.lead) : s.own, t.name, { phrase: !!s.shared && !!s.lead, as: s.as, want }) : null; if (ja && !t.quotes.some((q) => q.ja === ja.ja)) t.quotes.push({ ai: s.ai, ...ja }); }
     t.quotes = t.quotes.sort((a, b) => b.point - a.point).map(({ ai, ja }) => ({ ai, ja }));
+    if (isThin(t)) t.thin = 1;
     t.gloss = glossOf(t.quotes.slice(0, 1).map((q) => q.ja).join('\n'), 4);
     out.push(t);
   }
-  // 내주는 차례: 문을 닫았다는 집과 이름만 나온 집은 뒤로. 나머지는 서로 다른 회사의 AI 가 많이 추천한 집부터(구글 것만 셋이라 AI 수만 세면 기운다), 추천한 AI 가 많은 집, 답에서 먼저 나온 집 순
-  const late = (t) => (t.must.includes('closed') ? 2 : isBare(t) ? 1 : 0), firms = (t) => new Set(t.ai.map(firmOf)).size;
+  // 내주는 차례: 문을 닫았다는 집과 이름만 나온 집은 맨 뒤, 값도 길도 때도 메뉴도 없는 집은 그 앞. 나머지는 서로 다른 회사의 AI 가 많이 추천한 집부터(구글 것만 셋이라 AI 수만 세면 기운다), 추천한 AI 가 많은 집, 답에서 먼저 나온 집 순
+  const late = (t) => (t.must.includes('closed') ? 3 : isBare(t) ? 2 : isThin(t) ? 1 : 0), firms = (t) => new Set(t.ai.map(firmOf)).size;
   out.sort((a, b) => late(a) - late(b) || firms(b) - firms(a) || b.n - a.n || a.best - b.best || a.name.localeCompare(b.name, 'ja'));
   return out;
 }
@@ -255,6 +262,9 @@ async function main() {
   }
   // 가기 전에 알 것이 적힌 집의 수
   facts.must = Object.fromEntries(LEAVES.map((leaf) => [leaf, Object.fromEntries(MUST.map((m) => [m.id, all.filter((t) => t.leaf === leaf && t.must.includes(m.id)).length]))]));
+  // 남성 전용이라고 한 답이 있는 목욕 시설을, 그 말 없이 추천한 답이 몇 편인가. 식권 띠의 "답 5편 중 3편"을 더한 것과 같다
+  const men = all.filter((t) => t.leaf === 'places-bathhouses' && t.by?.men), sum = (f) => men.reduce((n, t) => n + f(t), 0);
+  facts.hush = { shops: men.length, told: sum((t) => t.told), said: sum((t) => t.by.men), some: men.filter((t) => t.by.men < t.told).length };
   // 2. AI 여럿이 함께 댄 집
   facts.agree = {};
   for (const leaf of LEAVES) {

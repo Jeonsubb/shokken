@@ -79,7 +79,7 @@ export function clean(block) {
 const num = (s) => Number(s.normalize('NFKC').replace(/[,，]/g, ''));
 
 // 본값에 얹는 돈과 아이 값. "サウナ追加150円", "入湯税150円", "幼児100円" 은 그 집에서 쓰는 값이 아니다
-const EXTRA = /(?:追加|入湯税|別途|[+＋]|プラス|割引|タオル|レンタル|館内着|ロッカー|延長|幼児|小人|子ども|子供|こども|小学生|中学生|高校生|駐車|回数券|ポイント|クーポン|キャンセル)[^\d、。]{0,8}$/;
+const EXTRA = /(?:追加|入湯税|別途|[+＋]|プラス|割引|タオル|レンタル|館内着|ロッカー|延長|幼児|小人|子ども|子供|こども|(?:小学生|中学生|高校生)(?!以上)|駐車|回数券|ポイント|クーポン|キャンセル)[^\d、。]{0,8}$/;
 const LESS = /^\s?円?\s?(?:増|引|割|オフ|off|追加|お得|以上のお会計)/i;
 /** 값. 값대로 적은 말("— ¥1,000~2,000 —", "予算: ¥2,000〜3,000")이 있으면 그것만, 없으면 낱낱이 적힌 값의 가장 낮은 것과 높은 것 */
 export function budgetOf(text) {
@@ -90,15 +90,15 @@ export function budgetOf(text) {
     if (lo < 100) upto = true; else lows.push(lo); highs.push(hi);
   }
   if (highs.length) return lows.length ? { lo: Math.min(...lows), hi: Math.max(...highs), open: false } : { lo: Math.max(...highs), hi: Math.max(...highs), open: false, upto };
-  const vals = []; let open = false;
+  const vals = [], from = []; // from: "700円〜" 처럼 부터로 적힌 값
   for (const m of t.matchAll(/¥\s?([\d,]{3,7})(?:\s?[~\-–]\s?¥?\s?([\d,]{3,7}))?|([\d,]{3,7})\s?(?:円\s?)?(?:[~\-–]\s?([\d,]{3,7})\s?)?円/g)) {
     if (EXTRA.test(t.slice(Math.max(0, m.index - 14), m.index)) || LESS.test(t.slice(m.index + m[0].length, m.index + m[0].length + 8))) continue;
-    for (const g of [m[1], m[2], m[3], m[4]]) if (g) { const v = num(g); if (v >= 100 && v <= 100000) vals.push(v); }
-    if (/^\s?(?:以上|~|から|より)/.test(t.slice(m.index + m[0].length))) open = true;
+    const got = [m[1], m[2], m[3], m[4]].filter(Boolean).map(num).filter((v) => v >= 100 && v <= 100000); vals.push(...got);
+    if (got.length === 1 && /^\s?(?:前後|程度|ほど|台)?\s?(?:以上|~|から|より)/.test(t.slice(m.index + m[0].length))) from.push(got[0]);
   }
   if (!vals.length) return null;
   const lo = Math.min(...vals), hi = Math.max(...vals);
-  return { lo, hi, open: open && lo === hi };
+  return from.includes(hi) ? { lo, hi: lo, open: true } : { lo, hi, open: false }; // 가장 높은 값이 "1,180円〜"이면 위로는 끝을 모른다
 }
 
 const MEAL = /(ランチ|昼|ディナー|夜)(?:平均|コース|タイム|予算|目安|の?目安|の?予算|の?平均)?[^\d¥。\n]{0,8}¥?\s?([\d,]{3,7})\s?円?(?:\s?(?:~|-|–)\s?¥?\s?([\d,]{3,7}))?\s?円?\s?(~|前後|程度|以上|から|台|未満)?/g;
@@ -147,11 +147,15 @@ export function accessOf(text, name = '') {
   if (m) return { station: stationOf(m[1]), min: Number(m[2]) };
   m = t.match(/([^\s、。,（()「」:：・\/\[|]{1,20})(?:\([^)]{1,12}\))?\[[^\]]{1,20}\]\s?徒歩\s?(\d{1,2})\s?分/) || t.match(/、([^\s、。,（()「」:：・\/\[|]{1,12})(?:\([^)]{1,12}\))?徒歩\s?(\d{1,2})\s?分\)/); // Yahoo! JAPAN 의 "松戸[東口1]徒歩2分", "県庁前(沖縄県)[出口]徒歩2分"
   if (m) return { station: `${m[1].replace(/駅$/, '')}駅`, min: Number(m[2]) };
+  m = t.match(/([^\s、。,（()「」:：・\/|]{1,16}?駅)[^。\n]{0,14}?(?:歩いて|徒歩で)\s?約?\s?(\d{1,2})\s?分/);
+  if (m) return { station: stationOf(m[1]), min: Number(m[2]) };
   m = t.match(/徒歩\s?約?\s?(\d{1,2})\s?分/);
   if (m) return { station: null, min: Number(m[1]) };
-  for (const x of t.matchAll(/([^\s、。,（()「」『』:：・\/|]{1,16}?駅)(直結|すぐ|前|近く)(?!本?町|本?通|[^\s、。]{0,4}店)([^。\n]{0,10})/g)) {
+  m = t.match(/([^\s、。,（()「」:：・\/|]{1,16}?駅)(?:の?[^\s、。]{0,4}(?:出)?口)?から\s?約?\s?(\d{2,3})\s?(?:m|メートル)(?![a-z])/i); // "銭座町駅から226m"
+  if (m && stationOf(m[1])) return { station: stationOf(m[1]), min: null, m: Number(m[2]) };
+  for (const x of t.matchAll(/([^\s、。,（()「」『』:：・\/|]{1,16}?駅)(?:(?:の?[^\s、。駅]{0,5}口)?(?:から)?(?:地下街)?(直結|すぐ)|(前(?!本?町|本?通|[^\s、。]{0,4}店)|近く))([^。\n]{0,10})/g)) {
     const st = stationOf(x[1]);
-    if (st && !/離れ|遠|ではな|より/.test(x[3])) return { station: st, min: null, near: x[2] };
+    if (st && !/離れ|遠|ではな|より/.test(x[4])) return { station: st, min: null, near: x[2] || x[3] };
   }
   return null;
 }
@@ -243,8 +247,10 @@ const LEAD = /^(?:(?:特徴|評価|おすすめポイント|おすすめ理由|�
 // 답을 맺으며 묻는 사람에게 건네는 말(「もう少し絞っておすすめします」)은 가게 이야기가 아니다
 const CHAT = /(?:もう少し|もっと|さらに)絞っ(?:て|た)|絞って(?:紹介|おすすめ|ご案内|提案)|^私(?:は|が|の|なら)|^迷ったら、/;
 // 목록에 이름이 올랐다는 말뿐이고 어떤 집인지는 말하지 않는 문장
+// 가게가 아니라 다른 데를 보라는 말(「営業情報は公式Instagramをチェック」)
+const GOSEE = /をチェック|(?:Instagram|インスタグラム|公式(?:サイト|HP|ホームページ|ページ|情報|案内)?)[^。\n]{0,16}(?:で|に|は|では)[^。\n]{0,20}(?:案内|告知|確認|発信|掲載)|(?:ご|要|お)確認(?:ください|を|が必要)|お問い?合わ?せ/;
 const LISTED = /挙が|挙げ|選ばれてい|選出され|紹介され|掲載|載って|ランキング|ランクイン|首位|上位|候補|選択肢|入っています|名前が|リスト|検索結果|とのことです|確認して|おすすめです。?$|があります。?$|人気(?:です|があります|だそうです|とされています)。?$/;
-const TELLS = /楽しめ|味わえ|味わう|食べられ|飲める|過ごせ|自慢|名物|看板|老舗|創業|こだわ|専門|手打ち|自家製|炭火|炭焼|窯|絶品|限定|雰囲気|個室|眺め|景色|夜景|庭|古民家|レトロ|源泉|露天|サウナ|泉質|客席|カウンター|テラス|焙煎|手作り|手づくり|新鮮|濃厚|ふわ|とろ|サクサク|もちもち|ボリューム/;
+const TELLS = /料理(?:の(?:店|専門|名店)|店|を(?:提供|使|楽|味))|食材を|楽しめ|味わえ|味わう|食べられ|飲める|過ごせ|自慢|名物|看板|老舗|創業|こだわ|専門|手打ち|自家製|炭火|炭焼|窯|絶品|限定|雰囲気|個室|眺め|景色|夜景|庭|古民家|レトロ|源泉|露天|サウナ|泉質|客席|カウンター|テラス|焙煎|手作り|手づくり|新鮮|濃厚|ふわ|とろ|サクサク|もちもち|ボリューム/;
 /** 닫히지 않은 괄호와 따옴표 뒤를 자르고, 말이 끝나지 않은 토막이면 버린다 */
 function whole(s) {
   for (const [a, b] of ['()', '（）', '「」', '『』']) if (s.split(a).length > s.split(b).length) s = s.slice(0, s.lastIndexOf(a));
@@ -278,12 +284,12 @@ export function quoteOf(text, name, { phrase = false, as = '', want = [] } = {})
       if (/→|【|^\d+[.)]|\d位|\d\.\d{2}(?!\d)/.test(s) || !(phrase ? TELLS.test(s) : ENDS.test(s))) continue;
       const said = s.split(shop).join(''); // 가게 이름에 든 음식 낱말(吉塚うなぎ屋)은 설명으로 치지 않는다
       if (LISTED.test(s) && !TELLS.test(said) && !DISH.test(said) && !/百名店|ミシュラン|受賞|選べる/.test(said)) continue;
-      if (CHAT.test(s) || /\p{Extended_Pictographic}/u.test(s)) continue; // 그림 글자가 든 문장은 따오지 않는다. 떼어 내면 원문과 달라진다
+      if (CHAT.test(s) || GOSEE.test(s) || /\p{Extended_Pictographic}/u.test(s)) continue; // 그림 글자가 든 문장은 따오지 않는다. 떼어 내면 원문과 달라진다
       const why = want.some((re) => re.test(s)); // 문 앞 조건을 말한 문장. "予約優先で、未就学児は入店できないので…。"처럼 안내 항목 같은 말로 시작해도 온전한 문장이면 받는다
       if ((META.test(s) && !(why && /[。！!]$/.test(s))) || s.length < 12 || norm(s).length < n.length + 6 && norm(s).includes(n.slice(0, 4))) continue;
       if (!/[ぁ-ん]/.test(s) || /https?:|\d{2,4}-\d{2,4}-\d{3,4}|〒/.test(s)) continue;
       if (s.length > 90) { const cut = s.slice(0, 88); const at = Math.max(cut.lastIndexOf('、'), cut.lastIndexOf('。')); s = `${whole(`${cut.slice(0, at > 40 ? at : 86)}`) || cut.slice(0, 86)}…`; }
-      const point = 10 - Math.abs(s.length - 46) / 12 + (DISH.test(s) ? 3 : 0) + (/人気|名物|評判|自慢|楽しめ|味わえ|こだわ|おすすめ|地元|老舗|看板|絶品|雰囲気/.test(s) ? 3 : 0) - (/丁目|番地|徒歩|\d{1,2}:\d{2}/.test(s) ? 5 : 0) - (/掲載|ランキング|候補|選択肢|紹介されて|などが(?:あり|人気|挙)|Yahoo|食べログ|口コミ評価|評価は|\d\.\d{1,2}/.test(s) ? 5 : 0) - (norm(s).startsWith(n) ? 1 : 0) + (why ? 12 : 0);
+      const point = 10 - Math.abs(s.length - 46) / 12 + (DISH.test(s) ? 3 : 0) + (/人気|名物|評判|自慢|楽しめ|味わえ|こだわ|おすすめ|地元|老舗|看板|絶品|雰囲気/.test(s) ? 3 : 0) - (/丁目|番地|徒歩|\d{1,2}:\d{2}/.test(s) ? 5 : 0) - (/掲載|ランキング|候補|選択肢|紹介されて|などが(?:あり|人気|挙)|Yahoo|食べログ|口コミ評価|評価は|\d\.\d{1,2}/.test(s) ? 5 : 0) - (norm(s).startsWith(n) ? 1 : 0) - (/^(?:ただし|なお|また|さらに|一方|そのため|しかし|他にも|ほかにも)/.test(s) ? 4 : 0) + (why ? 12 : 0); // 앞 문장이 있어야 뜻이 통하는 문장은 뒤로
       if (point > top) { top = point; best = s; }
     }
   }
