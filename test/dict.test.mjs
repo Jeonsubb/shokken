@@ -111,3 +111,13 @@ test('읽기 사전: 표에 없는 한자는 읽기 사전에서 찾고, 짐작�
   assert.deepEqual(y('水炊き きく田'), { text: '미즈타키 키쿠타', full: true, guess: false });
   assert.equal(y('カフェ 鰯鯖庵').full, false, '사전에도 없으면 일본어로 남긴다');
 });
+
+test('읽기: 앞말이나 땅 이름에 붙는 한 글자는 띄우지 않는다', async () => {
+  const { makeYomi } = await import('../src/lib/yomi.mjs'), { readKanji } = await import('../src/lib/names.mjs');
+  const y = makeYomi([{ name_ja: '船橋', name_ko: '후나바시' }], readKanji), read = (n, r) => y(n, r)?.text;
+  assert.equal(read('大和屋珈琲 高崎本店').startsWith('야마토야 커피'), true);
+  assert.equal(read('アルマドカフェ東船橋店').endsWith('히가시후나바시점'), true);
+  assert.equal(read('清水港 みなみ', 'jp-shizuoka'), '시미즈코 미나미'); // 교토의 清水는 기요미즈
+  assert.equal(read('山形屋食堂', 'jp-kagoshima'), '야마카타야 쇼쿠도');
+  assert.equal(read('中村藤𠮷 四条店').startsWith('나카무라 토키치'), true);
+});

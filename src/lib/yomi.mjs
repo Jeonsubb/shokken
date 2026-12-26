@@ -11,6 +11,8 @@ import { kanaToHangul, isLoan, loanToHangul } from './kana.mjs';
 const KANJI = /[\u4e00-\u9fff々〆]/, HIRA = /[ぁ-ゖ]/, KATA = /[ァ-ヺー]/, OTHER = /[A-Za-z0-9À-ɏ&'’.+%#@!?]/;
 const kindOf = (c) => (KANJI.test(c) ? 'k' : HIRA.test(c) ? 'h' : KATA.test(c) ? 'K' : OTHER.test(c) ? 'o' : 's');
 const SHORT_END = { バー: '바', バル: '바르', スパ: '스파' };
+// 앞말에 붙여 읽는 글자(大和屋珈琲 -> 야마토야 커피)와, 뒤의 땅 이름에 붙여 읽는 글자(東船橋 -> 히가시후나바시)
+const GLUE = /^[屋家亭舎庵苑園荘館楼樓閣軒堂坊丸川山島町県市駅港城橋口院宿座菜番平]$/, HEAD = /^[東西南北新本上下]$/;
 const runEnd = (s, i, kind) => { let j = i; while (j < s.length && kindOf(s[j]) === kind) j++; return j; };
 // 이것만 읽혀서는 가게 이름을 읽은 것이 아니다: 본점, 역앞점, 동쪽 출구
 const BRANCH = /^(?:총?본점|지점|분점|직영점|중앙점|역점|공원점|초메점|반가이점|가이점|도리점|히가시점|니시점|미나미점|기타점|본사|별관|본관|신관|.*역앞점?|.*출구점?)$/;
@@ -139,6 +141,7 @@ export function makeYomi(regions = [], read = null) {
   /** 이름 전체. 읽을 것이 없으면 null. said 는 답에 적힌 읽는 법(src/lib/ruby.mjs). guess 는 읽는 법을 짐작한 토막이 있다는 뜻 */
   const yomi = (name, region = '', said = null) => makeOne(name, region, said, read);
   function makeOne(name, region, said, read) {
+    name = name.replaceAll('𠮷', '吉'); // 中村藤𠮷 처럼 같은 글자의 다른 꼴
     // 이름에 읽는 법이 딸려 있으면(盛喜（もりき）) 그것을 읽는다
     const paren = name.normalize('NFKC').match(/^([^()]+)\(([ぁ-ゖァ-ヺー・ &]{2,})\)(.*)$/);
     if (paren && !(/^[^A-Za-z]+$/.test(paren[1]) && /タワー|ビル|ホテル|モール|プラザ|パーク|ヒルズ|シティ/.test(paren[2]))) name = `${paren[2]} ${paren[3]}`;
@@ -162,7 +165,7 @@ export function makeYomi(regions = [], read = null) {
         if (!piece) return;
         const raw = p.ko == null, prevRaw = prev && prev.ko == null;
         const glue = !prev || p.t === 'join' || p.t === 'tail' || (raw && prevRaw) || (p.t === 'latin' && prev.t === 'latin') || (/^\d/.test(prev.ko || '') && p.t !== 'word' && p.t !== 'place')
-          || (/점$/.test(p.ko || '') && p.ko === '점') || (prev.t === 'latin' && /^['&]/.test(p.ja)) || /^[”’]/.test(p.ja) || /[“‘]$/.test(prev.ja);
+          || (/점$/.test(p.ko || '') && p.ko === '점') || (p.t === 'read' && GLUE.test(p.ja) && !raw && !prevRaw && KANJI.test(prev.ja.slice(-1))) || (p.t === 'place' && HEAD.test(prev.ja) && ['read', 'word'].includes(prev.t)) || (prev.t === 'latin' && /^['&]/.test(p.ja)) || /^[”’]/.test(p.ja) || /[“‘]$/.test(prev.ja);
         text += (glue ? '' : ' ') + piece;
         if (p.guess) guess++;
         if (raw) unread++;
