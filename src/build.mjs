@@ -346,7 +346,7 @@ ${says('teikyu') ? `<h3>드물게 쉬는 날을 알려 준 답</h3><ul class="sa
 <section><h2>쓴 자료</h2>
 <h3>GenRank.com API v2, 일본 지수</h3><ul class="dots"><li><code>/runs</code> 새 측정이 끝났는지 날마다 확인해요.</li><li><code>/regions</code>, <code>/models</code> 측정하는 동네와 AI 목록이에요.</li><li><code>/questions/results</code>, <code>/questions/{slug}/results</code> 이번 측정과 지난 측정의 답이에요.</li></ul>
 <p>답 전체는 싣지 않아요. 가게를 소개한 문장을 답마다 하나까지만 따오고, 나머지는 GenRank.com 링크로 볼 수 있게 했어요. API 열쇠는 자료를 받을 때만 쓰고 사이트에는 들어 있지 않아요.</p>
-<h3>함께 쓴 자료</h3><ul class="dots"><li>환율: 유럽중앙은행 고시(frankfurter.dev)</li><li>일본 공휴일: 일본 내각부 공개 자료</li><li>동네 위치: GeoNames(CC BY 4.0)</li><li>지도 바탕: Natural Earth</li><li>글꼴: IBM Plex Sans KR, 갈무리(모두 OFL)</li></ul></section>
+<h3>함께 쓴 자료</h3><ul class="dots"><li>환율: 유럽중앙은행 고시(frankfurter.dev)</li><li>일본 공휴일: 일본 내각부 공개 자료</li><li>동네 위치: GeoNames(CC BY 4.0)</li><li>지도 바탕: Natural Earth</li><li>글꼴: IBM Plex Sans KR·JP, 갈무리11(모두 OFL)</li></ul></section>
 <section><h2>AI마다 답한 수</h2><div class="scroll"><table class="tbl"><thead><tr><th>AI</th><th class="n">답한 질문</th><th class="n">추천한 가게</th></tr></thead><tbody>${facts.ai.map((a) => `<tr><td>${esc(a.name)}</td><td class="n">${a.answered}/${a.asked}</td><td class="n">${num(a.shops)}</td></tr>`).join('')}</tbody></table></div></section>
 <section><h2>만든 까닭</h2><p>GenRank.com 개발·영상 공모전 2027에 낸 작품이에요. GenRank.com이 만들거나 보증한 서비스가 아니에요.${REPO ? ` 코드는 <a href="${esc(REPO)}" rel="noopener">GitHub</a>에 있어요.` : ''}</p></section></article>`;
   await put('about', page({ title, desc, url: url('/about/'), image: og('home'), c }, body), 0.5);

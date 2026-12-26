@@ -276,6 +276,7 @@ code { font: 0.94em ui-monospace, Menlo, Consolas, monospace; }
 .tbl small { display: block; font-size: 13px; color: var(--dim); }
 .bars { margin-top: 16px; }
 .bars li { display: grid; grid-template-columns: 8.6em 1fr 2.6em; gap: 10px; align-items: center; min-height: 32px; font-size: 15px; line-height: 1.25; }
+.bars a { display: flex; align-items: center; min-height: 32px; }
 .bars i { display: block; height: 16px; border: 1.2px solid var(--ink); }
 .bars b { font-weight: 400; text-align: right; }
 .bar-key { font-size: 14px; color: var(--dim); }

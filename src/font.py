@@ -1,6 +1,6 @@
 # 사이트에 실제로 쓰인 글자만 남겨 글꼴을 줄인다. node src/build.mjs 다음에 돌린다.
 #   python3 src/font.py            (pip install fonttools brotli)
-# 원본: assets/fonts (IBM Plex Sans KR, 갈무리11. 모두 SIL Open Font License 1.1). 고친 글꼴에는 원래 이름을 쓰지 않는다
+# 원본: assets/fonts (IBM Plex Sans KR·JP, 갈무리11. 모두 SIL Open Font License 1.1). 고친 글꼴에는 원래 이름을 쓰지 않는다
 import glob, hashlib, os, re, shutil
 from fontTools import subset
 
