@@ -32,7 +32,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 .btn:active { transform: translateY(1px); }
 .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
 .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.chip { display: inline-flex; align-items: center; min-height: 42px; padding: 0 13px; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper); font-size: 15px; text-decoration: none; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper); font-size: 15px; text-decoration: none; white-space: nowrap; }
 .chip[aria-current], .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .paper-men { background: var(--men); } .paper-niku { background: var(--niku); } .paper-umi { background: var(--umi); } .paper-meshi { background: var(--meshi); }
 .paper-sake { background: var(--sake); } .paper-yo { background: var(--yo); } .paper-cha { background: var(--cha); } .paper-yu { background: var(--yu); }
@@ -73,7 +73,6 @@ button:disabled { cursor: default; opacity: 0.45; }
 .tabs a[aria-current] { background: var(--ink); color: #fff; }
 .tabs span { font-size: 12px; font-weight: 400; }
 .tabs i { font-style: normal; font-weight: 400; font-size: 14px; }
-.js .panel[data-later]:not([data-on]) { display: none; }
 
 /* 버튼판 */
 .keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; padding: 10px; border-radius: 6px; background: var(--board); }
@@ -89,14 +88,14 @@ button:disabled { cursor: default; opacity: 0.45; }
 .key[aria-pressed="true"] { outline: 3px solid var(--led); outline-offset: 1px; }
 .key.is-any { background: var(--red); color: #fff; }
 .key.is-sold { background: var(--unlit); color: #d3dbde; box-shadow: none; }
-.key.is-sold .key-n { color: #ff8a7c; font-weight: 700; }
+.key.is-sold .key-n [lang] { color: #ff8a7c; font-weight: 700; }
 
 /* 식권 나오는 곳 */
 .tray { margin-top: 10px; padding: 0 8px 10px; border-radius: 6px; background: var(--hole); color: #fff; }
 .tray-bar { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 4px; font-size: 14px; }
-.tray-bar > span { letter-spacing: 0.24em; font-size: 13px; }
+.tray-bar small { margin-left: 3px; font-size: 12px; letter-spacing: 0.16em; color: #aab4b8; }
 .tray-bar b { font-weight: 400; }
-.tray-toggle { margin-left: auto; min-height: 44px; padding: 0 4px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.tray-toggle { margin-left: auto; min-height: 44px; padding: 0 8px; border: 0; background: none; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .js .tickets > .ticket { display: none; }
 .js .tickets > .ticket.is-out, .js .one .ticket { display: block; }
 .tray-acts { display: none; gap: 6px; grid-template-columns: repeat(3, 1fr); margin-top: 10px; color: var(--ink); }
@@ -116,30 +115,42 @@ button:disabled { cursor: default; opacity: 0.45; }
 .tk-top { display: flex; align-items: baseline; gap: 9px; padding: 7px 14px 6px; border-bottom: 2px dashed var(--ink); font-size: 14px; line-height: 1.4; }
 .tk-top [lang="ja"] { font-size: 13px; letter-spacing: 0.2em; }
 .tk-where { margin-left: auto; }
+.tk-must { display: flex; flex-wrap: wrap; gap: 0 14px; padding: 7px 14px; background: var(--ink); color: #fff; font-weight: 700; font-size: 16px; line-height: 1.45; }
+.tk-must i { font-style: normal; font-weight: 400; color: var(--led); white-space: nowrap; }
+.kept .tk-must { margin: 10px 0 2px; padding: 5px 10px; font-size: 15px; }
 .tk-body { padding: 11px 14px 2px; }
 .tk-name { font-size: 23px; letter-spacing: -0.025em; }
 .tk-name [lang="ja"] { letter-spacing: 0; }
 .tk-name small { display: block; margin-top: 3px; font-size: 15px; font-weight: 400; line-height: 1.45; }
 .tk-ai { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--dim); }
 .tk-ai b { color: var(--ink); font-size: 15px; margin-right: 3px; }
+.tk-brief { display: none; }
 .tk-again { font-size: 14px; line-height: 1.5; color: var(--dim); }
+.tk-bare { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ink); font-size: 15px; }
 .tk-rows { margin-top: 10px; border-top: 1px solid var(--ink); }
 .tk-rows > div { display: grid; grid-template-columns: 4.3em 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
 .tk-rows dt { color: var(--dim); }
 .tk-rows .won { display: inline-block; color: var(--dim); }
-.mn { display: block; }
+.mn, .alt { display: block; }
 .mn small { display: inline-block; font-size: 13px; color: var(--dim); }
 .tk-say { margin-top: 12px; }
 .tk-say blockquote { font-size: 15px; line-height: 1.7; word-break: auto-phrase; }
 .tk-say blockquote::before { content: "“"; }
 .tk-say blockquote::after { content: "”"; }
+.tk-say mark { padding: 1px 2px; background: var(--men); color: inherit; font-weight: 700; }
 .tk-say figcaption { font-size: 13px; color: var(--dim); }
-.tk-say figcaption .link, .tk-say figcaption a { margin-left: 4px; padding: 6px 0; color: var(--ink); font-weight: 700; }
+.tk-say figcaption .link, .tk-say figcaption a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 4px; color: var(--ink); font-weight: 700; }
 .tk-ko { font-size: 15px; line-height: 1.6; }
 .tk-gloss { margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--dim); }
 .tk-gloss > span { display: inline-block; margin-right: 10px; }
-.tk-foot { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--dim); }
-.tk-foot a { margin-right: 8px; color: var(--ink); }
+.tk-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--dim); }
+.tk-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); }
+/* 문 앞 조건이 찍힌 식권 보기 */
+.stubs { display: grid; gap: 14px; margin-top: 18px; padding: 14px; border-radius: 6px; background: var(--hole); }
+.stubs .ticket + .ticket { margin-top: 0; }
+.stubs .tk-name { font-size: 19px; }
+.stubs .tk-name a { text-decoration: none; }
+.sec .stubs p { margin-top: 0; max-width: none; }
 .js .machine .tk-foot a:first-child, .js .one .tk-foot a:first-child { display: none; }
 .asked { margin-top: 12px; font-size: 14px; color: var(--dim); }
 .asked q { quotes: "「" "」"; color: var(--ink); }
@@ -197,6 +208,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 .rows li { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); }
 .rows a { display: flex; flex: 1; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; padding: 11px 0; text-decoration: none; line-height: 1.45; }
 .gr, .rows .gr { flex: none; font-size: 13px; color: var(--dim); text-decoration: underline; text-underline-offset: 3px; }
+.rows .gr { display: flex; align-items: center; align-self: stretch; padding: 0 2px 0 10px; }
 .from { margin-top: 12px; font-size: 14px; color: var(--dim); }
 .rows a:hover b { text-decoration: underline; }
 .rows a > span:last-child { margin-left: auto; font-size: 14px; color: var(--dim); text-align: right; }
@@ -205,7 +217,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 .dish-key { display: inline-block; padding: 9px 14px 14px; border-radius: 5px; box-shadow: inset 0 -5px rgb(0 0 0 / 0.2), 0 0 0 7px var(--board); margin: 7px 6px 7px 7px; line-height: 1.15; }
 .dish-key small { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; letter-spacing: 0; }
 .crumbs { max-width: var(--max); margin: 0 auto; padding: 6px var(--side) 8px; font-size: 14px; }
-.crumbs a { display: inline-block; padding: 6px 0; margin-right: 12px; }
+.crumbs a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 12px; }
 .one { display: grid; gap: 26px; max-width: var(--max); margin: 0 auto; padding: 0 12px; }
 .one h2 { font-size: 20px; }
 .one > div:last-child > p { margin-top: 16px; }
@@ -252,6 +264,9 @@ code { font: 0.94em ui-monospace, Menlo, Consolas, monospace; }
 .bar-key { font-size: 14px; color: var(--dim); }
 .bar-key i { display: inline-block; width: 12px; height: 12px; margin-right: 3px; border: 1.2px solid var(--ink); vertical-align: -1px; }
 .bar-key i ~ i { margin-left: 12px; }
+.more { border-bottom: 1px solid var(--line); }
+.more summary { min-height: 48px; padding: 12px 0; font-weight: 700; line-height: 1.5; cursor: pointer; }
+.more .rows { margin: 0 0 18px; }
 .says li { margin-top: 14px; }
 .says q { display: block; quotes: "“" "”"; word-break: auto-phrase; font-size: 15px; line-height: 1.7; }
 .says span { font-size: 14px; color: var(--dim); }
@@ -296,17 +311,26 @@ code { font: 0.94em ui-monospace, Menlo, Consolas, monospace; }
 
 .foot { max-width: var(--max); margin: 72px auto 0; padding: 18px var(--side) 40px; border-top: 1px solid var(--line); font-size: 14px; color: var(--dim); }
 .foot nav { display: flex; flex-wrap: wrap; gap: 0 18px; }
-.foot nav a { display: inline-flex; align-items: center; min-height: 42px; color: var(--ink); font-weight: 700; }
+.foot nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font-weight: 700; }
 .foot p { margin-top: 8px; max-width: 52em; }
 .foot p a { color: var(--ink); }
 .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px); padding: 11px 15px; border-radius: 5px; background: var(--ink); color: #fff; font-size: 15px; z-index: 30; }
 
-/* 휴대폰: 식권이 화면 아래 取出口에 머리만 나오고, 누르면 펼쳐진다 */
+/* 휴대폰: 뽑은 식권이 화면 아래에 머리만 나와 있다. 여기서 바로 점원에게 보여주거나 다음 식권으로 넘기고, 누르면 펼쳐진다 */
 @media (max-width: 899px) {
-  .js .machine .tray:not(.is-open) { position: sticky; bottom: 0; z-index: 5; margin-left: -12px; margin-right: -12px; border-radius: 0; padding-bottom: 0; }
-  .js .machine .tray:not(.is-open) .tickets { max-height: 106px; overflow: hidden; cursor: pointer; }
-  .js .machine .tray:not(.is-open) .tray-acts { display: none; }
-  .js .machine .tray:not(.is-open) .ticket { -webkit-mask: none; mask: none; }
+  .js .machine .tray { margin-left: -12px; margin-right: -12px; border-radius: 0; }
+  .js .machine .tray:not(.is-open) { position: sticky; bottom: 0; z-index: 5; padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .js .machine .tray:not(.is-open) .tray-bar { min-height: 40px; }
+  .js .machine .tray:not(.is-open) .ticket { padding-bottom: 4px; -webkit-mask: none; mask: none; cursor: pointer; }
+  .js .machine .tray:not(.is-open) .tk-body { padding-top: 7px; }
+  .js .machine .tray:not(.is-open) .tk-must { padding: 4px 14px; font-size: 15px; }
+  .js .machine .tray:not(.is-open) :is(.tk-ai, .tk-again, .tk-rows, .tk-bare, .tk-say, .tk-gloss, .tk-foot) { display: none; }
+  .js .machine .tray:not(.is-open) .tk-name { font-size: 20px; }
+  .js .machine .tray:not(.is-open) :is(.tk-name, .tk-name small, .tk-brief) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .js .machine .tray:not(.is-open) .tk-brief { display: block; font-size: 14px; line-height: 1.6; color: var(--dim); }
+  .js .machine .tray:not(.is-open) .tray-acts { grid-template-columns: 3fr 2fr; margin-top: 8px; }
+  .js .machine .tray:not(.is-open) .tray-acts > * { grid-column: auto; min-height: 48px; font-size: 16px; }
+  .js .machine .tray:not(.is-open) .tray-acts > :not([data-show], [data-next]) { display: none; }
 }
 @media (max-width: 359px) { .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); } .top nav a:not(.mine) { display: none; } }
 @media (max-width: 459px) { .top nav a:nth-child(2) { display: none; } }
@@ -339,7 +363,7 @@ code { font: 0.94em ui-monospace, Menlo, Consolas, monospace; }
   .two { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
   .two-map { grid-template-columns: 1fr 520px; }
   .talk { grid-template-columns: 1fr 1fr; align-items: center; }
-  .found { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .stubs { grid-template-columns: repeat(3, 1fr); gap: 18px; padding: 18px; }
   .one { grid-template-columns: 440px 1fr; gap: 48px; padding: 0 var(--side); }
   .finds { grid-template-columns: 1fr 1fr auto; align-items: end; }
   .map-side { position: sticky; top: 16px; }

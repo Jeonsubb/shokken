@@ -5,7 +5,7 @@
 export const PANELS = [
   { leaf: 'places-dining', id: 'meshi', ko: '밥', ja: '食事', unit: '집', ask: 'でおすすめのレストランは？' },
   { leaf: 'places-cafes', id: 'cha', ko: '찻집', ja: '喫茶', unit: '집', ask: 'でおすすめのカフェは？' },
-  { leaf: 'places-bathhouses', id: 'yu', ko: '목욕', ja: '入浴', unit: '곳', ask: 'でおすすめの温泉・銭湯は？' },
+  { leaf: 'places-bathhouses', id: 'yu', ko: '목욕', ja: '入浴', unit: '곳', ask: 'でおすすめのサウナ・温浴施設は？' },
 ];
 
 const D = 'places-dining', C = 'places-cafes', B = 'places-bathhouses';
@@ -31,7 +31,8 @@ export const BUTTONS = [
   { id: 'mizutaki', leaf: D, paper: 'niku', ko: '미즈타키', ja: '水炊き', gloss: '닭 육수 전골', re: /水炊き/ },
   { id: 'nabe', leaf: D, paper: 'niku', ko: '샤부샤부·스키야키', ja: '鍋', gloss: '전골, 오뎅, 창코나베', re: /しゃぶしゃぶ|すき焼|すきやき|ちゃんこ|鍋料理|おでん|湯豆腐/ },
   { id: 'okonomiyaki', leaf: D, paper: 'meshi', ko: '오코노미야키', ja: 'お好み焼き', gloss: '철판 부침, 몬자야키, 야키소바', re: /お好み焼|もんじゃ|焼きそば|広島焼/ },
-  { id: 'takoyaki', leaf: D, paper: 'meshi', ko: '타코야키', ja: 'たこ焼き', gloss: '문어 풀빵, 아카시야키', re: /たこ焼|タコ焼|明石焼/ },
+  { id: 'takoyaki', leaf: D, paper: 'meshi', ko: '타코야키', ja: 'たこ焼き', gloss: '문어 풀빵', re: /たこ焼|タコ焼/ },
+  { id: 'akashiyaki', leaf: D, paper: 'meshi', ko: '아카시야키', ja: '明石焼き', gloss: '달걀 반죽에 문어를 넣고 국물에 찍어 먹는 풀빵', re: /明石焼|玉子焼き?(?:\s?本家|専門店)/ },
   { id: 'gyoza', leaf: D, paper: 'meshi', ko: '교자', ja: '餃子', gloss: '군만두', re: /餃子|ギョーザ|ぎょうざ/ },
   { id: 'chuka', leaf: D, paper: 'meshi', ko: '중화요리', ja: '中華', gloss: '마파두부, 딤섬, 볶음밥', re: /中華料理|中国料理|小籠包|麻婆|点心|飲茶|炒飯|チャーハン|台湾料理|四川|広東|上海料理|北京ダック|町中華|中華(?!そば)/ },
   { id: 'curry', leaf: D, paper: 'meshi', ko: '카레', ja: 'カレー', gloss: '카레라이스, 수프 카레', re: /カレー/ },
@@ -68,12 +69,12 @@ export const BUTTONS = [
   { id: 'onsen', shop: '천연 온천', leaf: B, paper: 'yu', ko: '천연 온천', ja: '天然温泉', gloss: '땅에서 솟는 온천수, 가케나가시(흘려보내기)', re: /天然温泉|源泉|かけ流し|掛け流し|温泉/ },
   { id: 'sento', shop: '동네 목욕탕', leaf: B, paper: 'yu', ko: '동네 목욕탕', ja: '銭湯', gloss: '센토, 공중목욕탕', re: /銭湯|公衆浴場/ },
   { id: 'sauna', shop: '사우나', leaf: B, paper: 'niku', ko: '사우나', ja: 'サウナ', gloss: '로우류, 냉탕, 바깥 바람 쐬기', re: /サウナ|ロウリュ|アウフグース|ととの|水風呂|外気浴/ },
-  { id: 'super', shop: '대형 온천 시설', leaf: B, paper: 'meshi', ko: '대형 온천 시설', ja: 'スーパー銭湯', gloss: '슈퍼센토, 건강랜드, 암반욕, 만화방', re: /スーパー銭湯|健康ランド|スパ|温浴施設|岩盤浴|リラクゼーション|漫画|マンガ/ },
+  { id: 'super', shop: '대형 목욕 시설', leaf: B, paper: 'meshi', ko: '대형 목욕 시설', ja: 'スーパー銭湯', gloss: '슈퍼센토, 건강랜드, 암반욕, 만화방', re: /スーパー銭湯|健康ランド|スパ|温浴施設|岩盤浴|リラクゼーション|漫画|マンガ/ },
   { id: 'roten', shop: '노천탕이 있는 곳', leaf: B, paper: 'umi', ko: '노천탕', ja: '露天風呂', gloss: '바깥에 있는 탕', re: /露天/ },
   { id: 'kashikiri', shop: '개인실·가족탕이 있는 곳', leaf: B, paper: 'cha', ko: '개인실·가족탕', ja: '個室・貸切', gloss: '혼자나 일행끼리만 쓰는 탕과 사우나', re: /個室|貸切|家族風呂|プライベート/ },
   { id: 'shinya', shop: '심야·24시간 목욕 시설', leaf: B, paper: 'sake', ko: '심야·24시간', ja: '深夜・24時間', gloss: '밤새 여는 곳, 캡슐 호텔이 딸린 곳', re: /24時間|深夜|オールナイト|朝まで|カプセル/ },
   { id: 'higaeri', shop: '당일치기 온천', leaf: B, paper: 'yo', ko: '당일치기 온천', ja: '日帰り', gloss: '묵지 않고 탕만 쓰는 료칸과 호텔', re: /日帰り|旅館|ホテル/ },
-  { id: 'sonota-b', shop: '온천·목욕탕', leaf: B, paper: 'yu', ko: '그 밖의 곳', ja: 'その他', gloss: '위 버튼의 낱말이 답에 없는 곳', re: null },
+  { id: 'sonota-b', shop: '사우나·목욕탕', leaf: B, paper: 'yu', ko: '그 밖의 곳', ja: 'その他', gloss: '위 버튼의 낱말이 답에 없는 곳', re: null },
 ];
 
 export const BUTTON = Object.fromEntries(BUTTONS.map((b) => [b.id, b]));
@@ -81,7 +82,7 @@ export const BUTTON = Object.fromEntries(BUTTONS.map((b) => [b.id, b]));
 export const shopNoun = (b) => b.shop || `${b.ko} 집`;
 /** 버튼을 고르는 낱말 가운데 정규식 기호가 없는 것만 (화면에 규칙을 보일 때 쓴다) */
 export const wordsOf = (b, max = 8) => (b.re ? b.re.source.split('|').filter((w) => /^[^\\()[\]?+*{}.^$]+$/.test(w)).slice(0, max) : []);
-export const WHAT = { 'places-dining': '식당', 'places-cafes': '카페', 'places-bathhouses': '온천·목욕탕' };
+export const WHAT = { 'places-dining': '식당', 'places-cafes': '카페', 'places-bathhouses': '사우나·목욕탕' }; // 목욕 질문은 サウナ・温浴施設 를 묻는다. 온천만 묻는 말이 아니다
 export const OTHER = { 'places-dining': 'sonota', 'places-cafes': 'sonota-c', 'places-bathhouses': 'sonota-b' };
 
 /**

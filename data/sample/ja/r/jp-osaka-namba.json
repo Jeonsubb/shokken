@@ -12,15 +12,9 @@
  "standout": [
   {
    "leaf": "places-dining",
-   "id": "okonomiyaki",
-   "shops": 3,
-   "lift": 11.45
-  },
-  {
-   "leaf": "places-dining",
    "id": "hotel",
    "shops": 5,
-   "lift": 3.08
+   "lift": 3.09
   }
  ],
  "week": "2026-11-29",
@@ -181,14 +175,19 @@
  "buttons": {
   "places-dining": [
    [
+    "washoku",
+    6,
+    1.69
+   ],
+   [
     "hotel",
     5,
-    3.08
+    3.09
    ],
    [
     "yoshoku",
     5,
-    1.88
+    1.84
    ],
    [
     "teishoku",
@@ -196,44 +195,39 @@
     1.47
    ],
    [
-    "washoku",
-    5,
-    1.43
-   ],
-   [
     "italian",
     5,
-    0.85
-   ],
-   [
-    "okonomiyaki",
-    3,
-    11.45
+    0.83
    ],
    [
     "steak",
     3,
-    0.98
+    0.97
    ],
    [
     "kaisen",
     3,
-    0.73
+    0.74
+   ],
+   [
+    "okonomiyaki",
+    2,
+    7.85
    ],
    [
     "chuka",
     2,
-    1.24
+    1.23
    ],
    [
     "izakaya",
     2,
-    0.6
+    0.59
    ],
    [
-    "takoyaki",
+    "akashiyaki",
     1,
-    15.27
+    19.63
    ],
    [
     "tempura",
@@ -243,22 +237,27 @@
    [
     "tonkatsu",
     1,
-    1.25
+    1.23
    ],
    [
     "yakitori",
     1,
-    1.06
+    1.04
    ],
    [
     "curry",
     1,
-    1.01
+    0.98
    ],
    [
     "cafe",
     1,
-    0.61
+    0.59
+   ],
+   [
+    "yakiniku",
+    1,
+    0.59
    ],
    [
     "sushi",
@@ -273,29 +272,29 @@
    [
     "sonota",
     6,
-    1.4
+    1.51
    ]
   ],
   "places-cafes": [
    [
     "kissa",
-    14,
-    1.46
+    15,
+    1.48
    ],
    [
     "parfait",
-    10,
-    1.09
+    12,
+    1.22
    ],
    [
     "terrace",
     4,
-    1.66
+    1.61
    ],
    [
     "pancake",
     3,
-    1.52
+    1.47
    ],
    [
     "chain",
@@ -305,112 +304,36 @@
    [
     "coffee",
     2,
-    0.63
+    0.6
+   ],
+   [
+    "cafemeshi",
+    2,
+    0.46
    ],
    [
     "matcha",
     1,
-    0.71
+    0.7
    ],
    [
     "morning",
     1,
-    0.64
+    0.61
    ],
    [
     "yoru",
     1,
-    0.61
-   ],
-   [
-    "cafemeshi",
-    1,
-    0.25
+    0.59
    ],
    [
     "sonota-c",
-    4,
-    0.81
+    3,
+    0.7
    ]
   ]
  },
  "shops": [
-  {
-   "slug": "アラビヤコーヒー-jp-osaka-namba",
-   "name": "アラビヤコーヒー",
-   "leaf": "places-cafes",
-   "region": "jp-osaka-namba",
-   "ai": [
-    1,
-    2,
-    3,
-    5
-   ],
-   "n": 4,
-   "tags": [
-    "kissa",
-    "parfait",
-    "pancake"
-   ],
-   "labels": [
-    "shinise"
-   ],
-   "menu": [],
-   "budget": {
-    "lo": 1000,
-    "hi": 2000,
-    "open": false
-   },
-   "access": {
-    "station": null,
-    "min": 1
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "レトロで温かみのある空間で、こだわりの自家焙煎コーヒーや名物のホットケーキ、プリンなどが味わえます。"
-    },
-    {
-     "ai": 1,
-     "ja": "ホットケーキやプリン、クリームソーダなど、昔ながらの王道メニューが楽しめます。"
-    },
-    {
-     "ai": 5,
-     "ja": "レトロな喫茶店で、自家製プリンやチーズケーキが評判。"
-    },
-    {
-     "ai": 2,
-     "ja": "法善寺近くで、街歩きの休憩にもぴったりです。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "自家焙煎",
-     "ko": "지카바이센",
-     "mean": "직접 볶은 원두"
-    },
-    {
-     "ja": "名物",
-     "ko": "메이부츠",
-     "mean": "이 집이나 이 고장의 이름난 음식"
-    },
-    {
-     "ja": "ホットケーキ",
-     "ko": "홋토케키",
-     "mean": "도톰한 옛날식 팬케이크"
-    },
-    {
-     "ja": "プリン",
-     "ko": "푸린",
-     "mean": "푸딩"
-    }
-   ],
-   "read": "아라비야 커피",
-   "again": true,
-   "id": "19ac48b3c"
-  },
   {
    "slug": "cafe-annon-jp-osaka-namba",
    "name": "CAFE ANNON",
@@ -428,6 +351,7 @@
     "pancake",
     "kissa"
    ],
+   "must": [],
    "labels": [
     "koshitsu"
    ],
@@ -438,8 +362,9 @@
     "open": false
    },
    "access": {
-    "station": null,
-    "min": 3
+    "station": "なんば駅",
+    "min": 3,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -483,6 +408,80 @@
    "id": "6a6ef585c"
   },
   {
+   "slug": "アラビヤコーヒー-jp-osaka-namba",
+   "name": "アラビヤコーヒー",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "n": 4,
+   "tags": [
+    "kissa",
+    "parfait",
+    "pancake"
+   ],
+   "must": [],
+   "labels": [
+    "shinise"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": {
+    "station": "なんば駅",
+    "min": 1,
+    "ko": "난바역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "レトロで温かみのある空間で、こだわりの自家焙煎コーヒーや名物のホットケーキ、プリンなどが味わえます。"
+    },
+    {
+     "ai": 1,
+     "ja": "ホットケーキやプリン、クリームソーダなど、昔ながらの王道メニューが楽しめます。"
+    },
+    {
+     "ai": 5,
+     "ja": "レトロな喫茶店で、自家製プリンやチーズケーキが評判。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "自家焙煎",
+     "ko": "지카바이센",
+     "mean": "직접 볶은 원두"
+    },
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    },
+    {
+     "ja": "ホットケーキ",
+     "ko": "홋토케키",
+     "mean": "도톰한 옛날식 팬케이크"
+    },
+    {
+     "ja": "プリン",
+     "ko": "푸린",
+     "mean": "푸딩"
+    }
+   ],
+   "read": "아라비야 커피",
+   "again": true,
+   "id": "19ac48b3c"
+  },
+  {
    "slug": "パンケーキカフェmog-難波店-jp-osaka-namba",
    "name": "パンケーキカフェmog 難波店",
    "leaf": "places-cafes",
@@ -499,6 +498,7 @@
     "parfait",
     "kissa"
    ],
+   "must": [],
    "labels": [
     "ekichika"
    ],
@@ -552,12 +552,16 @@
     "terrace",
     "kissa"
    ],
-   "labels": [],
+   "must": [],
+   "labels": [
+    "kokyu"
+   ],
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 1
+    "station": "なんば駅",
+    "min": 1,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -565,6 +569,10 @@
     {
      "ai": 3,
      "ja": "窓際からはなんばの街並みが眺められ、美味しいケーキやパフェを食べながら優雅なティータイムを過ごせます。"
+    },
+    {
+     "ai": 4,
+     "ja": "季節のフルーツを使ったスイーツが充実しており、ラグジュアリーな雰囲気が特徴です。"
     },
     {
      "ai": 5,
@@ -595,6 +603,7 @@
    "tags": [
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -631,6 +640,7 @@
     "kissa",
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -641,6 +651,10 @@
     {
      "ai": 5,
      "ja": "野菜たっぷりの定食やボリュームあるスイーツもあり、買い物の合間にも立ち寄りやすいです。"
+    },
+    {
+     "ai": 3,
+     "ja": "「現代のお茶の間」がコンセプトの小上がり席(マットレス席)などがある、靴を脱いでまったりできるカフェ。"
     }
    ],
    "gloss": [
@@ -668,6 +682,7 @@
     "kissa",
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -676,8 +691,9 @@
     "open": false
    },
    "access": {
-    "station": null,
-    "min": 4
+    "station": "なんば駅",
+    "min": 4,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -713,16 +729,19 @@
    ],
    "n": 2,
    "tags": [
+    "parfait",
     "kissa"
    ],
+   "must": [],
    "labels": [
     "yoyaku"
    ],
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 2
+    "station": "なんば駅",
+    "min": 2,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -730,6 +749,10 @@
     {
      "ai": 5,
      "ja": "ピンポン玉サイズの白玉が彩り豊かに楽しめる専門店。"
+    },
+    {
+     "ai": 3,
+     "ja": "注文を受けてから作るもちもちの温かい白玉や、カラフルで写真映えする可愛いメニューが楽しめます。"
     }
    ],
    "gloss": [],
@@ -748,16 +771,19 @@
    ],
    "n": 2,
    "tags": [
-    "kissa"
+    "kissa",
+    "cafemeshi"
    ],
+   "must": [],
    "labels": [
     "kozure"
    ],
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 2
+    "station": "なんば駅",
+    "min": 2,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -784,6 +810,7 @@
    "tags": [
     "terrace"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -819,6 +846,7 @@
    "tags": [
     "sonota-c"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -846,15 +874,26 @@
    ],
    "n": 1,
    "tags": [
-    "sonota-c"
+    "kissa",
+    "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
-   "budget": null,
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
    "access": null,
    "hours": null,
    "closed": null,
-   "quotes": [],
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "生演奏のピアノを聴きながら、こだわりの器でコーヒーやスイーツを楽しめます。"
+    }
+   ],
    "gloss": [],
    "read": null,
    "again": true,
@@ -873,6 +912,7 @@
     "kissa",
     "cafemeshi"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -912,6 +952,7 @@
    "tags": [
     "sonota-c"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -942,6 +983,7 @@
     "yoru",
     "terrace"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -971,6 +1013,7 @@
    "tags": [
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1006,6 +1049,7 @@
    "tags": [
     "kissa"
    ],
+   "must": [],
    "labels": [
     "ekichika"
    ],
@@ -1037,6 +1081,7 @@
    "tags": [
     "sonota-c"
    ],
+   "must": [],
    "labels": [
     "ekichika"
    ],
@@ -1080,6 +1125,7 @@
     "kissa",
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -1121,6 +1167,7 @@
     "coffee",
     "morning"
    ],
+   "must": [],
    "labels": [
     "asa"
    ],
@@ -1158,6 +1205,7 @@
     "parfait",
     "terrace"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1193,6 +1241,7 @@
    "tags": [
     "coffee"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1222,6 +1271,7 @@
    "tags": [
     "kissa"
    ],
+   "must": [],
    "labels": [
     "shinise"
    ],
@@ -1264,6 +1314,7 @@
    "tags": [
     "chain"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1288,6 +1339,7 @@
    "tags": [
     "chain"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1315,14 +1367,16 @@
     "chuka",
     "teishoku"
    ],
+   "must": [],
    "labels": [
     "gyoretsu"
    ],
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 1
+    "station": "なんば駅",
+    "min": 1,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -1359,11 +1413,14 @@
    "n": 2,
    "tags": [
     "okonomiyaki",
-    "takoyaki",
+    "akashiyaki",
     "washoku"
    ],
+   "must": [],
    "labels": [
-    "gyoretsu"
+    "kanko",
+    "gyoretsu",
+    "shinise"
    ],
    "menu": [],
    "budget": null,
@@ -1372,20 +1429,24 @@
    "closed": null,
    "quotes": [
     {
+     "ai": 3,
+     "ja": "なんばを代表する老舗のお好み焼き店で、国内外の観光客から絶大な人気を誇ります。"
+    },
+    {
      "ai": 5,
      "ja": "店員が焼くふわふわのお好み焼きはもちろん、明石焼や焼きそば、一品料理も人気で、ミックス焼きもおすすめです。"
     }
    ],
    "gloss": [
     {
+     "ja": "老舗",
+     "ko": "시니세",
+     "mean": "오래된 집"
+    },
+    {
      "ja": "お好み焼き",
      "ko": "오코노미야키",
      "mean": "철판 부침"
-    },
-    {
-     "ja": "焼きそば",
-     "ko": "야키소바",
-     "mean": "볶음 면"
     }
    ],
    "read": "나니와노아지 아지노야",
@@ -1406,6 +1467,7 @@
     "teishoku",
     "washoku"
    ],
+   "must": [],
    "labels": [
     "gyoretsu"
    ],
@@ -1440,61 +1502,6 @@
    "id": "db32db9b"
   },
   {
-   "slug": "難波-ちょうつがひ-jp-osaka-namba",
-   "name": "難波 ちょうつがひ",
-   "leaf": "places-dining",
-   "region": "jp-osaka-namba",
-   "ai": [
-    0,
-    1
-   ],
-   "n": 2,
-   "tags": [
-    "washoku",
-    "sushi",
-    "kaisen"
-   ],
-   "labels": [
-    "koshitsu",
-    "kokyu",
-    "nagame"
-   ],
-   "menu": [],
-   "budget": {
-    "lo": 1800,
-    "hi": 5000,
-    "open": false
-   },
-   "access": null,
-   "hours": "월~일 11:00~15:30·17:00~23:00",
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 1,
-     "ja": "旬の魚介を使ったお造りや、名物の肉料理、記念日向けのメッセージ付きプレートプランも人気です。"
-    },
-    {
-     "ai": 0,
-     "ja": "なんばの景色を望む席やペアソファー席があり、季節の日本料理や鮨などを楽しめます 。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "お造り",
-     "ko": "오츠쿠리",
-     "mean": "모둠 회"
-    },
-    {
-     "ja": "名物",
-     "ko": "메이부츠",
-     "mean": "이 집이나 이 고장의 이름난 음식"
-    }
-   ],
-   "read": "난바 초츠가히",
-   "again": false,
-   "id": "4dc49a54"
-  },
-  {
    "slug": "千とせ-べっかん-jp-osaka-namba",
    "name": "千とせ べっかん",
    "leaf": "places-dining",
@@ -1507,6 +1514,7 @@
    "tags": [
     "sonota"
    ],
+   "must": [],
    "labels": [
     "gyoretsu"
    ],
@@ -1543,6 +1551,7 @@
    "tags": [
     "hotel"
    ],
+   "must": [],
    "labels": [
     "asa",
     "yasui",
@@ -1553,8 +1562,9 @@
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 1
+    "station": "なんば駅",
+    "min": 1,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -1586,6 +1596,7 @@
    "tags": [
     "hotel"
    ],
+   "must": [],
    "labels": [
     "asa",
     "yasui",
@@ -1596,8 +1607,9 @@
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 1
+    "station": "なんば駅",
+    "min": 1,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -1629,8 +1641,8 @@
    "tags": [
     "cafe"
    ],
+   "must": [],
    "labels": [
-    "kanko",
     "gyoretsu"
    ],
    "menu": [
@@ -1647,10 +1659,6 @@
     {
      "ai": 3,
      "ja": "ふわふわでプルプルの「焼きたてチーズケーキ」が看板メニュー。"
-    },
-    {
-     "ai": 4,
-     "ja": "観光客に人気の定番店です。"
     }
    ],
    "gloss": [
@@ -1670,6 +1678,62 @@
    "id": "8ddd295d"
   },
   {
+   "slug": "難波-ちょうつがひ-jp-osaka-namba",
+   "name": "難波 ちょうつがひ",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    0,
+    1
+   ],
+   "n": 2,
+   "tags": [
+    "washoku",
+    "sushi",
+    "kaisen"
+   ],
+   "must": [],
+   "labels": [
+    "koshitsu",
+    "kokyu",
+    "nagame"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 2000,
+    "hi": 3000,
+    "open": false
+   },
+   "access": null,
+   "hours": "11:00~15:30·17:00~23:00",
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "旬の魚介を使ったお造りや、名物の肉料理、記念日向けのメッセージ付きプレートプランも人気です。"
+    },
+    {
+     "ai": 0,
+     "ja": "なんばの景色を望む席やペアソファー席があり、季節の日本料理や鮨などを楽しめます 。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "お造り",
+     "ko": "오츠쿠리",
+     "mean": "모둠 회"
+    },
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    }
+   ],
+   "read": "난바 초츠가히",
+   "again": false,
+   "id": "4dc49a54"
+  },
+  {
    "slug": "おばんざい-わびすけ-難波店-jp-osaka-namba",
    "name": "おばんざい わびすけ 難波店",
    "leaf": "places-dining",
@@ -1681,6 +1745,7 @@
    "tags": [
     "teishoku"
    ],
+   "must": [],
    "labels": [
     "gyoretsu",
     "yasui"
@@ -1727,31 +1792,31 @@
    ],
    "n": 1,
    "tags": [
-    "okonomiyaki"
+    "sonota"
    ],
-   "labels": [
-    "gyoretsu"
-   ],
+   "must": [],
+   "labels": [],
    "menu": [],
    "budget": null,
-   "access": {
-    "station": "なんば駅",
-    "min": 5,
-    "ko": "난바역"
-   },
+   "access": null,
    "hours": null,
    "closed": null,
    "quotes": [
     {
      "ai": 2,
-     "ja": "人気店なので、行列は覚悟しておくとよさそうです。"
+     "ja": "ランチ・ディナー、予算、食べたいジャンルが決まっていたら、もう少し絞っておすすめします。"
     }
    ],
    "gloss": [
     {
-     "ja": "行列",
-     "ko": "교레츠",
-     "mean": "줄"
+     "ja": "ランチ",
+     "ko": "란치",
+     "mean": "점심"
+    },
+    {
+     "ja": "ディナー",
+     "ko": "디나",
+     "mean": "저녁"
     }
    ],
    "read": null,
@@ -1770,6 +1835,7 @@
    "tags": [
     "okonomiyaki"
    ],
+   "must": [],
    "labels": [
     "koshitsu"
    ],
@@ -1813,6 +1879,7 @@
     "tempura",
     "teishoku"
    ],
+   "must": [],
    "labels": [
     "yasui"
    ],
@@ -1856,6 +1923,7 @@
     "teishoku",
     "washoku"
    ],
+   "must": [],
    "labels": [
     "shinise",
     "koshitsu"
@@ -1915,6 +1983,7 @@
     "izakaya",
     "hotel"
    ],
+   "must": [],
    "labels": [
     "hodai"
    ],
@@ -1948,16 +2017,51 @@
    ],
    "n": 1,
    "tags": [
-    "sonota"
+    "yakiniku",
+    "washoku"
    ],
-   "labels": [],
+   "must": [
+    "booking"
+   ],
+   "word": {
+    "booking": "予約必須"
+   },
+   "labels": [
+    "kokyu"
+   ],
    "menu": [],
    "budget": null,
    "access": null,
    "hours": null,
    "closed": null,
-   "quotes": [],
-   "gloss": [],
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "厳選された上質な黒毛和牛を落ち着いた空間で味わえる、予約必須の人気焼肉・肉割烹店。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "和牛",
+     "ko": "와규",
+     "mean": "일본 소고기"
+    },
+    {
+     "ja": "予約",
+     "ko": "요야쿠",
+     "mean": "예약"
+    },
+    {
+     "ja": "焼肉",
+     "ko": "야키니쿠",
+     "mean": "고기 구이"
+    },
+    {
+     "ja": "割烹",
+     "ko": "갓포",
+     "mean": "주방 앞에서 먹는 일식"
+    }
+   ],
    "read": "Meat Master NAKATA 본점",
    "again": true,
    "id": "58e550dc"
@@ -1974,6 +2078,7 @@
    "tags": [
     "italian"
    ],
+   "must": [],
    "labels": [
     "ekichika",
     "yasui"
@@ -2006,6 +2111,7 @@
    "tags": [
     "italian"
    ],
+   "must": [],
    "labels": [
     "shinise"
    ],
@@ -2041,12 +2147,14 @@
    "tags": [
     "ramen"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 1
+    "station": "なんば駅",
+    "min": 1,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -2080,6 +2188,7 @@
     "yoshoku",
     "steak"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2115,14 +2224,16 @@
    "tags": [
     "italian"
    ],
+   "must": [],
    "labels": [
     "yasui"
    ],
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 1
+    "station": "なんば駅",
+    "min": 1,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -2155,6 +2266,7 @@
    "tags": [
     "sonota"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2185,6 +2297,7 @@
     "steak",
     "yoshoku"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -2193,7 +2306,7 @@
     "open": false
    },
    "access": null,
-   "hours": "월~일 11:00~22:00",
+   "hours": "11:00~22:00",
    "closed": null,
    "quotes": [
     {
@@ -2224,6 +2337,7 @@
    "tags": [
     "tonkatsu"
    ],
+   "must": [],
    "labels": [
     "kanko"
    ],
@@ -2256,6 +2370,7 @@
     "curry",
     "yoshoku"
    ],
+   "must": [],
    "labels": [],
    "menu": [
     {
@@ -2305,6 +2420,7 @@
    "tags": [
     "sonota"
    ],
+   "must": [],
    "labels": [
     "shinise",
     "ekichika"
@@ -2349,12 +2465,14 @@
     "yoshoku",
     "steak"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 2
+    "station": "なんば駅",
+    "min": 2,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -2397,6 +2515,7 @@
    "tags": [
     "chuka"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2426,6 +2545,7 @@
    "tags": [
     "hotel"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2455,6 +2575,7 @@
    "tags": [
     "hotel"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2484,6 +2605,7 @@
    "tags": [
     "yoshoku"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2519,14 +2641,16 @@
    "tags": [
     "italian"
    ],
+   "must": [],
    "labels": [
     "hodai"
    ],
    "menu": [],
    "budget": null,
    "access": {
-    "station": null,
-    "min": 2
+    "station": "なんば駅",
+    "min": 2,
+    "ko": "난바역"
    },
    "hours": null,
    "closed": null,
@@ -2564,6 +2688,7 @@
    "tags": [
     "washoku"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2593,6 +2718,7 @@
    "tags": [
     "kaisen"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2634,6 +2760,7 @@
     "kaisen",
     "izakaya"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2669,6 +2796,7 @@
    "tags": [
     "yakitori"
    ],
+   "must": [],
    "labels": [
     "shinise"
    ],
@@ -2711,6 +2839,7 @@
    "tags": [
     "sonota"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2735,6 +2864,7 @@
    "tags": [
     "sonota"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,

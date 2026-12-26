@@ -51,17 +51,13 @@
   const dataOf = (el) => { try { return JSON.parse(el.dataset.t); } catch { return null; } };
   const current = (tray) => $('.ticket.is-out', tray) || $('.ticket', tray);
 
-  function openPanel(id) {
-    const panels = $$('.panel'); const target = panels.find((p) => p.id === id) || panels[0];
-    panels.forEach((p) => { p.hidden = p !== target; p.toggleAttribute('data-on', p === target); });
-    $$('.tabs a').forEach((a) => (a.dataset.tab === target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-    return target;
-  }
   /** 식권 한 장을 내준다. 쟁반에는 늘 한 장만 놓인다 */
   function issue(panel, { quiet = false } = {}) {
     const tray = $('.tray', panel), list = panel._list, at = panel._at, t = list[at];
     $$('.ticket.is-out', tray).forEach((x) => x.classList.remove('is-out', 'is-new'));
     t.classList.add('is-out');
+    // 식권 머리에는 누른 버튼의 이름을 찍는다. 모츠나베와 미즈타키를 함께 하는 집은 어느 버튼으로 뽑았느냐에 따라 다르게 찍힌다
+    const [, ko, , , paper] = WORDS.panel[panel._key || t.dataset.tags.split(' ')[0]], head = $('.tk-top', t); head.className = `tk-top paper-${paper}`; $('b', head).textContent = ko;
     if (!quiet) { void t.offsetWidth; t.classList.add('is-new'); if (navigator.vibrate) navigator.vibrate(18); }
     $('[data-tray-count]', tray).textContent = `${at + 1} / ${list.length}장`;
     $('[data-prev]', tray).disabled = at === 0;
@@ -77,37 +73,38 @@
   }
   const fold = (tray, open) => { tray.classList.toggle('is-open', open); const b = $('[data-toggle]', tray); if (b) { b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기' : '펼치기'; } };
   const goTo = (el) => el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
-  const hash = (panel, extra = '') => history.replaceState(null, '', `#${panel.id}/${panel._key}${extra}`);
 
   function press(panel, id, { quiet = false, ticket = '' } = {}) {
     const key = $(`.key[data-button="${CSS.escape(id)}"]`, panel); if (!key) return false;
     $$('.key[aria-pressed], .key[data-any]', panel).forEach((k) => k.setAttribute('aria-pressed', String(k === key)));
-    panel._key = id; panel._list = $$('.ticket', panel).filter((t) => t.dataset.tags.split(' ').includes(id));
+    panel._key = id; // 그 음식이 주력인 집 먼저, 곁들이로 하는 집은 뒤에
+    const has = $$('.ticket', panel).filter((t) => t.dataset.tags.split(' ').includes(id)), main = (t) => t.dataset.tags.split(' ')[0] === id;
+    panel._list = [...has.filter(main), ...has.filter((t) => !main(t))];
     panel._at = Math.max(0, panel._list.findIndex((t) => t.id === `t-${ticket}`));
     issue(panel, { quiet });
-    if (!quiet) { fold($('.tray', panel), false); hash(panel); const [, ko, , unit] = WORDS.panel[id]; light(`${ko} ${panel._list.length}${unit} 있어요`); }
+    if (!quiet) { fold($('.tray', panel), false); history.replaceState(null, '', `#${id}`); const [, ko, , unit] = WORDS.panel[id]; light(`${ko} ${panel._list.length}${unit} 있어요`); }
     return true;
   }
   function anything(panel) {
-    const list = $$('.ticket', panel);
+    const all = $$('.ticket', panel), told = all.filter((t) => !t.hasAttribute('data-bare')), list = told.length ? told : all; // 이름만 나온 집은 뺀다
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
     $$('.key[aria-pressed], .key[data-any]', panel).forEach((k) => k.setAttribute('aria-pressed', String(k.hasAttribute('data-any'))));
-    panel._list = list; panel._at = 0; panel._key = dataOf(list[0]) && list[0].dataset.tags.split(' ')[0];
+    panel._list = list; panel._at = 0; panel._key = null;
     issue(panel); fold($('.tray', panel), false); light('오늘은 여기 어때요?');
   }
   if (machine) {
-    const [pid, bid, tid] = decodeURIComponent(location.hash.slice(1)).split('/');
-    const here = openPanel(pid);
-    $$('.panel').forEach((p) => { if (!(p === here && bid && press(p, bid, { quiet: true, ticket: tid }))) press(p, p.dataset.first, { quiet: true }); });
-    if (tid && here._list) { fold($('.tray', here), true); if (!wide()) setTimeout(() => goTo($('.tray', here)), 60); }
+    // 주소는 #버튼/식권. 보낸 식권을 열면 그 식권이 펼쳐진 채로 나온다
+    const panel = $('.panel', machine), [bid, tid] = decodeURIComponent(location.hash.slice(1)).split('/');
+    if (!(bid && press(panel, bid, { quiet: true, ticket: tid }))) press(panel, panel.dataset.first, { quiet: true });
+    fold($('.tray', panel), true); // 처음에는 버튼이 보이게 식권을 아래에 펼쳐 두고, 버튼을 누르면 접혀서 화면 아래로 나온다
+    if (tid && !wide()) setTimeout(() => goTo($('.tray', panel)), 60);
+    addEventListener('hashchange', () => { const [b, t] = decodeURIComponent(location.hash.slice(1)).split('/'); if (b) press(panel, b, { quiet: true, ticket: t }); });
     machine.addEventListener('click', (e) => {
-      const tab = e.target.closest('.tabs a');
-      if (tab) { e.preventDefault(); const p = openPanel(tab.dataset.tab); hash(p); light(`${tab.firstChild.textContent} 식권으로 바꿨어요`); return; }
-      const panel = e.target.closest('.panel'); if (!panel) return;
+      if (!e.target.closest('.panel')) return;
       const key = e.target.closest('.key[data-button]'); if (key) { press(panel, key.dataset.button); return; }
       if (e.target.closest('[data-any]')) { anything(panel); return; }
       const step = e.target.closest('[data-next]') ? 1 : e.target.closest('[data-prev]') ? -1 : 0;
-      if (step) { panel._at += step; issue(panel); if (!wide()) goTo($('.tray', panel)); return; }
+      if (step) { panel._at += step; issue(panel); if (!wide() && $('.tray', panel).classList.contains('is-open')) goTo($('.tray', panel)); return; } // 접힌 채로 넘길 때는 화면을 움직이지 않는다
       const tray = e.target.closest('.tray'); if (!tray) return;
       const toggle = e.target.closest('[data-toggle]'), peek = !tray.classList.contains('is-open') && !wide();
       if (toggle || (peek && e.target.closest('.tickets') && !e.target.closest('a, button'))) { const open = !tray.classList.contains('is-open'); fold(tray, open); if (open) goTo(tray); }
@@ -138,6 +135,13 @@
     });
   });
 
+  // ── 지도: 점이 작아 손끝으로 누르기 어렵다. 22px 안에서 가장 가까운 점을 연다 ──
+  $$('svg.map').forEach((map) => map.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    const near1 = $$('a', map).map((a) => { const r = $('circle', a).getBoundingClientRect(); return { a, d: Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY) }; }).sort((x, y) => x.d - y.d)[0];
+    if (near1 && near1.d <= 22) location.href = near1.a.getAttribute('href');
+  }));
+
   // ── 식권으로 하는 일 ──
   document.addEventListener('click', async (e) => {
     const on = (sel) => e.target.closest(sel);
@@ -147,8 +151,8 @@
     const show = on('[data-show]');
     if (show) {
       const holder = show.closest('[data-t]');
-      if (tray) return openShow(dataOf(current(tray)));
-      if (holder) return openShow(dataOf(holder));
+      const d = holder ? dataOf(holder) : tray ? dataOf(current(tray)) : null;
+      if (d) return openShow(d, { line: d.ask }); // 예약해야 들어간다는 집은 예약 없이 괜찮은지부터 묻는다
       return openShow(null, { scene: 'avoid', sample: true });
     }
     if (!tray) return;
@@ -213,7 +217,7 @@
   const linesOf = (sc) => sc.list.filter((l) => l.needs !== 'menu' || cur.menu.length);
   function phrase() {
     const scenes = WORDS.scenes[cur.leaf], sc = scenes.find((x) => x.scene === scene) || scenes[0], lines = linesOf(sc), l = lines.find((x) => x.id === lineId) || lines[0];
-    const n = people(), foods = cannot().map((k) => WORDS.avoid.find((x) => x[0] === k)).filter(Boolean);
+    const n = people(), foods = cannot().map((k) => WORDS.avoid.find((x) => x[0] === k)).filter(Boolean).map((x) => (l.id === 'allergy' && x[3]) || x);
     if (l.needs === 'avoid' && !foods.length) return { sc, lines, l, ja: '食べられない|ものが|あります。', ko: '아래에서 못 먹는 음식을 골라 주세요.', say: '타베라레나이 모노가 아리마스.' };
     const ko = foods.map((x) => x[0]).join(', ');
     const m = cur.menu[menu] || { ja: '', ko: '' };
@@ -247,7 +251,7 @@
   async function openShow(d, opt = {}) {
     if (!dlg) build();
     cur = d || { leaf: 'places-dining', name: '', menu: [] };
-    scene = opt.scene || 'door'; lineId = null; menu = 0; auto = true;
+    scene = opt.scene || 'door'; lineId = opt.line || null; menu = 0; auto = true;
     sample = opt.sample && !(read().avoid || []).length ? ['새우'] : null;
     tiltHint = TILT; flip(false); paint();
     const noTilt = () => { tiltHint = NOTILT; paint(); };
@@ -315,7 +319,7 @@
       box.hidden = false; box.dataset.kind = found.length ? 'ok' : 'bad';
       if (!found.length) { box.innerHTML = `‘${esc(fs.value.trim())}’${josa(fs.value.trim(), '은', '는')} 일본어 답에 나오지 않았어요. 한국에서 유명한 집이 일본어 답에는 없을 때가 많아요. <a href="${base}/facts/#known">자주 찾는 이름 보기</a>`; return; }
       box.textContent = found.length === 40 ? '먼저 40곳만 보여 드려요. 이름을 더 적으면 좁혀져요.' : `${found.length}곳을 찾았어요.`;
-      hits.innerHTML = found.map(([id, name, slug, tag, own, ko]) => { const [pid, kind] = WORDS.panel[tag]; const href = own ? `/shop/${id}/` : `/r/${slug}/#${pid}/${tag}/${id}`; return `<li><a href="${base}${href}"><b>${ko ? esc(ko) : `<span lang="ja">${esc(name)}</span>`}</b>${ko ? ` <span lang="ja">${esc(name)}</span>` : ''}<span>${esc(names[slug] || '')}, ${esc(kind)}</span></a></li>`; }).join('');
+      hits.innerHTML = found.map(([id, name, slug, tag, own, ko]) => { const [sub, kind] = WORDS.panel[tag]; const href = own ? `/shop/${id}/` : `/r/${slug}/${sub}#${tag}/${id}`; return `<li><a href="${base}${href}"><b>${ko ? esc(ko) : `<span lang="ja">${esc(name)}</span>`}</b>${ko ? ` <span lang="ja">${esc(name)}</span>` : ''}<span>${esc(names[slug] || '')}, ${esc(kind)}</span></a></li>`; }).join('');
     }
     fs.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
   }
@@ -336,7 +340,7 @@
     function draw() {
       const all = Object.values(read().kept).sort((a, b) => (a.day || '9').localeCompare(b.day || '9') || b.at - a.at), live = all.filter((k) => !k.torn), torn = all.filter((k) => k.torn);
       $('[data-book-empty]').hidden = live.length > 0;
-      book.innerHTML = live.map((k) => `<div class="kept" data-t='${esc(JSON.stringify(k))}'><h2><a href="${base}${k.url || `/shop/${k.id}/`}">${title(k)}</a></h2><p>${esc(k.rko)} ${esc(k.kind)}, ${day(k.at)}에 담음${k.gr ? `. <a href="${esc(k.gr)}" rel="noopener">GenRank.com에서 보기</a>` : ''}</p>${index && !index.has(k.id) ? '<p>새 자료에는 이 집이 없어요. 담아 둔 식권은 그대로 둘게요.</p>' : ''}<p><label>갈 날 <input type="date" data-day value="${esc(k.day || '')}"></label> <span>${noteFor(k.day)}</span>${k.day ? ` <a download="shokken-${k.id}.ics" href="${ics(k)}">달력에 넣기</a>` : ''}</p><div class="kept-acts"><button class="btn btn-red" type="button" data-show>점원에게 보여주기</button><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${k.name} ${k.rja}`)}" rel="noopener">지도</a><button class="btn" type="button" data-torn>다녀왔어요</button><button class="link" type="button" data-drop>빼기</button></div></div>`).join('');
+      book.innerHTML = live.map((k) => `<div class="kept" data-t='${esc(JSON.stringify(k))}'><h2><a href="${base}${k.url || `/shop/${k.id}/`}">${title(k)}</a></h2><p>${esc(k.rko)} ${esc(k.kind)}, ${day(k.at)}에 담음${k.gr ? `. <a href="${esc(k.gr)}" rel="noopener">GenRank.com에서 보기</a>` : ''}</p>${k.must ? `<p class="tk-must">${k.must.map((m) => `<span>${esc(m)}</span>`).join(' ')}</p>` : ''}${index && !index.has(k.id) ? '<p>새 자료에는 이 집이 없어요. 담아 둔 식권은 그대로 둘게요.</p>' : ''}<p><label>갈 날 <input type="date" data-day value="${esc(k.day || '')}"></label> <span>${noteFor(k.day)}</span>${k.day ? ` <a download="shokken-${k.id}.ics" href="${ics(k)}">달력에 넣기</a>` : ''}</p><div class="kept-acts"><button class="btn btn-red" type="button" data-show>점원에게 보여주기</button><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${k.name} ${k.rja}`)}" rel="noopener">지도</a><button class="btn" type="button" data-torn>다녀왔어요</button><button class="link" type="button" data-drop>빼기</button></div></div>`).join('');
       stubs.innerHTML = torn.length ? torn.map((k) => `<div class="kept is-torn" data-t='${esc(JSON.stringify(k))}'><h2>${title(k)}</h2><p>${esc(k.rko)} ${esc(k.kind)}, ${day(k.torn)}에 다녀왔어요. <button class="link" type="button" data-untorn>되돌리기</button></p></div>`).join('') : '<p>아직 없어요.</p>';
       countKept();
     }

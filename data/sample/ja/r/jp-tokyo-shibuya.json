@@ -15,13 +15,19 @@
    "leaf": "places-dining",
    "id": "chuka",
    "shops": 3,
-   "lift": 2.46
+   "lift": 2.44
   },
   {
    "leaf": "places-dining",
    "id": "cafe",
    "shops": 3,
-   "lift": 2.41
+   "lift": 2.34
+  },
+  {
+   "leaf": "places-bathhouses",
+   "id": "sento",
+   "shops": 5,
+   "lift": 2.29
   }
  ],
  "week": "2026-11-29",
@@ -258,54 +264,54 @@
  "buttons": {
   "places-dining": [
    [
-    "french",
-    5,
-    1.78
+    "italian",
+    6,
+    1.31
    ],
    [
-    "italian",
+    "izakaya",
     5,
-    1.12
+    1.96
+   ],
+   [
+    "french",
+    5,
+    1.75
    ],
    [
     "steak",
     4,
-    1.73
-   ],
-   [
-    "izakaya",
-    4,
-    1.59
+    1.71
    ],
    [
     "washoku",
     4,
-    1.51
+    1.49
    ],
    [
     "kaisen",
     4,
-    1.29
+    1.3
    ],
    [
     "chuka",
     3,
-    2.46
+    2.44
    ],
    [
     "cafe",
     3,
-    2.41
+    2.34
    ],
    [
     "hotel",
     2,
-    1.63
+    1.64
    ],
    [
     "yakiniku",
     2,
-    1.57
+    1.55
    ],
    [
     "teishoku",
@@ -315,49 +321,54 @@
    [
     "curry",
     1,
-    1.34
+    1.3
    ],
    [
     "yoshoku",
     1,
-    0.5
+    0.49
    ],
    [
     "sonota",
-    3,
-    0.93
+    2,
+    0.67
    ]
   ],
   "places-cafes": [
    [
     "parfait",
     14,
-    1.31
+    1.23
    ],
    [
     "kissa",
-    12,
-    1.08
+    13,
+    1.11
    ],
    [
     "terrace",
     5,
-    1.79
+    1.74
    ],
    [
     "coffee",
     4,
-    1.08
+    1.03
    ],
    [
     "yoru",
     3,
-    1.58
+    1.53
+   ],
+   [
+    "pancake",
+    3,
+    1.27
    ],
    [
     "dengen",
     2,
-    2.06
+    1.94
    ],
    [
     "chain",
@@ -365,71 +376,66 @@
     1.88
    ],
    [
-    "pancake",
+    "bakery",
     2,
-    0.87
+    1.09
    ],
    [
     "hon",
     1,
-    1.25
+    1.18
    ],
    [
     "matcha",
     1,
-    0.62
-   ],
-   [
-    "bakery",
-    1,
-    0.58
+    0.6
    ],
    [
     "cafemeshi",
     1,
-    0.21
+    0.2
    ],
    [
     "sonota-c",
-    4,
-    0.7
+    3,
+    0.61
    ]
   ],
   "places-bathhouses": [
    [
     "sauna",
-    11,
-    1.01
+    13,
+    1.15
    ],
    [
     "sento",
-    4,
-    1.91
+    5,
+    2.29
    ],
    [
     "super",
     4,
-    1.02
+    0.99
    ],
    [
     "kashikiri",
     3,
-    1.23
+    1.22
    ],
    [
     "shinya",
     2,
-    1.51
+    1.46
    ],
    [
     "onsen",
     2,
-    0.39
+    0.38
    ],
    [
     "sonota-b",
-    2,
-    2.64
+    1,
+    1.6
    ]
   ]
  },
@@ -450,6 +456,7 @@
     "sauna",
     "super"
    ],
+   "must": [],
    "labels": [
     "gyoretsu"
    ],
@@ -468,15 +475,25 @@
    "closed": null,
    "quotes": [
     {
-     "ai": 2,
-     "ja": "平日3,200円、土日祝・特定日3,900円で、男女で使うエリアが日替わりです。"
+     "ai": 3,
+     "ja": "漫画『サ道』の著者・タナカカツキ氏が総合プロデュースを手掛けた、サウナ好きの聖地とも言える大型施設。"
     },
     {
      "ai": 1,
-     "ja": "趣向を凝らした9つのサウナ室、頭まで浸かれる深い水風呂、そして、仕事が捗るワークスペースと会議室も完備した、極上の「ととのい」空間です。"
+     "ja": "漫画『サ道』のタナカカツキ氏プロデュース。"
+    },
+    {
+     "ai": 2,
+     "ja": "平日3,200円、土日祝・特定日3,900円で、男女で使うエリアが日替わりです。"
     }
    ],
-   "gloss": [],
+   "gloss": [
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    }
+   ],
    "read": "시부야 SAUNAS",
    "again": true,
    "id": "3643bb9cb"
@@ -497,12 +514,14 @@
     "sento",
     "sauna"
    ],
+   "must": [],
    "labels": [
+    "jimoto",
     "shinise"
    ],
    "menu": [],
    "budget": {
-    "lo": 550,
+    "lo": 600,
     "hi": 600,
     "open": false
    },
@@ -515,24 +534,32 @@
    "closed": "토요일",
    "quotes": [
     {
-     "ai": 2,
-     "ja": "入浴料600円+サウナ550円で、炭酸泉などのお風呂もあります。"
+     "ai": 3,
+     "ja": "創業1916年の老舗でありながら、モダンでアーティスティックに生まれ変わった大人気の“デザイナーズ銭湯”。"
+    },
+    {
+     "ai": 1,
+     "ja": "軟水を使ったお風呂や炭酸泉、オートロウリュ付きサウナを楽しめる、おしゃれにリニューアルされた老舗の街の銭湯。"
     },
     {
      "ai": 4,
-     "ja": "創業100年超えでもスタイリッシュとされる老舗の銭湯で、渋谷駅から徒歩10分ほどです。"
+     "ja": "サウナ道場と並び、地元で人気の施設です。"
+    },
+    {
+     "ai": 2,
+     "ja": "入浴料600円+サウナ550円で、炭酸泉などのお風呂もあります。"
     }
    ],
    "gloss": [
     {
-     "ja": "サウナ",
-     "ko": "사우나",
-     "mean": "사우나"
+     "ja": "老舗",
+     "ko": "시니세",
+     "mean": "오래된 집"
     },
     {
-     "ja": "炭酸泉",
-     "ko": "탄산센",
-     "mean": "탄산 온천"
+     "ja": "銭湯",
+     "ko": "센토",
+     "mean": "동네 목욕탕"
     }
    ],
    "read": "카이료유",
@@ -554,6 +581,7 @@
     "sento",
     "sauna"
    ],
+   "must": [],
    "labels": [
     "ekichika"
    ],
@@ -596,6 +624,12 @@
     "shinya",
     "onsen"
    ],
+   "must": [
+    "men"
+   ],
+   "word": {
+    "men": "男性専用"
+   },
    "labels": [
     "shinya",
     "ekichika"
@@ -636,10 +670,18 @@
    "n": 2,
    "tags": [
     "super",
+    "sauna",
     "shinya"
    ],
+   "must": [
+    "men"
+   ],
+   "word": {
+    "men": "男性専用"
+   },
    "labels": [
-    "shinya"
+    "shinya",
+    "nagame"
    ],
    "menu": [],
    "budget": null,
@@ -647,6 +689,10 @@
    "hours": "24시간",
    "closed": null,
    "quotes": [
+    {
+     "ai": 3,
+     "ja": "ビルの最上階にあり、男性専用のコンパクトながらこだわりが詰まった空間。"
+    },
     {
      "ai": 4,
      "ja": "24時間営業で、宿泊も可能な男性専用施設です。"
@@ -669,6 +715,7 @@
    "tags": [
     "sauna"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -710,9 +757,14 @@
     "sauna",
     "kashikiri"
    ],
+   "must": [
+    "men"
+   ],
+   "word": {
+    "men": "男性専用"
+   },
    "labels": [
-    "koshitsu",
-    "shinya"
+    "koshitsu"
    ],
    "menu": [],
    "budget": null,
@@ -721,15 +773,25 @@
     "min": 3,
     "ko": "시부야역"
    },
-   "hours": "7:00~다음 날 4:00",
+   "hours": null,
    "closed": null,
    "quotes": [
     {
      "ai": 1,
-     "ja": "IN 15:00〜/OUT 〜10:00 終電を気にせず泊まれる、サウナ付きのコンパクトなカプセルホテル。"
+     "ja": "道玄坂にある「銭湯以上、個室サウナ未満」をコンセプトにした本格男性専用サウナ&カプセルホテル。"
     }
    ],
    "gloss": [
+    {
+     "ja": "銭湯",
+     "ko": "센토",
+     "mean": "동네 목욕탕"
+    },
+    {
+     "ja": "個室",
+     "ko": "고시츠",
+     "mean": "방"
+    },
     {
      "ja": "サウナ",
      "ko": "사우나",
@@ -752,14 +814,31 @@
    "tags": [
     "sauna"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
    "access": null,
    "hours": null,
    "closed": null,
-   "quotes": [],
-   "gloss": [],
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "独自のオートロウリュや熱波サービスがあり、短時間で一気に「ととのう」ことができます。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ロウリュ",
+     "ko": "로우류",
+     "mean": "달군 돌에 물을 부어 김을 내는 것"
+    },
+    {
+     "ja": "ととのう",
+     "ko": "토토노우",
+     "mean": "사우나와 냉탕을 오간 뒤 몸이 풀리는 느낌"
+    }
+   ],
    "read": null,
    "again": true,
    "id": "0b0ab066b"
@@ -777,6 +856,7 @@
     "sauna",
     "kashikiri"
    ],
+   "must": [],
    "labels": [
     "koshitsu"
    ],
@@ -825,21 +905,43 @@
     "sauna",
     "super"
    ],
+   "must": [
+    "swimsuit"
+   ],
+   "word": {
+    "swimsuit": "水着着用"
+   },
    "labels": [
-    "kokyu"
+    "ekichika"
    ],
    "menu": [],
    "budget": null,
-   "access": null,
+   "access": {
+    "station": "恵比寿駅",
+    "min": null,
+    "near": "近く",
+    "ko": "에비스역"
+   },
    "hours": null,
    "closed": null,
    "quotes": [
     {
      "ai": 1,
-     "ja": "45分から利用できるショートプランもあり、仕事帰りや予定前後のリフレッシュにも使いやすい都市型スパです。"
+     "ja": "恵比寿駅近くにある、80°C〜110°Cの選べるサウナ室やシングル水風呂を備えた水着着用のハイエンドスパ。"
     }
    ],
-   "gloss": [],
+   "gloss": [
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    },
+    {
+     "ja": "水風呂",
+     "ko": "미즈부로",
+     "mean": "냉탕"
+    }
+   ],
    "read": null,
    "again": true,
    "id": "747b7e65b"
@@ -857,6 +959,12 @@
     "sauna",
     "kashikiri"
    ],
+   "must": [
+    "women"
+   ],
+   "word": {
+    "women": "女性専用"
+   },
    "labels": [
     "koshitsu"
    ],
@@ -903,6 +1011,7 @@
    "tags": [
     "sonota-b"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -929,15 +1038,22 @@
    ],
    "n": 1,
    "tags": [
-    "sonota-b"
+    "sento",
+    "sauna"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
    "access": null,
    "hours": null,
    "closed": null,
-   "quotes": [],
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "リニューアルされた浴室は暗めの落ち着いた照明で、音楽が流れる洗練された雰囲気。"
+    }
+   ],
    "gloss": [],
    "read": null,
    "again": false,
@@ -957,6 +1073,7 @@
     "sauna",
     "super"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -996,6 +1113,60 @@
    "id": "d11d3b4fb"
   },
   {
+   "slug": "人間関係-cafe-de-copain-jp-tokyo-shibuya",
+   "name": "人間関係 cafe de copain",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3,
+    4,
+    5
+   ],
+   "n": 3,
+   "tags": [
+    "kissa",
+    "yoru"
+   ],
+   "must": [],
+   "labels": [
+    "shinise",
+    "yasui"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": 2,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "名物の日替わりスコーンがリーズナブルな価格で常時10種類以上並び、レトロで気取らない雰囲気が魅力です。"
+    },
+    {
+     "ai": 5,
+     "ja": "暗めの落ち着いた空間が好評で、イベント待ちや2次会にも使いやすいという声もありました。"
+    },
+    {
+     "ai": 4,
+     "ja": "長く愛されている店です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    }
+   ],
+   "read": "닌겐칸케이 cafe de copain",
+   "again": true,
+   "id": "4d8240a4c"
+  },
+  {
    "slug": "white-glass-coffee-東京店-jp-tokyo-shibuya",
    "name": "WHITE GLASS COFFEE 東京店",
    "leaf": "places-cafes",
@@ -1011,6 +1182,7 @@
     "kissa",
     "parfait"
    ],
+   "must": [],
    "labels": [
     "asa"
    ],
@@ -1053,59 +1225,6 @@
    "id": "d78f0b17c"
   },
   {
-   "slug": "人間関係-cafe-de-copain-jp-tokyo-shibuya",
-   "name": "人間関係 cafe de copain",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3,
-    4,
-    5
-   ],
-   "n": 3,
-   "tags": [
-    "kissa",
-    "yoru"
-   ],
-   "labels": [
-    "shinise",
-    "yasui"
-   ],
-   "menu": [],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 2,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "名物の日替わりスコーンがリーズナブルな価格で常時10種類以上並び、レトロで気取らない雰囲気が魅力です。"
-    },
-    {
-     "ai": 5,
-     "ja": "暗めの落ち着いた空間が好評で、イベント待ちや2次会にも使いやすいという声もありました。"
-    },
-    {
-     "ai": 4,
-     "ja": "長く愛されている店です。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "名物",
-     "ko": "메이부츠",
-     "mean": "이 집이나 이 고장의 이름난 음식"
-    }
-   ],
-   "read": "닌겐칸케이 cafe de copain",
-   "again": true,
-   "id": "4d8240a4c"
-  },
-  {
    "slug": "喫茶サテラ-jp-tokyo-shibuya",
    "name": "喫茶サテラ",
    "leaf": "places-cafes",
@@ -1119,6 +1238,7 @@
     "kissa",
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1165,16 +1285,25 @@
     "parfait",
     "hon"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
-   "access": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": 4,
+    "ko": "시부야역"
+   },
    "hours": null,
    "closed": null,
    "quotes": [
     {
      "ai": 3,
      "ja": "広々とした店内はおしゃれなアートやインテリアで飾られており、ランチやディナー、名物のスフレパンケーキなどが楽しめます。"
+    },
+    {
+     "ai": 5,
+     "ja": "名物のスフレパンケーキがふわふわで、レビューでも好評。"
     }
    ],
    "gloss": [
@@ -1218,6 +1347,7 @@
     "parfait",
     "terrace"
    ],
+   "must": [],
    "labels": [
     "gyoretsu",
     "nagame"
@@ -1265,6 +1395,7 @@
    "tags": [
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1295,6 +1426,7 @@
     "kissa",
     "parfait"
    ],
+   "must": [],
    "labels": [
     "shinise"
    ],
@@ -1331,6 +1463,7 @@
    "tags": [
     "kissa"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1365,12 +1498,18 @@
     "kissa",
     "terrace"
    ],
+   "must": [],
    "labels": [
     "yasui",
     "nagame"
    ],
    "menu": [],
-   "budget": null,
+   "budget": {
+    "lo": 1000,
+    "hi": 1000,
+    "open": false,
+    "upto": true
+   },
    "access": null,
    "hours": null,
    "closed": null,
@@ -1397,6 +1536,7 @@
    "tags": [
     "terrace"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1410,33 +1550,9 @@
     }
    ],
    "gloss": [],
-   "read": "세룰리안 타워",
+   "read": null,
    "again": true,
    "id": "a07a0c97c"
-  },
-  {
-   "slug": "宇田川カフェ-suite-jp-tokyo-shibuya",
-   "name": "宇田川カフェ suite",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "sonota-c"
-   ],
-   "labels": [],
-   "menu": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "우다가와 카페 suite",
-   "again": false,
-   "id": "74d62362c"
   },
   {
    "slug": "fuglen-tokyo-jp-tokyo-shibuya",
@@ -1450,6 +1566,7 @@
    "tags": [
     "yoru"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1477,16 +1594,34 @@
    ],
    "n": 1,
    "tags": [
-    "sonota-c"
+    "kissa",
+    "pancake",
+    "bakery"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
-   "budget": null,
+   "budget": {
+    "lo": 2000,
+    "hi": 3000,
+    "open": false
+   },
    "access": null,
    "hours": null,
    "closed": null,
-   "quotes": [],
-   "gloss": [],
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "外はカリッと中はもっちりの絶品フレンチトーストから、甘くないお食事系(エッグベネディクト等)まで揃っています。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "フレンチトースト",
+     "ko": "후렌치 토스토",
+     "mean": "프렌치토스트"
+    }
+   ],
    "read": "아이보리시 시부야",
    "again": true,
    "id": "8b50fb0cc"
@@ -1503,6 +1638,7 @@
    "tags": [
     "sonota-c"
    ],
+   "must": [],
    "labels": [
     "ekichika"
    ],
@@ -1534,6 +1670,7 @@
    "tags": [
     "parfait"
    ],
+   "must": [],
    "labels": [
     "ekichika"
    ],
@@ -1567,6 +1704,7 @@
     "kissa",
     "coffee"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1596,6 +1734,7 @@
    "tags": [
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1633,6 +1772,7 @@
     "parfait",
     "bakery"
    ],
+   "must": [],
    "labels": [],
    "menu": [
     {
@@ -1679,6 +1819,7 @@
     "terrace",
     "cafemeshi"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1709,6 +1850,7 @@
     "kissa",
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -1750,6 +1892,7 @@
     "coffee",
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1772,30 +1915,6 @@
    "id": "3239b52fc"
   },
   {
-   "slug": "トウキョウ-サロナード-カフェ-ダブ-jp-tokyo-shibuya",
-   "name": "トウキョウ サロナード カフェ ダブ",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "kissa"
-   ],
-   "labels": [],
-   "menu": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "도쿄 사로나드 카페 다부",
-   "again": true,
-   "id": "17ce1a3fc"
-  },
-  {
    "slug": "blue-bottle-coffee-渋谷北谷公園-jp-tokyo-shibuya",
    "name": "Blue Bottle Coffee（渋谷北谷公園）",
    "leaf": "places-cafes",
@@ -1808,6 +1927,7 @@
     "coffee",
     "terrace"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1838,6 +1958,7 @@
     "kissa",
     "parfait"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1866,31 +1987,6 @@
    "id": "706907edc"
   },
   {
-   "slug": "スターバックスコーヒー-渋谷公園通り店-jp-tokyo-shibuya",
-   "name": "スターバックスコーヒー 渋谷公園通り店",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "chain",
-    "dengen"
-   ],
-   "labels": [],
-   "menu": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "스타벅스 커피 시부야 코엔도리점",
-   "again": false,
-   "id": "ec54025dc"
-  },
-  {
    "slug": "エクセルシオールカフェ-渋谷マークシティ店-jp-tokyo-shibuya",
    "name": "エクセルシオールカフェ 渋谷マークシティ店",
    "leaf": "places-cafes",
@@ -1903,6 +1999,7 @@
     "chain",
     "dengen"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1932,6 +2029,7 @@
    "tags": [
     "yoru"
    ],
+   "must": [],
    "labels": [
     "shinya"
    ],
@@ -1963,6 +2061,7 @@
    "tags": [
     "pancake"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -1998,6 +2097,7 @@
    "tags": [
     "sonota-c"
    ],
+   "must": [],
    "labels": [
     "shinise"
    ],
@@ -2013,6 +2113,82 @@
    "id": "cd6b4863c"
   },
   {
+   "slug": "宇田川カフェ-suite-jp-tokyo-shibuya",
+   "name": "宇田川カフェ suite",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "sonota-c"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": "우다가와 카페 suite",
+   "again": false,
+   "id": "74d62362c"
+  },
+  {
+   "slug": "トウキョウ-サロナード-カフェ-ダブ-jp-tokyo-shibuya",
+   "name": "トウキョウ サロナード カフェ ダブ",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "kissa"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": "도쿄 사로나드 카페 다부",
+   "again": true,
+   "id": "17ce1a3fc"
+  },
+  {
+   "slug": "スターバックスコーヒー-渋谷公園通り店-jp-tokyo-shibuya",
+   "name": "スターバックスコーヒー 渋谷公園通り店",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "chain",
+    "dengen"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": "스타벅스 커피 시부야 코엔도리점",
+   "again": false,
+   "id": "ec54025dc"
+  },
+  {
    "slug": "the-rigoletto-渋谷-jp-tokyo-shibuya",
    "name": "THE RIGOLETTO 渋谷",
    "leaf": "places-dining",
@@ -2025,6 +2201,7 @@
    "tags": [
     "italian"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -2065,15 +2242,33 @@
    ],
    "n": 2,
    "tags": [
-    "sonota"
+    "italian",
+    "izakaya"
    ],
-   "labels": [],
+   "must": [],
+   "labels": [
+    "ekichika"
+   ],
    "menu": [],
-   "budget": null,
-   "access": null,
+   "budget": {
+    "lo": 2000,
+    "hi": 6000,
+    "open": false
+   },
+   "access": {
+    "station": "渋谷駅",
+    "min": null,
+    "near": "前",
+    "ko": "시부야역"
+   },
    "hours": null,
    "closed": null,
-   "quotes": [],
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "「牛サガリのタリアータ」や手作りティラミスが人気のおしゃれバル。"
+    }
+   ],
    "gloss": [],
    "read": "DE SALITA 시부야",
    "again": true,
@@ -2092,6 +2287,7 @@
    "tags": [
     "chuka"
    ],
+   "must": [],
    "labels": [
     "kokyu"
    ],
@@ -2118,6 +2314,7 @@
    "tags": [
     "sonota"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2148,6 +2345,7 @@
     "cafe",
     "italian"
    ],
+   "must": [],
    "labels": [
     "kokyu",
     "nagame"
@@ -2181,6 +2379,7 @@
     "french",
     "hotel"
    ],
+   "must": [],
    "labels": [
     "nagame"
    ],
@@ -2188,7 +2387,7 @@
    "budget": {
     "lo": 3000,
     "hi": 3000,
-    "open": false
+    "open": true
    },
    "access": null,
    "hours": null,
@@ -2227,6 +2426,7 @@
    "tags": [
     "kaisen"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -2271,6 +2471,7 @@
    "tags": [
     "french"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2300,6 +2501,7 @@
    "tags": [
     "french"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2337,6 +2539,7 @@
     "italian",
     "izakaya"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -2381,6 +2584,7 @@
    "tags": [
     "washoku"
    ],
+   "must": [],
    "labels": [
     "kokyu"
    ],
@@ -2420,6 +2624,7 @@
     "chuka",
     "hotel"
    ],
+   "must": [],
    "labels": [
     "nagame"
    ],
@@ -2459,6 +2664,7 @@
     "teishoku",
     "yoshoku"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -2503,12 +2709,13 @@
    "tags": [
     "washoku"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
     "lo": 9000,
     "hi": 9000,
-    "open": false
+    "open": true
    },
    "access": null,
    "hours": null,
@@ -2537,6 +2744,7 @@
     "italian",
     "cafe"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2567,6 +2775,7 @@
     "kaisen",
     "izakaya"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -2612,6 +2821,7 @@
     "italian",
     "washoku"
    ],
+   "must": [],
    "labels": [
     "shinise",
     "ekichika"
@@ -2640,6 +2850,7 @@
     "french",
     "cafe"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2658,30 +2869,6 @@
    "id": "03176959"
   },
   {
-   "slug": "近江うし焼肉-にくtatsu-渋谷店-jp-tokyo-shibuya",
-   "name": "近江うし焼肉 にくTATSU 渋谷店",
-   "leaf": "places-dining",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "yakiniku"
-   ],
-   "labels": [],
-   "menu": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "오미 우시 야키니쿠 니쿠 TATSU 시부야점",
-   "again": true,
-   "id": "4f1f4a90"
-  },
-  {
    "slug": "併呑-渋谷店-jp-tokyo-shibuya",
    "name": "併呑 渋谷店",
    "leaf": "places-dining",
@@ -2693,6 +2880,7 @@
    "tags": [
     "izakaya"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": {
@@ -2737,6 +2925,7 @@
    "tags": [
     "yakiniku"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2784,6 +2973,7 @@
     "french",
     "washoku"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2813,6 +3003,7 @@
    "tags": [
     "curry"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2854,6 +3045,7 @@
     "kaisen",
     "teishoku"
    ],
+   "must": [],
    "labels": [
     "yasui"
    ],
@@ -2896,6 +3088,7 @@
    "tags": [
     "chuka"
    ],
+   "must": [],
    "labels": [
     "shinise",
     "shinya",
@@ -2935,6 +3128,7 @@
    "tags": [
     "steak"
    ],
+   "must": [],
    "labels": [
     "ekichika"
    ],
@@ -2950,6 +3144,31 @@
    "id": "db5bf88c"
   },
   {
+   "slug": "近江うし焼肉-にくtatsu-渋谷店-jp-tokyo-shibuya",
+   "name": "近江うし焼肉 にくTATSU 渋谷店",
+   "leaf": "places-dining",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "yakiniku"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": "오미 우시 야키니쿠 니쿠 TATSU 시부야점",
+   "again": true,
+   "id": "4f1f4a90"
+  },
+  {
    "slug": "宮崎料理-万作-渋谷ヒカリエ店-jp-tokyo-shibuya",
    "name": "宮崎料理 万作 渋谷ヒカリエ店",
    "leaf": "places-dining",
@@ -2961,6 +3180,7 @@
    "tags": [
     "sonota"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,
@@ -2985,6 +3205,7 @@
    "tags": [
     "steak"
    ],
+   "must": [],
    "labels": [],
    "menu": [],
    "budget": null,

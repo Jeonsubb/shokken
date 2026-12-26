@@ -11,17 +11,23 @@ const ITEM = /^\s*([-*•・]|\d+[.)]|#{1,4})\s/, BOLD = /^\s*(?:[-*•・]\s+|\
 // 줄머리가 가게 이름이 아니라 항목 이름인 것
 const LABEL = /^(?:特徴|評価|おすすめ|ポイント|魅力|雰囲気|概要|説明|名物|料理|人気|見どころ|メニュー|詳細|内容|コメント|住所|所在地|場所|アクセス|営業|定休|公式|電話|tel|url|予算|価格|料金|ジャンル|最寄|リンク|地図|口コミ|予約|支払|席数|駐車場|注意|補足|備考|エリア|こんな|目安|時間|男性|女性|※)/i;
 // 어느 가게 이름에나 붙는 말. 이것만 겹쳐서는 같은 가게로 보지 않는다
-const COMMON = /café|cafe|coffee|roasters?|roastery|restaurant|dining|kitchen|bistro|grill|bar|sauna|spa|hotel|the|and|カフェ|コーヒー|珈琲|焙煎所?|喫茶店?|レストラン|ダイニング|キッチン|ビストロ|グリル|バー|バル|食堂|居酒屋|酒場|焼肉|焼き?鳥|寿司|鮨|すし|らーめん|ラーメン|うどん|そば|蕎麦|とんかつ|イタリアン|フレンチ|中華|和食|洋食|日本料理|割烹|料亭|料理|海鮮|天然温泉|温泉|スーパー銭湯|銭湯|サウナ|スパ|健康ランド|の湯|ホテル|旅館|総本店|本店|支店|本館|別館|新館|駅前|駅ビル|駅|ビル|店|東口|西口|南口|北口|中央/gi;
+const COMMON = /café|cafe|coffee|roasters?|roastery|restaurant|dining|kitchen|bistro|grill|bar|sauna|spa|hotel|the|and|カフェ|コーヒー|珈琲|焙煎所?|喫茶店?|レストラン|ダイニング|キッチン|ビストロ|グリル|バー|バル|食堂|居酒屋|酒場|焼肉|焼き?鳥|寿司|鮨|すし|らーめん|ラーメン|うどん|そば|蕎麦|とんかつ|イタリアン|フレンチ|中華|和食|洋食|日本料理|割烹|料亭|料理|海鮮|天然温泉|温泉|スーパー銭湯|銭湯|サウナ|スパ|カプセル|プライベート|private|健康ランド|の湯|ホテル|旅館|総本店|本店|支店|本館|別館|新館|駅前|駅ビル|駅|ビル|店|東口|西口|南口|北口|中央/gi;
 
 // 이름 뒤 괄호에 적힌 곳("紅玉（横手市）")은 가게 이름이 아니다
 const TOWN = /\s*[（(][^（()）]{1,12}(?:市|区|町|村|郡|県|駅|内)[）)]\s*$/;
 // 출처 링크("([ikkaku.co.jp](https://…))")와 주소는 가게 이름이 아니다
 const plain = (l) => l.replace(/\(?\[[\w.-]+\.[a-z]{2,}[^\]]*\]\([^)]*\)\)?/gi, '').replace(/\]\([^)]*\)/g, ']');
+// 빗금 뒤에 적힌 호텔이나 건물("Hyssop/GOOD NATURE STATION")은 그 건물의 다른 가게에도 붙는다. 앞쪽에 이 가게만의 글자가 있을 때만 떼어 낸다
+const hostAt = (name) => { const m = name.match(/^(.*\S)\s*[/／]\s*([^/／]{4,})$/); return m && !/[（(]/.test(name) ? [norm(m[1]).length, norm(m[2])] : null; };
 // 줄머리의 꼴: 들여쓴 칸 수와 표시. 같은 목록에 든 가게는 꼴이 같다
 const shape = (l) => { const m = l.match(/^(\s*)([-*•・]|\d+[.)]|#{1,4})?/); return `${m[1].length}${(m[2] || '').replace(/\d+/, '1')}${/^\s*#{1,4}\s*\d+[.)]/.test(l) ? 'n' : ''}`; };
 
 /** 목록 줄의 제목. "3. **月の湯**（駅前）: 설명" 의 月の湯 */
 const titleOf = (l) => l.replace(/^[\s\-*•・#]*(?:\d+[.)]\s*)?/, '').replace(/\*\*|\[|\]\([^)]*\)/g, '').split(/[：:—–（(\[]|\s-\s/)[0].trim();
+/** 굵은 글씨, 괄호, 쌍점으로 떼어 적은 토막들 */
+const piecesOf = (l) => l.replace(/^[\s\-*•・#]*(?:\d+[.)]\s*)?/, '').split(/\*\*|[：:「」『』【】（）()[\]｜|、。]|\s[—–-]\s/).map(norm);
+/** 따옴표로 묶어 적은 이름들(「ザ・カフェ」) */
+const quotedIn = (l) => [...l.matchAll(/[「『]([^」』]{2,30})[」』]/g)].map((m) => norm(m[1]));
 /** 흔한 말과 동네 이름이 차지한 자리는 0, 이 가게만의 글자는 1 */
 function marks(s, place) {
   const m = new Uint8Array(s.length).fill(1);
@@ -56,8 +62,8 @@ export function locate(text, shops, place = []) {
   const weight = (i, p) => (ITEM.test(lines[i]) || BOLD.test(lines[i]) ? 2 : 0) + (p < 12 ? 2 : 0) - (/\|.*\|/.test(lines[i]) ? 2 : 0);
   const at = new Map();
   for (const s of list) {
-    let best = null;
-    flat.forEach((f, i) => { const p = f.indexOf(s.n); if (p >= 0) { const w = weight(i, p); if (!best || w > best.w) best = { line: i, name: s.n, w, how: 'full' }; } });
+    let best = null; const bare = !s.n.replace(COMMON, ''); // "SAUNA."처럼 흔한 말뿐인 이름은 따로 떼어 적힌 곳만. 다른 가게 이름 속에도 나온다
+    flat.forEach((f, i) => { const p = f.indexOf(s.n); if (p >= 0 && (!bare || piecesOf(lines[i]).includes(s.n))) { const w = weight(i, p); if (!best || w > best.w) best = { line: i, name: s.n, w, how: 'full' }; } });
     if (best) at.set(s.id, best);
   }
   /** 앞뒤로 이미 찾은 가게 사이의 줄 */
@@ -71,10 +77,13 @@ export function locate(text, shops, place = []) {
     const words = s.name.replace(TOWN, '').split(/[\s　（）()「」『』・／/&＆|]+/).map(norm).filter((w) => core(w) >= 2); // "Ikkaku（一鶴）高松店" 의 一鶴
     const parts = s.name.replace(TOWN, '').split(/[\s　（）()「」『』]+/).map(norm).filter((w) => w.length >= 2 && core(w) >= 1); // 제목과 통째로 같으면 짧아도 받는다(月の湯)
     const had = at.get(s.id); if (had && had.w >= 2) return; // 목록 줄에서 이름을 통째로 찾았으면 그대로 둔다
-    const [lo, hi] = between(k), nm = marks(s.n, where), whole = sum(nm, 0, nm.length); let best = null;
+    const [lo, hi] = between(k), nm = marks(s.n, where), host = hostAt(s.name.replace(TOWN, ''));
+    if (host && s.n.endsWith(host[1]) && sum(nm, 0, host[0]) >= 3) nm.fill(0, host[0]);
+    const whole = sum(nm, 0, nm.length); let best = null;
     for (let i = lo; i <= hi; i++) {
-      const m = overlap(s.n, nm, flat[i], fmarks[i]), same = ITEM.test(lines[i]) && parts.includes(norm(titleOf(lines[i]))); if (!m || (m.core < 2 && !same) || !(m.core >= 4 || m.core / whole >= 0.5 || same || (weight(i, m.p) >= 4 && words.some((w) => m.sub.includes(w))))) continue;
+      const m = overlap(s.n, nm, flat[i], fmarks[i]), same = (ITEM.test(lines[i]) && parts.includes(norm(titleOf(lines[i])))) || (m?.sub.length >= 4 && quotedIn(lines[i]).includes(m.sub)); if (!m || (m.core < 2 && !same) || !(m.core >= 4 || m.core / whole >= 0.5 || same || (weight(i, m.p) >= 4 && words.some((w) => m.sub.includes(w))))) continue;
       if (list.some((o) => o !== s && o.n.includes(m.sub) && flat[i].includes(o.n))) continue; // 다른 가게 이름 속에 든 글자다
+      if (/^[a-z0-9]{1,3}$/.test(m.sub) && (m.sub.length < 3 || m.core / whole < 0.6) && !words.includes(m.sub) && !parts.includes(m.sub)) continue; // 로마자 두세 글자는 reviews 의 re 처럼 아무 데나 맞는다
       if (LABEL.test(lines[i].replace(/^[\s\-*•・#\d.)]+/, ''))) continue;
       const w = weight(i, m.p), v = w + (m.core / whole) * 3; if (!best || v > best.v) best = { line: i, name: m.sub, w, v, how: 'part' };
     }

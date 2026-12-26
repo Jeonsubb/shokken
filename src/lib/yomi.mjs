@@ -82,7 +82,7 @@ export function makeYomi(regions = []) {
       if (k === 'k') {
         const next = kindOf(s[i + 1] || ' ');
         if (s[i + 1] === 'の' && BEFORE_NO[s[i]] && kindOf(s[i - 1] || ' ') !== 'k') { out.push({ ja: s[i], ko: BEFORE_NO[s[i]], t: 'word', kun: true }); i++; continue; }
-        if (AFTER_NO[s[i]] && prev && prev.ko && /の$/.test(prev.ja) && next !== 'k') { out.push({ ja: s[i], ko: AFTER_NO[s[i]], t: 'tail' }); i++; continue; }
+        if (AFTER_NO[s[i]] && prev && prev.ko && prev.t !== 'place' && /の$/.test(prev.ja) && next !== 'k') { out.push({ ja: s[i], ko: AFTER_NO[s[i]], t: 'tail' }); i++; continue; }
         if (tails[s[i]] && prev && prev.ko && next !== 'k') { out.push({ ja: s[i], ko: tails[s[i]], t: 'tail' }); i++; continue; }
         if (prev && prev.t === 'unknown') prev.ja += s[i]; else out.push({ ja: s[i], ko: null, t: 'unknown' });
         i++; continue;
@@ -91,6 +91,7 @@ export function makeYomi(regions = []) {
         let j = runEnd(s, i, 'h');
         // 뒤쪽에 아는 낱말이 붙어 있으면 그 앞까지만 (예: まるうどん)
         for (let p = i + 1; p < j; p++) if ([...Array(j - p).keys()].some((n) => n + 1 >= 3 && p + n + 1 === j && dict.has(s.slice(p, j)))) { j = p; break; }
+        if (j - i > 1 && s[j - 1] === 'お' && [6, 5, 4, 3, 2].some((n) => dict.has(s.slice(j - 1, j - 1 + n)))) j--;
         const w = s.slice(i, j);
         if (prev && w[0] === 'と' && w.length > 3 && [3, 4, 5].some((n) => dict.has(w.slice(1, 1 + n)))) { out.push({ ja: 'と', ko: '토', t: 'join' }); i++; continue; } // スシとおでん
         if (prev && w[0] === 'の' && w.length > 2) { out.push({ ja: 'の', ko: '노', t: 'join' }); out.push({ ja: w.slice(1), ko: kanaToHangul(w.slice(1)), t: 'kana' }); }
@@ -119,8 +120,8 @@ export function makeYomi(regions = []) {
   function yomi(name, region = '', said = null) {
     // 이름에 읽는 법이 딸려 있으면(盛喜（もりき）) 그것을 읽는다
     const paren = name.normalize('NFKC').match(/^([^()]+)\(([ぁ-ゖァ-ヺー・ &]{2,})\)(.*)$/);
-    if (paren) name = `${paren[2]} ${paren[3]}`;
-    const s = name.normalize('NFKC').replace(/[／/|｜]/g, ' / ').replace(/[・･~〜～–—‐-]/g, ' ').replace(/([（(「『【〈])/g, ' $1').replace(/([)）」』】〉])/g, '$1 ').replace(/[、，]\s*/g, ', ').replace(/\s+/g, ' ').trim()
+    if (paren && !(/^[^A-Za-z]+$/.test(paren[1]) && /タワー|ビル|ホテル|モール|プラザ|パーク|ヒルズ|シティ/.test(paren[2]))) name = `${paren[2]} ${paren[3]}`;
+    const s = name.normalize('NFKC').replace(/[／/|｜]/g, ' / ').replace(/[・･~〜～–—‐-]/g, ' ').replace(/([（(「『【〈])/g, ' $1').replace(/([)）」』】〉])/g, '$1 ').replace(/[、，]\s*/g, ', ').replace(/。/g, ' ').replace(/(\S+) \(\1\)/g, '$1').replace(/\s+/g, ' ').trim()
       .replace(/日本橋/g, region.startsWith('jp-osaka') ? 'ニッポンバシ' : 'ニホンバシ');
     const here = Object.entries(HERE).filter(([at]) => region === at || region.startsWith(`${at}-`)).flatMap(([, list]) => list);
     if (here.length) said = new Map([...here, ...(said || [])]);
@@ -147,7 +148,8 @@ export function makeYomi(regions = []) {
       });
       return `${m[1]}${text}${m[3]}`;
     });
-    const text = words.join(' ').replace(/\s+/g, ' ').replace(/([「『（(【〈]) /g, '$1').replace(/ ([」』）)】〉])/g, '$1').trim();
+    const text = words.join(' ').replace(/\s+/g, ' ').replace(/([「『（(【〈]) /g, '$1').replace(/ ([」』）)】〉])/g, '$1').trim()
+      .replace(/ ?찬(?=야?(?:$|[\s)」』]))/g, (x) => (/ちゃん/.test(name) ? '짱' : x)); // 산짱, 킨짱야
     if (!core && !(latin && /[가-힣]/.test(text))) return null;
     return { text, full: unread === 0 };
   }

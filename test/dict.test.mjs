@@ -39,7 +39,8 @@ test('점원에게 보여줄 말: 모두 일본어, 읽는 법, 뜻이 있고 �
     assert.ok(l.ja && l.ko, `${leaf} ${sc.scene} ${l.id}`); assert.match(l.ja, /[ぁ-んァ-ヶ一-龥]/); assert.doesNotMatch(l.ja, /[가-힣]/);
     for (const m of l.ja.match(/\{\w+\}/g) || []) assert.ok(['{x}', '{n}', '{N}', '{menu}'].includes(m), `${l.id} ${m}`);
   }
-  for (const a of AVOID) { assert.equal(a.length, 3); assert.match(a[0], /[가-힣]/); assert.doesNotMatch(a[1], /[가-힣]/); assert.match(a[2], /[가-힣]/); }
+  // [우리말, 일본어, 소리]. 넷째 칸이 있으면 알레르기를 말할 때 쓰는 같은 꼴의 묶음이다
+  for (const a of AVOID.flatMap((x) => [x.slice(0, 3), ...(x[3] ? [x[3]] : [])])) { assert.equal(a.length, 3); assert.match(a[0], /[가-힣]/); assert.doesNotMatch(a[1], /[가-힣]/); assert.match(a[2], /[가-힣]/); }
   assert.ok(PEOPLE[1] && PEOPLE[12]);
 });
 test('읽기: 외래어는 외래어 표기에 가깝게, 일본말 이름은 소리대로', () => {

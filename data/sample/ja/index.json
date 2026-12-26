@@ -16,20 +16,20 @@
   "웰비 후쿠오카"
  ],
  [
-  "971fcf23b",
-  "Sauna OOO Fukuoka",
-  "jp-fukuoka-hakata",
-  "sauna",
-  1,
-  0
- ],
- [
   "50e5a6e8b",
   "博多天然温泉 八百治の湯",
   "jp-fukuoka-hakata",
   "onsen",
   1,
   "하카타 천연온천 야오지노유"
+ ],
+ [
+  "971fcf23b",
+  "Sauna OOO Fukuoka",
+  "jp-fukuoka-hakata",
+  "sauna",
+  1,
+  0
  ],
  [
   "c5ae7d7fc",
@@ -64,20 +64,20 @@
   "카이료유"
  ],
  [
-  "19ac48b3c",
-  "アラビヤコーヒー",
-  "jp-osaka-namba",
-  "kissa",
-  1,
-  "아라비야 커피"
- ],
- [
   "6a6ef585c",
   "CAFE ANNON",
   "jp-osaka-namba",
   "parfait",
   1,
   0
+ ],
+ [
+  "19ac48b3c",
+  "アラビヤコーヒー",
+  "jp-osaka-namba",
+  "kissa",
+  1,
+  "아라비야 커피"
  ],
  [
   "7e5aa7c0c",
@@ -120,20 +120,20 @@
   "로비 카페 파시노"
  ],
  [
-  "d78f0b17c",
-  "WHITE GLASS COFFEE 東京店",
-  "jp-tokyo-shibuya",
-  "coffee",
-  1,
-  "WHITE GLASS COFFEE 도쿄점"
- ],
- [
   "4d8240a4c",
   "人間関係 cafe de copain",
   "jp-tokyo-shibuya",
   "kissa",
   1,
   "닌겐칸케이 cafe de copain"
+ ],
+ [
+  "d78f0b17c",
+  "WHITE GLASS COFFEE 東京店",
+  "jp-tokyo-shibuya",
+  "coffee",
+  1,
+  "WHITE GLASS COFFEE 도쿄점"
  ],
  [
   "0ca7c2e1",
@@ -227,7 +227,7 @@
   "de901aefc",
   "白玉専門店しらたまプラス",
   "jp-osaka-namba",
-  "kissa",
+  "parfait",
   1,
   "시라타마 전문점 시라타마 플러스"
  ],
@@ -264,6 +264,22 @@
   "사료 시부야 스크램블 스퀘어점"
  ],
  [
+  "2f43c1f3",
+  "博多一幸舎 博多デイトス店",
+  "jp-fukuoka-hakata",
+  "ramen",
+  1,
+  "하카타 잇코샤 하카타 데이토스점"
+ ],
+ [
+  "c4504b24",
+  "JR博多シティ「くうてん」",
+  "jp-fukuoka-hakata",
+  "sushi",
+  1,
+  "JR 하카타 시티 「쿠우텐」"
+ ],
+ [
   "179c5167",
   "博多水炊き とり田 博多本店",
   "jp-fukuoka-hakata",
@@ -286,22 +302,6 @@
   "kaisen",
   1,
   "하카타 시푸드 うお田"
- ],
- [
-  "2f43c1f3",
-  "博多一幸舎 博多デイトス店",
-  "jp-fukuoka-hakata",
-  "ramen",
-  1,
-  "하카타 잇코샤 하카타 데이토스점"
- ],
- [
-  "c4504b24",
-  "JR博多シティ「くうてん」",
-  "jp-fukuoka-hakata",
-  "sushi",
-  1,
-  "JR 하카타 시티 「쿠우텐」"
  ],
  [
   "55caa517",
@@ -336,14 +336,6 @@
   "조지루시 쇼쿠도 오사카 본점"
  ],
  [
-  "4dc49a54",
-  "難波 ちょうつがひ",
-  "jp-osaka-namba",
-  "washoku",
-  1,
-  "난바 초츠가히"
- ],
- [
   "bf9e479c",
   "千とせ べっかん",
   "jp-osaka-namba",
@@ -376,6 +368,14 @@
   "리쿠로 오지산노미세 난바 본점"
  ],
  [
+  "4dc49a54",
+  "難波 ちょうつがひ",
+  "jp-osaka-namba",
+  "washoku",
+  1,
+  "난바 초츠가히"
+ ],
+ [
   "6ac3fd3c",
   "THE RIGOLETTO 渋谷",
   "jp-tokyo-shibuya",
@@ -387,7 +387,7 @@
   "02cb278e",
   "DE SALITA 渋谷",
   "jp-tokyo-shibuya",
-  "sonota",
+  "italian",
   1,
   "DE SALITA 시부야"
  ],
@@ -472,6 +472,14 @@
   0
  ],
  [
+  "30c4663ab",
+  "西鉄ホテル クルーム博多",
+  "jp-fukuoka-hakata",
+  "higaeri",
+  0,
+  "니시테쓰 호텔 크룸 하카타"
+ ],
+ [
   "ba28cdbcb",
   "博多温泉 富士の苑",
   "jp-fukuoka-hakata",
@@ -486,14 +494,6 @@
   "sonota-b",
   0,
   "간소 모토유"
- ],
- [
-  "30c4663ab",
-  "西鉄ホテル クルーム博多",
-  "jp-fukuoka-hakata",
-  "higaeri",
-  0,
-  "니시테쓰 호텔 크룸 하카타"
  ],
  [
   "0829548bb",
@@ -555,7 +555,7 @@
   "2c5b9b61b",
   "文化浴泉",
   "jp-tokyo-shibuya",
-  "sonota-b",
+  "sento",
   0,
   0
  ],
@@ -723,7 +723,7 @@
   "106af6d4c",
   "Cafe de la Paix",
   "jp-osaka-namba",
-  "sonota-c",
+  "kissa",
   0,
   0
  ],
@@ -869,15 +869,7 @@
   "jp-tokyo-shibuya",
   "terrace",
   0,
-  "세룰리안 타워"
- ],
- [
-  "74d62362c",
-  "宇田川カフェ suite",
-  "jp-tokyo-shibuya",
-  "sonota-c",
-  0,
-  "우다가와 카페 suite"
+  "가든 라운지 坐忘 (세룰리안 타워)"
  ],
  [
   "ac51f69fc",
@@ -891,7 +883,7 @@
   "8b50fb0cc",
   "Ivorish（アイボリッシュ）渋谷",
   "jp-tokyo-shibuya",
-  "sonota-c",
+  "kissa",
   0,
   "아이보리시 시부야"
  ],
@@ -960,14 +952,6 @@
   0
  ],
  [
-  "17ce1a3fc",
-  "トウキョウ サロナード カフェ ダブ",
-  "jp-tokyo-shibuya",
-  "kissa",
-  0,
-  "도쿄 사로나드 카페 다부"
- ],
- [
   "1fa0aee3c",
   "Blue Bottle Coffee（渋谷北谷公園）",
   "jp-tokyo-shibuya",
@@ -982,14 +966,6 @@
   "kissa",
   0,
   "카페 : 모노크롬"
- ],
- [
-  "ec54025dc",
-  "スターバックスコーヒー 渋谷公園通り店",
-  "jp-tokyo-shibuya",
-  "chain",
-  0,
-  "스타벅스 커피 시부야 코엔도리점"
  ],
  [
   "b1e1bf53c",
@@ -1024,6 +1000,30 @@
   "케냔"
  ],
  [
+  "74d62362c",
+  "宇田川カフェ suite",
+  "jp-tokyo-shibuya",
+  "sonota-c",
+  0,
+  "우다가와 카페 suite"
+ ],
+ [
+  "17ce1a3fc",
+  "トウキョウ サロナード カフェ ダブ",
+  "jp-tokyo-shibuya",
+  "kissa",
+  0,
+  "도쿄 사로나드 카페 다부"
+ ],
+ [
+  "ec54025dc",
+  "スターバックスコーヒー 渋谷公園通り店",
+  "jp-tokyo-shibuya",
+  "chain",
+  0,
+  "스타벅스 커피 시부야 코엔도리점"
+ ],
+ [
   "039b717c",
   "新三浦 博多本店",
   "jp-fukuoka-hakata",
@@ -1038,22 +1038,6 @@
   "motsunabe",
   0,
   "하카타 모츠나베 오오야마 KITTE 하카타점"
- ],
- [
-  "e5fde18e",
-  "博多もつ鍋 徳永屋 総本店",
-  "jp-fukuoka-hakata",
-  "motsunabe",
-  0,
-  "하카타 모츠나베 徳永屋 총본점"
- ],
- [
-  "6bb9a83c",
-  "博多もつ鍋 やま中 博多店",
-  "jp-fukuoka-hakata",
-  "motsunabe",
-  0,
-  "하카타 모츠나베 야마나카 하카타점"
  ],
  [
   "79b76372",
@@ -1078,22 +1062,6 @@
   "motsunabe",
   0,
   0
- ],
- [
-  "a2e85417",
-  "博多華味鳥 博多駅筑紫口店",
-  "jp-fukuoka-hakata",
-  "mizutaki",
-  0,
-  "하카타 하나미도리 하카타역 지쿠시구치점"
- ],
- [
-  "0d182c08",
-  "しろ屋 博多駅筑紫口店",
-  "jp-fukuoka-hakata",
-  "mizutaki",
-  0,
-  "시로야 하카타역 지쿠시구치점"
  ],
  [
   "cb66437d",
@@ -1128,14 +1096,6 @@
   "더 라이블리 키친"
  ],
  [
-  "366dada8",
-  "一蘭 本社総本店",
-  "jp-fukuoka-hakata",
-  "ramen",
-  0,
-  "이치란 본사 총본점"
- ],
- [
   "b691f838",
   "鉄板焼 天 HAKATA",
   "jp-fukuoka-hakata",
@@ -1160,14 +1120,6 @@
   "하카타 타츠미 스시 총본점"
  ],
  [
-  "6005d5e1",
-  "牧のうどん 博多バスターミナル店",
-  "jp-fukuoka-hakata",
-  "udon",
-  0,
-  "마키노 우동 하카타 버스터미널점"
- ],
- [
   "9115e45e",
   "香家",
   "jp-fukuoka-hakata",
@@ -1184,36 +1136,12 @@
   "다이치노 우동 하카타역 치카텐"
  ],
  [
-  "c3222e70",
-  "鮨 安吉",
-  "jp-fukuoka-hakata",
-  "sushi",
-  0,
-  "스시 安吉"
- ],
- [
   "ca31074a",
   "河太郎 博多駅店",
   "jp-fukuoka-hakata",
   "kaisen",
   0,
   "가와타로 하카타역점"
- ],
- [
-  "0efc0bcc",
-  "天麩羅処ひらお 本店",
-  "jp-fukuoka-hakata",
-  "tempura",
-  0,
-  "텐푸라도코로 히라오 본점"
- ],
- [
-  "005ae2b4",
-  "博多名代 吉塚うなぎ屋",
-  "jp-fukuoka-hakata",
-  "unagi",
-  0,
-  "하카타 나다이 요시즈카 우나기야"
  ],
  [
   "0856e2cf",
@@ -1232,20 +1160,92 @@
   0
  ],
  [
-  "2a26e093",
-  "鉄板焼天神ホルモン 博多駅店",
-  "jp-fukuoka-hakata",
-  "yakiniku",
-  0,
-  "텟판야키 덴진 호르몬 하카타역점"
- ],
- [
   "43efb116",
   "博多 畑中",
   "jp-fukuoka-hakata",
   "sonota",
   0,
   0
+ ],
+ [
+  "e5fde18e",
+  "博多もつ鍋 徳永屋 総本店",
+  "jp-fukuoka-hakata",
+  "motsunabe",
+  0,
+  "하카타 모츠나베 徳永屋 총본점"
+ ],
+ [
+  "6bb9a83c",
+  "博多もつ鍋 やま中 博多店",
+  "jp-fukuoka-hakata",
+  "motsunabe",
+  0,
+  "하카타 모츠나베 야마나카 하카타점"
+ ],
+ [
+  "a2e85417",
+  "博多華味鳥 博多駅筑紫口店",
+  "jp-fukuoka-hakata",
+  "mizutaki",
+  0,
+  "하카타 하나미도리 하카타역 지쿠시구치점"
+ ],
+ [
+  "0d182c08",
+  "しろ屋 博多駅筑紫口店",
+  "jp-fukuoka-hakata",
+  "mizutaki",
+  0,
+  "시로야 하카타역 지쿠시구치점"
+ ],
+ [
+  "366dada8",
+  "一蘭 本社総本店",
+  "jp-fukuoka-hakata",
+  "ramen",
+  0,
+  "이치란 본사 총본점"
+ ],
+ [
+  "6005d5e1",
+  "牧のうどん 博多バスターミナル店",
+  "jp-fukuoka-hakata",
+  "udon",
+  0,
+  "마키노 우동 하카타 버스터미널점"
+ ],
+ [
+  "c3222e70",
+  "鮨 安吉",
+  "jp-fukuoka-hakata",
+  "sushi",
+  0,
+  "스시 安吉"
+ ],
+ [
+  "0efc0bcc",
+  "天麩羅処ひらお 本店",
+  "jp-fukuoka-hakata",
+  "tempura",
+  0,
+  "텐푸라도코로 히라오 본점"
+ ],
+ [
+  "005ae2b4",
+  "博多名代 吉塚うなぎ屋",
+  "jp-fukuoka-hakata",
+  "unagi",
+  0,
+  "하카타 나다이 요시즈카 우나기야"
+ ],
+ [
+  "2a26e093",
+  "鉄板焼天神ホルモン 博多駅店",
+  "jp-fukuoka-hakata",
+  "yakiniku",
+  0,
+  "텟판야키 덴진 호르몬 하카타역점"
  ],
  [
   "37fa3edd",
@@ -1259,7 +1259,7 @@
   "28d9dff1",
   "美津の",
   "jp-osaka-namba",
-  "okonomiyaki",
+  "sonota",
   0,
   0
  ],
@@ -1299,7 +1299,7 @@
   "58e550dc",
   "Meat Master NAKATA 本店",
   "jp-osaka-namba",
-  "sonota",
+  "yakiniku",
   0,
   "Meat Master NAKATA 본점"
  ],
@@ -1600,14 +1600,6 @@
   "비스트로 로지우라 (Bistro Rojiura)"
  ],
  [
-  "4f1f4a90",
-  "近江うし焼肉 にくTATSU 渋谷店",
-  "jp-tokyo-shibuya",
-  "yakiniku",
-  0,
-  "오미 우시 야키니쿠 니쿠 TATSU 시부야점"
- ],
- [
   "37592597",
   "併呑 渋谷店",
   "jp-tokyo-shibuya",
@@ -1662,6 +1654,14 @@
   "steak",
   0,
   0
+ ],
+ [
+  "4f1f4a90",
+  "近江うし焼肉 にくTATSU 渋谷店",
+  "jp-tokyo-shibuya",
+  "yakiniku",
+  0,
+  "오미 우시 야키니쿠 니쿠 TATSU 시부야점"
  ],
  [
   "65715fc1",

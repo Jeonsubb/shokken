@@ -132,7 +132,7 @@ export function accessOf(text, name = '') {
 
 const DAY_KO = { 月: '월', 火: '화', 水: '수', 木: '목', 金: '금', 土: '토', 日: '일', 祝: '공휴일' };
 const daysKo = (s) => s.replace(/[:：は]/g, '').replace(/平日/g, '평일').replace(/祝前日|祝日前/g, '공휴일 전날').replace(/祝日/g, '祝').replace(/曜日|曜/g, '')
-  .replace(/[月火水木金土日祝]/g, (d) => DAY_KO[d]).replace(/[〜～]/g, '~').replace(/[・、と]/g, '·').replace(/([월화수목금토일])(공휴일)/g, '$1·$2').trim();
+  .replace(/[月火水木金土日祝]/g, (d) => DAY_KO[d]).replace(/[〜～]/g, '~').replace(/[・、と]/g, '·').replace(/([월화수목금토일])(공휴일)/g, '$1·$2').replace(/평일·일(?!요일)/, '평일·일요일').trim();
 const TIME = '\\d{1,2}[:時]\\d{0,2}分?', RANGE = `${TIME}\\s?[~〜\\-–]\\s?翌?(?:${TIME})`;
 const DAY = '(?:平日|祝前日|祝日前|祝日|祝|[月火水木金土日](?:曜日?)?)', DAYS = `(?<![料賃税資代貯本当休毎翌定末連])${DAY}(?:[・、〜~と\\-–]?${DAY})*`; // "料金" 의 金 은 금요일이 아니다
 const SPAN = `(?:${RANGE}(?:\\s?[・、/]\\s?(?:夜|昼|ディナー|ランチ)?\\s?${RANGE})*|24時間(?:営業)?)`;
@@ -228,7 +228,7 @@ const ENDS = /(?:[。！!]|です|ます|ました|ません|でした|評判|�
  * 식권에 따올 한 문장. 답 원문에서 그 가게가 어떤 집인지 말한 문장 하나만 고른다(길어도 90자).
  * 주소, 시간, 값만 적힌 토막은 고르지 않는다. 마땅한 문장이 없으면 null. 전체 답은 GenRank.com 링크로 보낸다.
  */
-export function quoteOf(text, name, { phrase = false, as = '' } = {}) { // phrase: 이름 앞에 붙은 꾸밈말. 문장이 아니라 “…が楽しめる蕎麦店” 꼴이다
+export function quoteOf(text, name, { phrase = false, as = '', want = [] } = {}) { // phrase: 이름 앞에 붙은 꾸밈말. 문장이 아니라 “…が楽しめる蕎麦店” 꼴이다. want: 이 말이 든 문장을 먼저 고른다
   const n = as || norm(name), shop = name.normalize('NFKC'); // as: 이 답에 적힌 이름
   const flat = text.normalize('NFKC').replace(/\s*—\s*[￥¥][\d,~～〜\-– ]+(?:以上)?/g, '');
   let best = null, top = -99;
@@ -253,7 +253,7 @@ export function quoteOf(text, name, { phrase = false, as = '' } = {}) { // phras
       if (META.test(s) || s.length < 12 || norm(s).length < n.length + 6 && norm(s).includes(n.slice(0, 4))) continue;
       if (!/[ぁ-ん]/.test(s) || /https?:|\d{2,4}-\d{2,4}-\d{3,4}|〒/.test(s)) continue;
       if (s.length > 90) { const cut = s.slice(0, 88); const at = Math.max(cut.lastIndexOf('、'), cut.lastIndexOf('。')); s = `${whole(`${cut.slice(0, at > 40 ? at : 86)}`) || cut.slice(0, 86)}…`; }
-      const point = 10 - Math.abs(s.length - 46) / 12 + (DISH.test(s) ? 3 : 0) + (/人気|名物|評判|自慢|楽しめ|味わえ|こだわ|おすすめ|地元|老舗|看板|絶品|雰囲気/.test(s) ? 3 : 0) - (/丁目|番地|徒歩|\d{1,2}:\d{2}/.test(s) ? 5 : 0) - (/掲載|ランキング|候補|選択肢|紹介されて|などが(?:あり|人気|挙)|Yahoo|食べログ|口コミ評価|評価は|\d\.\d{1,2}/.test(s) ? 5 : 0) - (norm(s).startsWith(n) ? 1 : 0);
+      const point = 10 - Math.abs(s.length - 46) / 12 + (DISH.test(s) ? 3 : 0) + (/人気|名物|評判|自慢|楽しめ|味わえ|こだわ|おすすめ|地元|老舗|看板|絶品|雰囲気/.test(s) ? 3 : 0) - (/丁目|番地|徒歩|\d{1,2}:\d{2}/.test(s) ? 5 : 0) - (/掲載|ランキング|候補|選択肢|紹介されて|などが(?:あり|人気|挙)|Yahoo|食べログ|口コミ評価|評価は|\d\.\d{1,2}/.test(s) ? 5 : 0) - (norm(s).startsWith(n) ? 1 : 0) + (want.some((re) => re.test(s)) ? 12 : 0);
       if (point > top) { top = point; best = s; }
     }
   }

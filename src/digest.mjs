@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { clean, norm, budgetOf, accessOf, hoursOf, agreeHours, closedOf, menuOf, quoteOf } from './lib/read.mjs';
 import { storiesOf } from './lib/locate.mjs';
 import { BUTTONS, PANELS, buttonsFor, OTHER } from './dict/buttons.mjs';
-import { SILENT, SPOKEN, MUST, labelsFor, mustFor } from './dict/labels.mjs';
+import { SILENT, SPOKEN, MUST, SEX, labelsFor, mustFor, wordFor } from './dict/labels.mjs';
 import { glossOf } from './dict/glossary.mjs';
 import { menuKo } from './dict/menu.mjs';
 import { KNOWN } from './dict/known.mjs';
@@ -21,9 +21,12 @@ const readJson = (f, d = null) => readFile(f, 'utf8').then(JSON.parse).catch(() 
 const LEAVES = PANELS.map((p) => p.leaf);
 const SUFFIX = { 'places-dining': '', 'places-cafes': 'c', 'places-bathhouses': 'b' };
 // 가게가 아니라 가게를 모아 둔 사이트 이름. 답에 이름이 나와 가게처럼 잡힌 것을 뺀다
-const PORTAL = /^(?:yahoo!?|食べログ|tabelog|ホットペッパー|hot ?pepper|じゃらん|楽天|ぐるなび|retty|一休\.com|トリップアドバイザー|tripadvisor|サウナイキタイ|ニフティ温泉|google|instagram|インスタグラム|エキテン|アソビュー|るるぶ|まっぷる|icotto|食べログ百名店)/i;
+const PORTAL = /^(?:yahoo!?|食べログ|tabelog|ホットペッパー|hot ?pepper|じゃらん|楽天|ぐるなび|retty|一休\.com|トリップアドバイザー|tripadvisor|サウナイキタイ|ニフティ温泉|google|instagram|インスタグラム|エキテン|アソビュー|るるぶ|まっぷる|icotto|食べログ百名店|table ?check|opentable)/i;
 const leafOf = (slug) => slug.split('--')[0];
 const regionOf = (slug) => slug.split('--')[1];
+
+/** 그 동네를 부르는 이름들. 가게 이름에 동네만 겹치는 것을 가려내는 데 쓴다 */
+const namesOf = (slug, meta) => [meta?.name_ja, meta?.name_ja?.replace(/[市区町村]$/, ''), ...slug.replace(/^jp-/, '').split('-').filter((w) => w.length >= 4)].filter(Boolean);
 
 async function loadEdition(week) {
   const dir = path.join(ROOT, '.cache', 'edition', LANG, week);
@@ -33,8 +36,11 @@ async function loadEdition(week) {
   return { dir, qs, regions: (await readJson(path.join(dir, '_regions.json')))?.regions || [], models: (await readJson(path.join(dir, '_models.json')))?.models || [], run: await readJson(path.join(dir, '_run.json')) };
 }
 
-/** 한 질문의 답들을 가게별 식권으로. place 는 그 동네를 부르는 일본어 이름들 */
-function ticketsOf(x, aiIndex, place = []) {
+/** 답에 이름만 나온 집: 값도 길도 메뉴도 따올 문장도 없다 */
+export const isBare = (t) => !(t.budget || t.access || t.hours || t.differ || t.closed || t.menu.length || t.labels.length || t.must.length || t.quotes.length);
+
+/** 한 질문의 답들을 가게별 식권으로. place 는 그 동네를 부르는 일본어 이름들, firmOf 는 AI 를 만든 회사 */
+function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
   const leaf = leafOf(x.question.slug), region = regionOf(x.question.slug);
   const names = [...new Set([...(x.entities || []), ...x.responses.flatMap((r) => r.entities)].map((e) => norm(e.name)))].filter((n) => n.length >= 2);
   const by = new Map();
@@ -45,7 +51,7 @@ function ticketsOf(x, aiIndex, place = []) {
     for (const e of named) {
       if (PORTAL.test(e.name)) continue;
       let t = by.get(e.id);
-      if (!t) by.set(e.id, (t = { eid: e.id, slug: e.slug, name: e.name, leaf, region, said: [] }));
+      if (!t) by.set(e.id, (t = { eid: e.id, slug: e.slug, name: e.name.replace(/(\S+)([（(])\1[）)]/g, '$1'), leaf, region, said: [] })); // 兎に角(兎に角) 처럼 겹쳐 적힌 이름은 한 번만
       if (t.said.some((s) => s.ai === ai)) continue; // 한 답에 같은 가게가 두 번 잡힌 경우
       // text 는 원문 대목, own 은 그 가운데 이 가게 몫, common 은 함께 적힌 가게 모두에게 걸리는 말, as 는 답에 적힌 이름
       const p = stories.get(e.id);
@@ -60,24 +66,52 @@ function ticketsOf(x, aiIndex, place = []) {
     t.n = t.ai.length;
     t.best = Math.min(...t.said.map((s) => s.rank ?? 99));
     t.tags = buttonsFor(leaf, t.name, t.said);
-    t.must = mustFor(all); // 가기 전에 알 것
+    t.must = mustFor(t.said.map((s) => s.own), t.name); // 가기 전에 알 것
+    if (t.must.length) t.word = Object.fromEntries(t.must.map((id) => [id, wordFor(id, t.said.map((s) => s.own))])); // 답에 적힌 그 낱말
     t.labels = labelsFor(all).filter((l) => !(l === 'yoyaku' && t.must.includes('booking')));
     // 풀리지 않은 「○○珈琲」「○○鮨」는 메뉴가 아니라 가게 이름일 때가 많아 뺀다
     t.menu = leaf === 'places-bathhouses' ? [] : menuOf(all, t.name, names).map((ja) => ({ ja, ko: menuKo(ja) })).filter((m) => m.ko || !/珈琲|コーヒー|鮨|寿司|すし|屋/.test(m.ja));
     t.budget = budgetOf(all);
+    if (leaf === 'places-dining' && t.budget && t.budget.hi < 500) t.budget = null; // 한 접시나 한 잔의 값이지 한 끼 값이 아니다
     t.access = accessOf(all, t.name);
     const hours = agreeHours(t.said.map((s) => hoursOf(s.own)));
     t.hours = hours.text; if (hours.differ) t.differ = hours.differ; // AI 마다 다르게 적었으면 하나를 고르지 않고 모두 보인다
     t.closed = t.said.map((s) => closedOf(s.own)).find(Boolean) || null;
     // 화면에 따올 문장. 답마다 하나까지, 같은 문장은 한 번만. 답 전체는 싣지 않고 GenRank.com 으로 보낸다
     t.quotes = [];
-    for (const s of [...t.said].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))) { const ja = s.own ? quoteOf(!s.shared ? s.text : s.lead ? clean(s.lead) : s.own, t.name, { phrase: !!s.shared && !!s.lead, as: s.as }) : null; if (ja && !t.quotes.some((q) => q.ja === ja.ja)) t.quotes.push({ ai: s.ai, ...ja }); }
+    const want = MUST.filter((m) => t.must.includes(m.id)).map((m) => m.re); // 가기 전에 알 것은 그 말이 든 문장을 따와 근거로 보인다
+    for (const s of [...t.said].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))) { const ja = s.own ? quoteOf(!s.shared ? s.text : s.lead ? clean(s.lead) : s.own, t.name, { phrase: !!s.shared && !!s.lead, as: s.as, want }) : null; if (ja && !t.quotes.some((q) => q.ja === ja.ja)) t.quotes.push({ ai: s.ai, ...ja }); }
     t.quotes = t.quotes.sort((a, b) => b.point - a.point).map(({ ai, ja }) => ({ ai, ja }));
     t.gloss = glossOf(t.quotes.slice(0, 1).map((q) => q.ja).join('\n'), 4);
     out.push(t);
   }
-  out.sort((a, b) => b.n - a.n || a.best - b.best || a.name.localeCompare(b.name, 'ja'));
+  // 내주는 차례: 문을 닫았다는 집과 이름만 나온 집은 뒤로. 나머지는 서로 다른 회사의 AI 가 많이 추천한 집부터(구글 것만 셋이라 AI 수만 세면 기운다), 추천한 AI 가 많은 집, 답에서 먼저 나온 집 순
+  const late = (t) => (t.must.includes('closed') ? 2 : isBare(t) ? 1 : 0), firms = (t) => new Set(t.ai.map(firmOf)).size;
+  out.sort((a, b) => late(a) - late(b) || firms(b) - firms(a) || b.n - a.n || a.best - b.best || a.name.localeCompare(b.name, 'ja'));
   return out;
+}
+
+/**
+ * 같은 현의 다른 동네를 물은 답이 같은 이름의 가게를 두고 문 앞 조건을 말했으면 옮겨 적는다.
+ * 하카타 쪽 식권에는 "남성 전용"이 없고 후쿠오카 쪽에만 있으면, 하카타에서 뽑은 사람은 모르고 가게 된다.
+ * 어느 동네를 물은 답의 어느 문장인지 kin 에 남겨 식권에 함께 보인다. 따올 문장이 없으면 옮기지 않는다.
+ */
+export function shareMust(all) {
+  const twins = new Map(), order = MUST.map((m) => m.id);
+  for (const t of all) { const k = `${t.leaf} ${t.region.split('-')[1]} ${norm(t.name)}`; twins.set(k, [...(twins.get(k) || []), t]); }
+  for (const list of twins.values()) {
+    const had = list.map((t) => t.must);
+    if (list.length > 1) list.forEach((t, i) => list.forEach((o, j) => { if (i !== j) for (const id of had[j]) {
+      if (t.must.includes(id)) continue;
+      const mine = SEX.includes(id) && t.must.find((m) => SEX.includes(m));
+      if (mine && mine !== 'men') continue; // "남성 전용"보다 "여성은 정해진 날만"이 더 자세하다. 나머지는 제 동네 답을 따른다
+      const q = o.quotes.find((x) => MUST[order.indexOf(id)].re.test(x.ja)); if (!q) continue;
+      t.must = [...t.must.filter((m) => m !== mine), id].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      t.word = { ...t.word, [id]: wordFor(id, [q.ja]) }; if (mine) delete t.word[mine];
+      t.kin = [...(t.kin || []), { id, region: o.region, ai: q.ai, ja: q.ja }];
+    } }));
+  }
+  return all;
 }
 
 /** 낱말이 든 문장만 80자 안으로 */
@@ -119,7 +153,7 @@ async function main() {
   const all = [];
   for (const x of cur.qs) {
     const leaf = leafOf(x.question.slug), region = regionOf(x.question.slug);
-    const meta = regionMeta.get(region), tickets = ticketsOf(x, aiIndex, [meta?.name_ja, meta?.name_ja?.replace(/[市区町村]$/, '')].filter(Boolean));
+    const meta = regionMeta.get(region), tickets = ticketsOf(x, aiIndex, namesOf(region, meta), (i) => ais[i].provider || ais[i].name);
     const was = before.get(x.question.slug);
     for (const t of tickets) {
       if (t.access?.station) t.access.ko = yomi.station(t.access.station, region); // 역 이름 읽기. 확실하지 않으면 null
@@ -144,6 +178,9 @@ async function main() {
       gone: was ? [...was].filter((id) => !tickets.some((t) => t.eid === id)).length : null,
     };
   }
+
+  shareMust(all);
+  for (const t of all) if (t.must.includes('booking')) t.labels = t.labels.filter((l) => l !== 'yoyaku');
 
   // 버튼별 가게 수: 동네, 전국
   const nation = {};

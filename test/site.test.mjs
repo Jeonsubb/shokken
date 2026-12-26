@@ -48,9 +48,19 @@ test('답은 AI마다 한 문장, 90자 안으로만 따온다', () => {
   for (const html of pages.values()) for (const m of html.matchAll(/<blockquote[^>]*>([\s\S]*?)<\/blockquote>/g)) { n++; assert.ok(m[1].replace(/<[^>]+>/g, '').trim().length <= 93, m[1]); }
   assert.ok(n > 100);
 });
-test('자바스크립트가 없어도 자판기 버튼과 식권이 첫 HTML 에 있다', () => {
-  const html = pages.get('r/jp-fukuoka-hakata/index.html');
-  assert.ok((html.match(/class="ticket/g) || []).length > 60); assert.match(html, /미즈타키/); assert.match(html, /水炊き/);
+test('질문 하나에 쪽 하나: 자바스크립트가 없어도 그 질문의 식권이 모두 첫 HTML 에 있다', async () => {
+  const data = path.join(ROOT, process.env.FULL ? 'data/ja' : 'data/sample/ja'), SUB = { 'places-dining': '', 'places-cafes': 'cafe/', 'places-bathhouses': 'bath/' };
+  const ed = JSON.parse(await readFile(path.join(data, 'edition.json'), 'utf8')); let n = 0;
+  for (const f of await readdir(path.join(data, 'r'))) {
+    const R = JSON.parse(await readFile(path.join(data, 'r', f), 'utf8'));
+    for (const leaf of Object.keys(R.questions)) {
+      const at = `r/${R.slug}/${SUB[leaf]}index.html`, html = pages.get(at); n++; assert.ok(html, at);
+      assert.equal((html.match(/<li class="ticket"/g) || []).length, R.count[leaf], at);
+      assert.ok(html.includes(`https://www.genrank.com/ko-kr/q/${R.questions[leaf].slug}"`), `${at} 에 그 질문의 원문 링크`);
+    }
+  }
+  assert.equal(n, ed.counts.questions);
+  const hakata = pages.get('r/jp-fukuoka-hakata/index.html'); assert.match(hakata, /미즈타키/); assert.match(hakata, /水炊き/);
 });
 test('구조화 자료가 올바른 JSON 이다', () => {
   for (const [f, html] of pages) for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.ok(JSON.parse(m[1])['@context'], f);
