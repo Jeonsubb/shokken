@@ -7,6 +7,7 @@ import { BUTTONS, buttonsFor, PANELS } from '../src/dict/buttons.mjs';
 import { brandOf } from '../src/dict/brands.mjs';
 import { DISHES, dishesOf } from '../src/dict/dishes.mjs';
 import { kindOf } from '../src/dict/notshop.mjs';
+import { SPOTS } from '../src/dict/spots.mjs';
 import { SCENES, AVOID, PEOPLE } from '../src/dict/phrases.mjs';
 import { makeYomi } from '../src/lib/yomi.mjs';
 import { rubyOf, align, romajiToHira } from '../src/lib/ruby.mjs';
@@ -138,4 +139,16 @@ test('읽기: 앞말이나 땅 이름에 붙는 한 글자는 띄우지 않는�
   assert.equal(read('清水港 みなみ', 'jp-shizuoka'), '시미즈코 미나미'); // 교토의 清水는 기요미즈
   assert.equal(read('山形屋食堂', 'jp-kagoshima'), '야마카타야 쇼쿠도');
   assert.equal(read('中村藤𠮷 四条店').startsWith('나카무라 토키치'), true);
+});
+
+test('따로 묻지 않는 이름난 곳: 좌표가 있고, 동네 이름이나 서로의 이름과 겹치지 않는다', async () => {
+  const at = JSON.parse(await readFile(new URL('../data/geo/spots.json', import.meta.url), 'utf8')), regions = JSON.parse(await readFile(new URL('../data/geo/regions.json', import.meta.url), 'utf8'));
+  const names = SPOTS.flatMap(([ko, ja, , ...also]) => [ko, ...also]).map((n) => n.replace(/\s/g, '').toLowerCase());
+  assert.equal(new Set(names).size, names.length);
+  for (const [ko, , pref] of SPOTS) {
+    assert.ok(at[ko], ko); assert.ok(at[ko].lat > 24 && at[ko].lat < 46 && at[ko].lon > 122 && at[ko].lon < 146, ko);
+    // 같은 현의 동네가 하나라도 있으면 200km 안에 있어야 한다. 이름만 같은 다른 곳이 잡히면 걸린다
+    const near = Object.entries(regions).filter(([slug]) => slug.split('-')[1] === pref).map(([, r]) => Math.hypot((r.lat - at[ko].lat) * 111, (r.lon - at[ko].lon) * 91)); if (near.length) assert.ok(Math.min(...near) < 200, ko);
+  }
+  assert.match(await readFile(new URL('../README.md', import.meta.url), 'utf8'), new RegExp(`따로 묻지 않는 곳 ${SPOTS.length}군데`));
 });

@@ -5,6 +5,7 @@ import { readFile, writeFile, mkdir, rm, copyFile, cp } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ALSO, BUTTON, BUTTONS, PANELS, WHAT, shopNoun, wordsOf } from './dict/buttons.mjs';
+import { SPOTS } from './dict/spots.mjs';
 import { DISHES } from './dict/dishes.mjs';
 import { SILENT, SPOKEN, MUST, sayOf } from './dict/labels.mjs';
 import { SCENES, PEOPLE, AVOID } from './dict/phrases.mjs';
@@ -35,7 +36,14 @@ const ed = await readJson(`${FROM}/edition.json`);
 if (!ed) throw new Error(`${FROM}/edition.json 이 없습니다. node src/digest.mjs 를 먼저 돌리세요.`);
 const regions = await readJson(`${FROM}/regions.json`);
 const facts = await readJson(`${FROM}/facts.json`);
-const geo = await readJson('data/geo/regions.json', {});
+const geo = await readJson('data/geo/regions.json', {}), spotGeo = await readJson('data/geo/spots.json', {});
+/** 두 점 사이의 직선거리(km) */
+const kmOf = (a, b) => { const r = Math.PI / 180, s = Math.sin((b.lat - a.lat) * r / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin((b.lon - a.lon) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(s)); };
+// 따로 묻지 않는 이름난 곳마다 가까운 동네. 둘째는 첫째와 거리가 비슷할 때만, 80km 가 넘으면 이어 주지 않는다
+const nearSpots = SPOTS.filter(([ko]) => spotGeo[ko]).map(([ko, ja, , ...also]) => {
+  const by = regions.map((r, i) => (geo[r.slug] ? [i, kmOf(spotGeo[ko], geo[r.slug])] : null)).filter(Boolean).sort((a, b) => a[1] - b[1]);
+  return [ko, [ko, ja, ...also], by.slice(0, 2).filter(([, d], n) => d <= 80 && (!n || d <= by[0][1] * 1.6 + 0.5)).map(([i, d]) => [i, d < 10 ? Number(d.toFixed(1)) : Math.round(d)])];
+}).filter((x) => x[2].length);
 const coast = await readJson('data/geo/coast.json', { rings: [] });
 const fx = await readJson('data/fx.json', { rate: 9, date: '' });
 const holidays = await readJson('data/holidays.json', { days: {}, ko: {} });
@@ -238,11 +246,11 @@ const originRows = (max) => origins.slice(0, max).map((o) => `<li><a href="${BAS
   const total = (b) => inJapan(b.leaf, b.id), groups = kinds.map(([ko, paper]) => [ko, paper, BUTTONS.filter((b) => b.re && kindOf(b) === paper && total(b)).sort((a, b) => total(b) - total(a)), dishes.filter((x) => kindOf(x.d) === paper).sort((a, b) => b.list.length - a.list.length)]).filter((g) => g[2].length + g[3].length);
   const title = `일본 음식 이름 ${foods.length}가지로 맛집 찾기 | 식권 자판기`;
   const desc = `도미밥, 규카츠, 명란, 수프 카레처럼 먹고 싶은 음식 이름으로 찾아요. 일본어로 물은 AI의 답에 그 음식이 나온 식당, 카페, 사우나를 모았어요. 출처 GenRank.com, ${edText}`;
-  const body = `<section class="sec sec-first"><h1>무엇이 드시고 싶으세요?</h1><p>AI가 일본어로 가게를 소개한 글에서 음식 이름 ${foods.length}가지와 목욕 시설 이름 ${dishes.length - foods.length}가지를 찾아 모았어요. 숫자는 그 말이 나온 식권의 수예요.</p></section>
+  const body = `<section class="sec sec-first"><h1>무엇을 드시고 싶으세요?</h1><p>AI가 일본어로 가게를 소개한 글에서 음식 이름 ${foods.length}가지와 목욕 시설 이름 ${dishes.length - foods.length}가지를 찾아 모았어요. 숫자는 그 말이 나온 식권의 수예요.</p></section>
 ${origins.length ? `<section class="sec"><h2>한 고장에 몰린 음식</h2><p>묻는 말에는 음식 이름이 없어요. 그런데도 답에 나온 음식은 제 고장을 찾아가 있었어요.</p><ul class="rows rows-2">${originRows(16)}</ul>${from(DINING, 'places-cafes')}</section>` : ''}
 ${groups.map(([ko, paper, bs, ds]) => `<section class="sec"><h2 class="kind"><i class="paper-${paper}"></i>${ko}</h2><p class="hit-chips">${bs.map((b) => chip(b.id, b.ko, total(b))).join('')}</p>${ds.length ? `<p class="hit-chips">${ds.map((x) => chip(x.d.id, x.d.ko, x.list.length)).join('')}</p>` : ''}</section>`).join('\n')}`;
   await put('d', page({ title, desc, url: url('/d/'), image: og('d'), c }, body), 0.7);
-  ogJobs.push({ out: 'd', kind: 'home', title: '무엇이\n드시고 싶으세요?', sub: `일본어 답에 나온 음식 이름 ${foods.length}가지`, keys: ['taimeshi', 'gyukatsu', 'mentaiko', 'soup-curry', 'turkey-rice', 'kurobuta', 'purin', 'omurice'].filter((id) => dishShops.get(id).length).map((id) => [BUTTON[id].ko, BUTTON[id].ja, BUTTON[id].paper]) });
+  ogJobs.push({ out: 'd', kind: 'home', title: '무엇을\n드시고 싶으세요?', sub: `일본어 답에 나온 음식 이름 ${foods.length}가지`, keys: ['taimeshi', 'gyukatsu', 'mentaiko', 'soup-curry', 'turkey-rice', 'kurobuta', 'purin', 'omurice'].filter((id) => dishShops.get(id).length).map((id) => [BUTTON[id].ko, BUTTON[id].ja, BUTTON[id].paper]) });
 }
 
 // ── 동네 목록 ──
@@ -383,7 +391,7 @@ await writeFile(path.join(OUT, 'style.css'), css);
 // 점원에게 보여 줄 말은 인터넷이 끊겨도 떠야 해서 app.js 안에 넣는다
 const appJs = await readFile(path.join(ROOT, 'src/ui/app.js'), 'utf8');
 if (!appJs.includes('/*WORDS*/null')) throw new Error('app.js 에 /*WORDS*/null 자리가 없습니다.');
-await writeFile(path.join(OUT, 'app.js'), appJs.replace('/*WORDS*/null', JSON.stringify({ scenes: SCENES, people: PEOPLE, avoid: AVOID, panel: Object.fromEntries(BUTTONS.map((b) => [b.id, [SUB[b.leaf], b.ko, b.ja, unit(b.leaf), b.paper, ...(b.re ? [`${b.ko} ${b.ja} ${ALSO[b.id] || ''}`, inJapan(b.leaf, b.id)] : [])]]).concat(dishes.map(({ d, list }) => [d.id, [SUB[d.leaf], d.ko, d.ja, unit(d.leaf), d.paper, `${d.ko.replace(/ /g, '')} ${d.ja} ${d.also}`, list.length]]))), same: SAME, parts: PARTS, known: K.names.map((k) => [k.ko, k.ja, k.answers]), dining: K.answers, stale: `GenRank.com에서 새 자료를 받지 못해 ${edText} 자료를 그대로 보여 드려요.` })));
+await writeFile(path.join(OUT, 'app.js'), appJs.replace('/*WORDS*/null', JSON.stringify({ scenes: SCENES, people: PEOPLE, avoid: AVOID, panel: Object.fromEntries(BUTTONS.map((b) => [b.id, [SUB[b.leaf], b.ko, b.ja, unit(b.leaf), b.paper, ...(b.re ? [`${b.ko} ${b.ja} ${ALSO[b.id] || ''}`, inJapan(b.leaf, b.id)] : [])]]).concat(dishes.map(({ d, list }) => [d.id, [SUB[d.leaf], d.ko, d.ja, unit(d.leaf), d.paper, `${d.ko.replace(/ /g, '')} ${d.ja} ${d.also}`, list.length]]))), same: SAME, parts: PARTS, known: K.names.map((k) => [k.ko, k.ja, k.answers]), spots: nearSpots, dining: K.answers, stale: `GenRank.com에서 새 자료를 받지 못해 ${edText} 자료를 그대로 보여 드려요.` })));
 await writeFile(path.join(OUT, 'sw.js'), (await readFile(path.join(ROOT, 'src/ui/sw.js'), 'utf8')).replaceAll('__V__', v).replaceAll('__BASE__', BASE));
 await writeFile(path.join(OUT, 'manifest.webmanifest'), JSON.stringify({ name: '식권 자판기', short_name: '식권', description: '일본어로 물어 찾은 일본 맛집을 식권으로', start_url: `${BASE}/`, scope: `${BASE}/`, display: 'standalone', background_color: '#ffffff', theme_color: '#ffffff', lang: 'ko', icons: [{ src: `${BASE}/icon-192.png`, sizes: '192x192', type: 'image/png' }, { src: `${BASE}/icon-512.png`, sizes: '512x512', type: 'image/png' }, { src: `${BASE}/icon.svg`, sizes: 'any', type: 'image/svg+xml' }] }));
 await writeFile(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${url('/sitemap.xml')}\n`);

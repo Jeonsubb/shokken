@@ -13,7 +13,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const wide = () => matchMedia('(min-width: 900px)').matches;
-  const josa = (w, a, b) => { const c = String(w).slice(-1).charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 && c % 28 ? a : b; };
+  const josa = (w, a, b) => { const c = String(w).replace(/\)$/, '').slice(-1).charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 && c % 28 ? a : b; };
 
   let toastTimer;
   function toast(msg) {
@@ -374,6 +374,20 @@
       }
       return '';
     }
+    /** GenRank.com이 따로 묻지 않는 이름난 곳. '벳푸온천'처럼 덧붙인 말은 rest 에 남긴다 */
+    function spotOf(q) {
+      const hit = WORDS.spots.flatMap((s) => s[1].map((n) => [s, tidy(n), n])).filter(([, n]) => q.startsWith(n)).sort((a, b) => b[1].length - a[1].length)[0]; if (!hit) return null;
+      const rest = q.slice(hit[1].length); return !rest || KIND.some(([re]) => re.test(rest)) || foods(rest).some((x) => x[2] < 2) ? { ko: /[가-힣]/.test(hit[2]) && hit[1].slice(0, 2) !== tidy(hit[0][0]).slice(0, 2) ? `${hit[2]}(${hit[0][0]})` : hit[0][0], near: hit[0][2].map(([i, km]) => ({ p: places.find((x) => x.i === i), km })).filter((x) => x.p), rest } : null;
+    }
+    /** 그곳에서 가장 가까운 동네의 자판기들 */
+    async function nearby({ ko, near, rest }) {
+      try { where ||= await load('/data/where.json', null, ''); } catch { where = null; }
+      const only = KIND.find(([re]) => re.test(rest)), [a, b] = near, km = (x) => `직선으로 ${x.km}km`;
+      const say = `<p data-stay>${esc(ko)}${josa(ko, '은', '는')} GenRank.com이 따로 묻지 않는 곳이에요. ${a.km > 30 ? `가장 가까운 ${esc(a.p.ko)}도 ${km(a)} 떨어져 있어요.` : `${esc(a.p.ko)}${josa(a.p.ko, '이', '가')} 가장 가까워요(${km(a)}).`}</p>`;
+      if (rest && !only) { const both = await together([tidy(a.p.ko), rest]); if (both) return say + both; }
+      const list = near.flatMap(({ p }) => KIND.filter((k) => !only || k === only).flatMap((k) => { const n = where?.[`@${k[1]}`]?.find((x) => x[0] === p.i); return n ? [{ ko: `${p.ko} ${k[2]} ${n[1]}${k[3]}`, href: `${base}/r/${p.slug}/${n[2] === 1 ? '' : `${n[2]}/`}` }] : []; }));
+      return say + (list.length ? group('가까운 자판기', chips(list)) : chips(near.map((x) => x.p)));
+    }
     async function shops(q, state) {
       const two = [...q].slice(0, 2).join(''), n = partOf(two);
       if (!parts.has(n)) parts.set(n, await load(`/data/find/${n}.json`, state, '가게 이름을'));
@@ -384,36 +398,37 @@
       const q = tidy(raw), mine = ++turn;
       hits.hidden = !q; rest.forEach((x) => { x.hidden = !!q; }); if (!q) { hits.innerHTML = ''; return; }
       const words = raw.split(/\s+/).map(tidy).filter(Boolean);
-      if (words.length === 1 && !foods(q).some((x) => x[2] === 0)) { // '교토카페', '오사카규카츠'처럼 동네와 음식을 붙여 친 말
+      const spot = places.some((p) => p.hay.includes(q)) ? null : spotOf(q), near = spot ? await nearby(spot) : ''; if (mine !== turn) return;
+      if (!spot && words.length === 1 && !foods(q).some((x) => x[2] === 0)) { // '교토카페', '오사카규카츠'처럼 동네와 음식을 붙여 친 말
         const p = places.filter((x) => q.startsWith(x.hay[0]) && q.length > x.hay[0].length).sort((a, b) => b.hay[0].length - a.hay[0].length)[0], more = p && q.slice(p.hay[0].length); // '도쿄역라멘'은 도쿄가 아니라 도쿄역
         if (p && (KIND.some(([re]) => re.test(more)) || foods(more).some((x) => x[2] < 2))) return find(`${p.ko} ${more}`);
       }
       // 동네: 이름이 딱 맞는 것, 그 말로 시작하는 것, 현 이름까지 들어 있는 것 순. "오사카 난바"처럼 띄어 친 말은 모두 들어 있어야 한다
       const rank = (p) => (p.hay.includes(q) ? 0 : p.hay.some((h) => h.startsWith(q)) ? 1 : 2);
-      const at = places.filter((p) => p.hay.join(' ').includes(q) || words.every((w) => p.hay.some((h) => h.includes(w)))).sort((a, b) => rank(a) - rank(b)).slice(0, 24);
-      const dishes = foods(q).slice(0, 10).map(([id, p]) => ({ ko: `${p[1]} ${num(p[6])}${p[3]}`, href: `${base}/d/${id}/` }));
-      if (words.length > 1 && !at.length) { // "후쿠오카 모츠나베"처럼 동네와 음식을 함께 친 말
+      const known = q.length > 1 ? WORDS.known.find(([ko, ja]) => tidy(ko).includes(q) || tidy(ja).includes(q)) : null, never = known && known[2] === 0 && known.slice(0, 2).some((x) => tidy(x) === q);
+      const at = spot ? [] : places.filter((p) => p.hay.join(' ').includes(q) || words.every((w) => p.hay.some((h) => h.includes(w)))).sort((a, b) => rank(a) - rank(b)).slice(0, 24);
+      const dishes = (spot ? [] : foods(q).filter((x) => !never || x[2] < 2)).slice(0, 10).map(([id, p]) => ({ ko: `${p[1]} ${num(p[6])}${p[3]}`, href: `${base}/d/${id}/` }));
+      if (!spot && words.length > 1 && !at.length) { // "후쿠오카 모츠나베"처럼 동네와 음식을 함께 친 말
         const both = await together(words); if (mine !== turn) return;
         if (both) { const own = foods(q).filter((x) => x[2] === 0).map(([id, p]) => ({ ko: `${p[1]} ${num(p[6])}${p[3]}`, href: `${base}/d/${id}/` })); hits.innerHTML = group('음식', chips(own)) + both; return; } // '하카타 라멘'은 그 자체로 음식 이름이기도 하다
       }
       const kind = KIND.find(([re]) => re.test(q)); let most = ''; // '맛집', '카페'만 친 말에는 그 집이 많이 나온 동네부터
       if (kind) { try { where ||= await load('/data/where.json', null, ''); } catch { where = null; } if (mine !== turn) return; if (where) most = group(`${kind[2]}${josa(kind[2], '이', '가')} 많이 나온 동네`, chips(where[`@${kind[1]}`].map(([i, n, sub]) => { const p = places.find((x) => x.i === i); return { ko: `${p.ko} ${n}${kind[3]}`, n, href: `${base}/r/${p.slug}/${sub === 1 ? '' : `${sub}/`}` }; }).sort((a, b) => b.n - a.n).slice(0, 10))); }
-      const known = q.length > 1 ? WORDS.known.find(([ko, ja]) => tidy(ko).includes(q) || tidy(ja).includes(q)) : null;
-      const top = most + group('동네', chips(at)) + group('음식', chips(dishes)) + (known ? `<p class="fine">${esc(known[0])}${josa(known[0], '은', '는')} 일본어로 물은 식당 답 ${num(WORDS.dining)}편 중 ${known[2]}편에 나와요. <a href="${base}/facts/#known">다른 이름도 보기</a></p>` : '');
+      const top = near + most + group('동네', chips(at)) + group('음식', chips(dishes)) + (known ? `<p class="${never ? '' : 'fine'}"${never ? ' data-stay' : ''}>${esc(known[0])}${josa(known[0], '은', '는')} 일본어로 물은 식당 답 ${num(WORDS.dining)}편 ${known[2] ? `중 ${known[2]}편에 나와요` : '어디에도 나오지 않았어요'}. <a href="${base}/facts/#known">다른 이름도 보기</a></p>` : '');
       hits.innerHTML = `${top}<p class="notice" data-shop-state hidden></p><div data-shops></div>`;
       if ([...q].length < 2) { if (!top) $('[data-shops]', hits).innerHTML = '<p>두 글자부터 가게 이름도 찾아요.</p>'; return; }
       let found; const state = $('[data-shop-state]', hits);
       try { found = demo === 'empty' ? [] : await shops(q, state); } catch { if (mine === turn) $('[data-retry]', state)?.addEventListener('click', () => find()); return; }
       if (mine !== turn) return; // 그사이 글자를 더 쳤다
-      if (!found.length && !at.length && !dishes.length && !most) { // '우동 맛집'처럼 덧붙인 말은 떼고 한 번 더 찾는다
+      if (!found.length && !at.length && !dishes.length && !most && !near) { // '우동 맛집'처럼 덧붙인 말은 떼고 한 번 더 찾는다
         const bare = raw.replace(/\s*(맛집|추천|가게|전문점|밥집)$/, ''); if (bare && bare !== raw) return find(bare);
       }
       const shown = found.sort((a, b) => b[4] - a[4]).slice(0, 40);
       $('[data-shops]', hits).innerHTML = shown.length ? group(`가게 ${found.length > 40 ? '40곳만 먼저' : `${found.length}곳`}`, `<ul class="rows">${shown.map(([id, name, i, tag, own, ko]) => { const [sub, kind] = WORDS.panel[tag], t = towns[i]; return `<li><a href="${base}${own ? `/shop/${id}/` : `/r/${t.s}/${sub}#${tag}/${id}`}"><b>${done(ko) ? esc(ko) : `<span lang="ja">${esc(name)}</span>`}</b>${done(ko) ? ` <span lang="ja">${esc(name)}</span>` : ''}<span>${esc(t.ko)}, ${esc(kind)}</span></a></li>`; }).join('')}</ul>`)
-        : at.length || dishes.length || most ? '' : `<p>‘${esc(raw)}’에 맞는 동네, 음식, 가게가 없어요. 한국에서 유명한 집도 일본어 답에는 안 나올 때가 많아요. 일본어 이름으로도 찾아보세요.</p>`;
+        : at.length || dishes.length || most || near || known ? '' : `<p>‘${esc(raw)}’에 맞는 동네, 음식, 가게가 없어요. 한국에서 유명한 집도 일본어 답에는 안 나올 때가 많아요. 일본어 이름으로도 찾아보세요.</p>`;
     }
     box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(() => find(), 180); });
-    form.addEventListener('submit', async (e) => { e.preventDefault(); clearTimeout(timer); await find(); const first = $('.hit-chips a, .rows a', hits); if (first && box.value.trim()) location.href = first.href; else box.focus(); });
+    form.addEventListener('submit', async (e) => { e.preventDefault(); clearTimeout(timer); await find(); if ($('[data-stay]', hits)) return box.blur(); const first = $('.hit-chips a, .rows a', hits); if (first && box.value.trim()) location.href = first.href; else box.focus(); });
     const asked = new URLSearchParams(location.search).get('q'); if (asked) { box.value = asked; find(); }
   }
 

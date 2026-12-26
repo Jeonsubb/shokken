@@ -1,10 +1,12 @@
 // 동네 가운데 좌표를 GeoNames(https://www.geonames.org, CC BY 4.0)의 일본 파일에서 찾아 data/geo/regions.json 에 둔다.
 // "가까운 동네" 찾기와 지도의 점에만 쓴다. 파일은 한 번 내려받아 .cache/geonames 에 두고 다시 쓴다.
+// 따로 묻지 않는 이름난 곳(src/dict/spots.mjs)의 좌표도 같은 파일에서 찾아 data/geo/spots.json 에 둔다.
 //   node src/geo.mjs      (동네가 늘었을 때만 돌린다. unzip 이 있어야 한다)
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { SPOTS, SPOT_IDS } from './dict/spots.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const KEEP = path.join(ROOT, '.cache', 'geonames'), OUT = path.join(ROOT, 'data', 'geo', 'regions.json');
@@ -44,3 +46,14 @@ const dest = process.env.GEO_OUT || OUT;
 await mkdir(path.dirname(dest), { recursive: true });
 await writeFile(dest, `{\n${Object.entries(out).sort().map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
 console.log(`좌표 ${Object.keys(out).length}/${regions.length}${missing.length ? `, 못 찾음: ${missing.join(', ')}` : ''}`);
+
+// 이름난 곳: 역, 시와 마을, 온천과 섬 순으로 찾는다
+const ORDER = [...STATION, 'PPLA2', 'PPLA3', 'PPL', 'PPLX', 'PPLL', 'HTSP', 'SPNG', 'ISL', 'ADM2', 'ADM3', 'AREA'];
+const spots = {}, lost = [];
+for (const [ko, ja, pref, ...also] of SPOTS) {
+  const names = [ja, ...also.filter((x) => /[\u3040-\u9fff]/.test(x))].flatMap((n) => [`${n}駅`, n, `${n}市`, `${n}町`, `${n}村`]);
+  const p = SPOT_IDS[ko] ? places.get(String(SPOT_IDS[ko])) : names.flatMap((n) => byName.get(n) || []).filter((x) => x.pref === prefCode.get(pref) && ORDER.includes(x.kind)).sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind))[0];
+  if (p) spots[ko] = { lat: Number(p.lat.toFixed(4)), lon: Number(p.lon.toFixed(4)), geoname: Number(p.id) }; else lost.push(`${ko} ${ja}`);
+}
+if (!process.env.GEO_OUT) await writeFile(path.join(ROOT, 'data', 'geo', 'spots.json'), `{\n${Object.entries(spots).map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
+console.log(`이름난 곳 ${Object.keys(spots).length}/${SPOTS.length}${lost.length ? `, 못 찾음: ${lost.join(', ')}` : ''}`);
