@@ -227,3 +227,11 @@ test('두 가게를 한 제목에 묶은 줄보다 제 이름으로 시작한 �
   const { lines, at } = locate(text, [{ id: 'a', name: 'カフェ 山猫', rank: 1 }, { id: 'b', name: '喫茶みどり', rank: 2 }]);
   assert.match(lines[at.get('b').line], /テラス/);
 });
+test('한 글자 이름은 따로 떼어 적힌 곳에서만, 지점을 묶어 적은 줄은 그 지점마다 제 줄로 본다', () => {
+  const text = ['- **蕎麦なら「玄」**：予約制の手打ちそば。', '- **面白い庭のある茶屋**：玄関の前に席があります。', '* **月の湯 川端店 / 松原店 / 丘上店**', '  * 特徴: 炭酸泉と露天風呂。'].join('\n');
+  const { at } = locate(text, [{ id: 'g', name: '玄', rank: 1 }, { id: 'w', name: '白', rank: 2 }, { id: 'k', name: '月の湯 川端店', rank: 3 }, { id: 'm', name: '月の湯 松原店', rank: 4 }]);
+  assert.equal(at.get('g').line, 0); assert.equal(at.has('w'), false); assert.equal(at.get('m').line, 2);
+});
+test('"○○は平日13:00〜"처럼 이름 뒤에 바로 이어지는 여는 때도 읽는다', () => {
+  assert.equal(hoursOf('月の庭は平日13:00〜23:00／土日祝10:00〜23:00。'), '평일 13:00~23:00, 토일·공휴일 10:00~23:00');
+});

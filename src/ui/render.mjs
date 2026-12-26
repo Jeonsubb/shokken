@@ -115,7 +115,7 @@ ${top(t, c)}
 <p class="tk-brief" aria-hidden="true">${esc(brief)}</p>
 <p class="tk-ai"><b>AI ${t.n}곳이 추천</b> ${esc(ais)}${sameFirm(t, c)}</p>
 ${t.again && c.lastDay ? `<p class="tk-again">${c.lastDay} 측정의 답에도 나온 집이에요</p>` : ''}
-${rows ? `<dl class="tk-rows">${rows}</dl>` : ''}${bare ? '<p class="tk-bare">답에 이름만 나온 집이에요. 지도에서 사진과 후기를 먼저 보세요.</p>' : ''}
+${rows ? `<dl class="tk-rows">${rows}</dl>` : ''}${bare ? `<p class="tk-bare">${t.lost ? '답에서 이 집 이야기를 찾아내지 못했어요. GenRank.com에서 답을 먼저 보세요.' : '답에 이름만 나온 집이에요. 지도에서 사진과 후기를 먼저 보세요.'}</p>` : ''}
 ${quotes}${gloss}
 <p class="tk-foot"><a href="${esc(mapUrl(t.name, region))}" rel="noopener">지도에서 찾기</a> <a href="${esc(grEntity(t.slug))}" rel="noopener">GenRank.com에서 보기</a> <span>${esc(c.weekText)}</span></p>
 </div>

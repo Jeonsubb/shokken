@@ -36,6 +36,8 @@ export function kanaToHangul(text) {
   }
   return out;
 }
+/** 한자 이름 ja 를 읽는 법 yo 대로. 堂の浦(どうのうら)의 う 는 긴소리가 아니라 浦 의 첫소리라 살려 적는다 */
+export const sayName = (ja, yo) => kanaToHangul(/[のノ][\u4e00-\u9fff]/.test(ja) && yo.split('の').length === 2 ? yo.replace('のう', 'の|う') : yo).replace('|', '');
 /** 외래어로 볼 만한 표시(긴소리, 작은 모음, ッ으로 닫힌 끝소리)가 있는가. アスナル 같은 일본말 이름은 소리대로 둔다 */
 export const isLoan = (w) => /[ァィゥェォヴー]|デュ|(?:ッ[クグトドプジ]|ッシュ|ックス|ン[クグトドプ]|ル[クトドスズ])$/.test(w);
 const FINAL = { ㄱ: 1, ㄴ: 4, ㄹ: 8, ㅁ: 16, ㅂ: 17, ㅇ: 21 };

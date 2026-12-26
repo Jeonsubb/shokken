@@ -6,7 +6,7 @@ import { STATIONS, STATIONS_AT } from '../dict/stations.mjs';
 import { PREF } from '../dict/pref.mjs';
 import { WHOLE, PARTS } from '../dict/yomi-loan.mjs';
 import { SHOPS, MORE, HERE, ALONE } from '../dict/yomi-shop.mjs';
-import { kanaToHangul, isLoan, loanToHangul } from './kana.mjs';
+import { kanaToHangul, sayName, isLoan, loanToHangul } from './kana.mjs';
 
 const KANJI = /[\u4e00-\u9fff々〆]/, HIRA = /[ぁ-ゖ]/, KATA = /[ァ-ヺー]/, OTHER = /[A-Za-z0-9À-ɏ&'’.+%#@!?]/;
 const kindOf = (c) => (KANJI.test(c) ? 'k' : HIRA.test(c) ? 'h' : KATA.test(c) ? 'K' : OTHER.test(c) ? 'o' : 's');
@@ -134,7 +134,7 @@ export function makeYomi(regions = [], read = null) {
       while (with_(ps[a - 1])) a--; while (with_(ps[b + 1])) b++;
       const ja = ps.slice(a, b + 1).map((p) => p.ja).join(''), got = look(ja, name);
       const shop = got && /店$/.test(ja) && /てん$/.test(got.yo); // 万世橋店 은 "만세이바시점"
-      if (got) ps.splice(a, b - a + 1, { ja, ko: shop ? `${kanaToHangul(got.yo.slice(0, -2))}점` : kanaToHangul(got.yo), t: 'read', branch: shop, guess: !got.sure });
+      if (got) ps.splice(a, b - a + 1, { ja, ko: shop ? `${sayName(ja, got.yo.slice(0, -2))}점` : sayName(ja, got.yo), t: 'read', branch: shop, guess: !got.sure });
       i = got ? a : b;
     }
   }

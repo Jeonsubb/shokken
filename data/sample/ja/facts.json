@@ -1,14 +1,14 @@
 {
  "silent": {
   "places-dining": {
-   "mentions": 5781,
+   "mentions": 5792,
    "terms": {
     "yosan": {
      "n": 1097,
      "ex": []
     },
     "toho": {
-     "n": 1001,
+     "n": 1003,
      "ex": []
     },
     "eigyo": {
@@ -38,14 +38,14 @@
    }
   },
   "places-cafes": {
-   "mentions": 5113,
+   "mentions": 5115,
    "terms": {
     "yosan": {
      "n": 683,
      "ex": []
     },
     "toho": {
-     "n": 1098,
+     "n": 1099,
      "ex": []
     },
     "eigyo": {
@@ -75,7 +75,7 @@
    }
   },
   "places-bathhouses": {
-   "mentions": 1876,
+   "mentions": 1881,
    "terms": {
     "yosan": {
      "n": 283,
@@ -127,7 +127,7 @@
    "guest": 0,
    "member": 0,
    "age": 2,
-   "booking": 68,
+   "booking": 69,
    "cash": 7,
    "nocash": 3,
    "swimsuit": 0,
@@ -267,11 +267,11 @@
     ],
     [
      "french",
-     534
+     535
     ],
     [
      "washoku",
-     488
+     490
     ],
     [
      "izakaya",
@@ -279,23 +279,23 @@
     ],
     [
      "teishoku",
-     428
-    ],
-    [
-     "sonota",
-     425
+     429
     ],
     [
      "steak",
-     418
+     419
+    ],
+    [
+     "sonota",
+     417
+    ],
+    [
+     "kaisen",
+     376
     ],
     [
      "yoshoku",
      376
-    ],
-    [
-     "kaisen",
-     373
     ],
     [
      "cafe",
@@ -303,11 +303,11 @@
     ],
     [
      "ramen",
-     252
+     253
     ],
     [
      "sushi",
-     248
+     249
     ],
     [
      "yakiniku",
@@ -315,7 +315,7 @@
     ],
     [
      "hotel",
-     231
+     233
     ],
     [
      "chuka",
@@ -343,15 +343,15 @@
     ],
     [
      "tempura",
-     100
+     101
     ],
     [
      "unagi",
-     99
+     100
     ],
     [
      "soba",
-     98
+     99
     ],
     [
      "nabe",
@@ -416,15 +416,15 @@
    "buttons": [
     [
      "parfait",
-     1403
+     1402
     ],
     [
      "cafemeshi",
-     776
+     817
     ],
     [
      "sonota-c",
-     619
+     607
     ],
     [
      "coffee",
@@ -436,7 +436,7 @@
     ],
     [
      "terrace",
-     429
+     428
     ],
     [
      "bakery",
@@ -485,7 +485,7 @@
    "buttons": [
     [
      "sauna",
-     762
+     766
     ],
     [
      "onsen",
@@ -493,11 +493,11 @@
     ],
     [
      "super",
-     249
+     250
     ],
     [
      "kashikiri",
-     176
+     177
     ],
     [
      "roten",
@@ -513,11 +513,11 @@
     ],
     [
      "higaeri",
-     80
+     82
     ],
     [
      "sonota-b",
-     36
+     32
     ]
    ]
   }
@@ -542,7 +542,7 @@
    ],
    [
     "sashimi",
-    88
+    90
    ],
    [
     "omurice",
@@ -609,16 +609,16 @@
     22
    ],
    [
+    "juwari",
+    22
+   ],
+   [
     "roast-beef",
     22
    ],
    [
     "kobe-beef",
     22
-   ],
-   [
-    "juwari",
-    21
    ],
    [
     "ebifry",
@@ -693,6 +693,10 @@
     13
    ],
    [
+    "nodoguro",
+    12
+   ],
+   [
     "hayashi",
     12
    ],
@@ -714,10 +718,6 @@
    ],
    [
     "mapo",
-    11
-   ],
-   [
-    "nodoguro",
     11
    ],
    [
@@ -1562,11 +1562,11 @@
   "places-bathhouses": [
    [
     "mizuburo",
-    344
+    345
    ],
    [
     "loyly",
-    276
+    278
    ],
    [
     "gaikiyoku",
@@ -1582,7 +1582,7 @@
    ],
    [
     "tansan",
-    63
+    64
    ],
    [
     "aufguss",
@@ -1594,7 +1594,7 @@
    ],
    [
     "salt-sauna",
-    35
+    37
    ],
    [
     "maki",

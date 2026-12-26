@@ -1,6 +1,6 @@
 // 답에 적힌 읽는 법을 찾는다: "郷土料理 五志喜（ごしき）" -> 五志喜 = ごしき
 // 이름 바로 뒤 괄호만 보고, 한자 수와 이름 속 가나에 맞지 않으면 버린다: "春日井店（うなぎ）"는 읽는 법이 아니다.
-import { kanaToHangul } from './kana.mjs';
+import { sayName } from './kana.mjs';
 
 const KANJI = '\\u4e00-\\u9fff々〆';
 const hira = (s) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
@@ -74,7 +74,7 @@ export function rubyOf(name, texts, { known = () => false, loan = () => false, n
           const head = TAIL.find(([k, y]) => ja.length > k.length && ja.startsWith(k) && yo.length > y.length && yo.startsWith(y));
           if (head) { ja = ja.slice(head[0].length); yo = yo.slice(head[1].length); }
           if (!has.test(ja) || !align(ja, yo)) continue;
-          const v = votes.get(ja) || votes.set(ja, new Map()).get(ja), ko = kanaToHangul(yo);
+          const v = votes.get(ja) || votes.set(ja, new Map()).get(ja), ko = sayName(ja, yo);
           (v.get(ko) || v.set(ko, new Set()).get(ko)).add(nth);
         }
       });

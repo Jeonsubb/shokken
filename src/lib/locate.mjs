@@ -66,17 +66,18 @@ export function locate(text, shops, place = []) {
   const lines = refs < 0 ? all : all.slice(0, refs), flat = lines.map((l) => norm(plain(l)));
   const where = place.map(norm).filter((w) => w.length >= 2);
   const fmarks = flat.map((f) => marks(f, where)), core = (w) => sum(marks(w, where), 0, w.length);
-  const list = shops.map((s) => ({ ...s, n: norm(s.name.replace(TOWN, '')) || norm(s.name) })).filter((s) => s.n.length >= 2).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
+  let list = shops.map((s) => ({ ...s, n: norm(s.name.replace(TOWN, '')) || norm(s.name) })).filter((s) => s.n).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
   // 답을 맺으며 "初めてなら「A」、手早くなら「B」が選びやすいです"처럼 가게를 둘 넘게 묶은 문단. 그 가게의 소개가 따로 있으면 그쪽이 제 줄이다
   const sums = new Set(lines.map((l, i) => i).filter((i) => !ITEM.test(lines[i]) && !ROW.test(lines[i]) && /なら|[いれ]ば|たい(?:とき|時|人|方)|重視/.test(lines[i]) && new Set(list.filter((s) => s.n.length >= 3 && flat[i].includes(s.n)).map((s) => s.n)).size >= 2));
   const groups = new Set(lines.map((l, i) => i).filter((i) => isGroup(lines, i)));
-  const weight = (i, p, name) => (ITEM.test(lines[i]) || BOLD.test(lines[i]) ? 2 : 0) + (p < 12 || (name && ITEM.test(lines[i]) && titled(lines[i], name) && !list.some((o) => { const q = flat[i].indexOf(o.n); return o.n !== name && q >= 0 && q < p; })) ? 2 : 0) - (/\|.*\|/.test(lines[i]) ? 2 : 0) - (sums.has(i) || groups.has(i) ? 3 : 0);
+  const weight = (i, p, name) => (ITEM.test(lines[i]) || BOLD.test(lines[i]) ? 2 : 0) + (p < 12 || (name && ITEM.test(lines[i]) && titled(lines[i], name) && !list.some((o) => { const q = flat[i].indexOf(o.n); return o.n !== name && o.n.length > 1 && q >= 0 && q < p; })) ? 2 : 0) - (/\|.*\|/.test(lines[i]) ? 2 : 0) - (sums.has(i) || groups.has(i) ? 3 : 0);
   const at = new Map();
   for (const s of list) {
-    let best = null; const bare = !s.n.replace(COMMON, ''); // "SAUNA."처럼 흔한 말뿐인 이름은 따로 떼어 적힌 곳만. 다른 가게 이름 속에도 나온다
+    let best = null; const bare = s.n.length < 2 || !s.n.replace(COMMON, ''); // "SAUNA."처럼 흔한 말뿐인 이름과 "玄" 같은 한 글자 이름은 따로 떼어 적힌 곳만. 다른 말 속에도 나온다
     flat.forEach((f, i) => { const p = f.indexOf(s.n); if (p >= 0 && (!bare || piecesOf(lines[i]).includes(s.n))) { const w = weight(i, p, s.n); if (!best || w > best.w) best = { line: i, name: s.n, w, how: 'full' }; } });
     if (best) at.set(s.id, best);
   }
+  list = list.filter((s) => s.n.length > 1 || at.has(s.id)); // 한 글자 이름은 여기서 못 찾으면 더 찾지 않는다
   /** 앞뒤로 이미 찾은 가게 사이의 줄 */
   const between = (k) => {
     let lo = 0, hi = lines.length - 1;
@@ -90,10 +91,10 @@ export function locate(text, shops, place = []) {
     const had = at.get(s.id); if (had && had.w >= 2) return; // 목록 줄에서 이름을 통째로 찾았으면 그대로 둔다
     const [lo, hi] = between(k), nm = marks(s.n, where), host = hostAt(s.name.replace(TOWN, ''));
     if (host && s.n.endsWith(host[1]) && sum(nm, 0, host[0]) >= 3) nm.fill(0, host[0]);
-    const whole = sum(nm, 0, nm.length); let best = null;
+    const whole = sum(nm, 0, nm.length), branch = parts.length > 1 && /[店館]$/.test(parts.at(-1)) ? parts.at(-1) : ''; let best = null;
     for (let i = lo; i <= hi; i++) {
       const m = overlap(s.n, nm, flat[i], fmarks[i]), same = (ITEM.test(lines[i]) && parts.includes(norm(titleOf(lines[i])))) || (m?.sub.length >= 4 && quotedIn(lines[i]).includes(m.sub)); if (!m || (m.core < 2 && !same) || !(m.core >= 4 || m.core / whole >= 0.5 || same || (weight(i, m.p) >= 4 && words.some((w) => m.sub.includes(w))))) continue;
-      if (list.some((o) => o !== s && o.n.includes(m.sub) && flat[i].includes(o.n))) continue; // 다른 가게 이름 속에 든 글자다
+      if (list.some((o) => o !== s && o.n.includes(m.sub) && flat[i].includes(o.n)) && !(branch && !m.sub.includes(branch) && flat[i].includes(branch))) continue; // 다른 가게 이름 속에 든 글자다. "極楽湯 女池店 / 松崎店"처럼 지점을 묶어 적은 줄이면 이 가게 줄이기도 하다
       if (/^[a-z0-9]{1,3}$/.test(m.sub) && (m.sub.length < 3 || m.core / whole < 0.6) && !words.includes(m.sub) && !parts.includes(m.sub)) continue; // 로마자 두세 글자는 reviews 의 re 처럼 아무 데나 맞는다
       if (labelled(lines[i])) continue;
       const w = weight(i, m.p), v = w + (m.core / whole) * 3; if (!best || v > best.v) best = { line: i, name: m.sub, w, v, how: 'part' };

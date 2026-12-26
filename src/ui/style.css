@@ -33,7 +33,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 .btn:active { transform: translateY(1px); }
 .btn-red { background: var(--red); border-color: var(--red); color: #fff; }
 .btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 13px; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper); font-size: 16px; text-decoration: none; white-space: nowrap; }
+.chip { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 13px; border: 1.5px solid var(--ink); border-radius: 5px; background: var(--paper); font-size: 16px; text-decoration: none; white-space: nowrap; }
 .nb { white-space: nowrap; }
 .chip[aria-current], .chip[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .paper-men { background: var(--men); } .paper-niku { background: var(--niku); } .paper-umi { background: var(--umi); } .paper-meshi { background: var(--meshi); }
@@ -235,6 +235,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 .found a { font-weight: 700; }
 .rows { margin-top: 12px; border-top: 1.5px solid var(--ink); }
 .rows + .at { margin-top: 34px; }
+.two-map .at:first-child { margin-top: 24px; }
 .rows li { display: flex; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); }
 .rows a { display: flex; flex: 1; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-width: 0; padding: 11px 0; text-decoration: none; line-height: 1.45; }
 .rows a b { text-decoration: underline; text-decoration-color: #98a2a6; text-decoration-thickness: 1px; text-underline-offset: 4px; }

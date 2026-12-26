@@ -179,7 +179,7 @@ export function hoursOf(text) {
     const head = t.slice(Math.max(0, m.index - 24), m.index).split(/[。\n]/).pop(), tail = t.slice(m.index + m[0].length, m.index + m[0].length + 10);
     const label = head.match(/(?:営業時間|利用時間|開館時間|入浴時間|営業)(?:・[^\s:：]{1,6})?\s*(\([^)]*\))?\s*[:：はが]?\s*(?:通常は?|基本|目安|毎日|連日)?\s*$/) || head.match(/(?:毎日|連日)\s*$/);
     const said = (label && !PART.test(label[1] || '')) || /^\s?(?:で|に|まで|の)?(?:営業|オープン)/.test(tail) || /24時間営業/.test(m[0]) || /^24時間/.test(m[0]) && /^(?:年中無休|オープン)/.test(tail);
-    const loose = !/^24時間/.test(m[0]) && /(?:^|[。、,・／/]|円|お風呂は|大浴場は|浴場は|入浴は|通常は?|サウナは|公式(?:案内|サイト)?では)\s*$/.test(head) && !PART.test(head.slice(-12));
+    const loose = !/^24時間/.test(m[0]) && /(?:^|[。、,・／/]|円|お風呂は|大浴場は|浴場は|入浴は|通常は?|サウナは|公式(?:案内|サイト)?では)\s*$/.test(head) && !PART.test(head.slice(-12)) || (/^(?:平日|月)/.test(m[0]) && /[^\s、。]{2,}は\s*$/.test(head) && !PART.test(head.slice(-14))); // "Moiは平日13:00〜23:00／土日祝10:00〜23:00"
     if (said && (label || /24時間/.test(m[0]) || !PART.test(head.slice(-8)))) { at = m.index; good = 2; break; }
     if (loose && !good) { at = m.index; good = 1; }
   }

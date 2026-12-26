@@ -116,6 +116,7 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
     for (const s of [...t.said].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))) { const ja = s.own ? quoteOf(!s.shared ? s.text : s.lead ? clean(s.lead) : s.own, t.name, { phrase: !!s.shared && !!s.lead, as: s.as, want }) : null; if (ja && !t.quotes.some((q) => q.ja === ja.ja)) t.quotes.push({ ai: s.ai, ...ja }); }
     t.quotes = t.quotes.sort((a, b) => b.point - a.point).map(({ ai, ja }) => ({ ai, ja }));
     if (isThin(t)) t.thin = 1;
+    if (t.said.every((s) => !s.text)) t.lost = 1; // 답에서 이 집을 말한 대목을 찾지 못했다. 답에 이름만 나온 것과는 다르다
     t.gloss = glossOf(t.quotes.slice(0, 1).map((q) => q.ja).join('\n'), 4);
     out.push(t);
   }
