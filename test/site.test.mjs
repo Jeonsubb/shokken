@@ -62,6 +62,23 @@ test('질문 하나에 쪽 하나: 자바스크립트가 없어도 그 질문의
   assert.equal(n, ed.counts.questions);
   const hakata = pages.get('r/jp-fukuoka-hakata/index.html'); assert.match(hakata, /미즈타키/); assert.match(hakata, /水炊き/);
 });
+test('버튼에 적힌 수만큼 식권이 나온다', () => {
+  let machines = 0;
+  for (const [f, html] of pages) {
+    if (!/data-any/.test(html)) continue; machines++;
+    const tickets = [...html.matchAll(/<li class="ticket"[^>]*?data-tags="([^"]*)"([^>]*)/g)].map((m) => ({ tags: m[1].split(' '), bare: / data-bare(?=[ >]|$)/.test(m[2].split(" data-t='")[0]) }));
+    for (const m of html.matchAll(/data-button="([^"]+)"[\s\S]*?class="key-n">(\d+)/g)) assert.equal(tickets.filter((t) => t.tags.includes(m[1])).length, Number(m[2]), `${f} ${m[1]}`);
+    const told = tickets.filter((t) => !t.bare).length || tickets.length;
+    assert.equal(Number(pick(html, /data-any[\s\S]*?class="key-n">(\d+)/)), told, `${f} 아무거나`);
+  }
+  assert.ok(machines >= 3, `자판기 ${machines}대`);
+});
+test('모든 쪽에 읽을 수 있는 출처와 측정한 주가 있고, 검색을 막지 않는다', () => {
+  for (const [f, html] of pages) {
+    const text = html.replace(/<(script|style|head)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.match(text, /출처:\s*GenRank\.com/, f); assert.match(text, /\d+월 \d+일 주/, f); assert.doesNotMatch(html, /noindex/, f);
+  }
+});
 test('구조화 자료가 올바른 JSON 이다', () => {
   for (const [f, html] of pages) for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.ok(JSON.parse(m[1])['@context'], f);
 });

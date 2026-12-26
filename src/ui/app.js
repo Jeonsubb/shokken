@@ -109,7 +109,8 @@
     $$('[data-sift]', machine).forEach((b) => { const on = out.has(b.dataset.sift); b.setAttribute('aria-pressed', String(on)); });
     const left = $$('.ticket', panel).filter(fits);
     $$('.key[data-button]', panel).forEach((k) => { const n = left.filter((t) => t.dataset.tags.split(' ').includes(k.dataset.button)).length; $('.key-n', k).textContent = `${n}${WORDS.panel[k.dataset.button][3]}`; k.disabled = !n; });
-    $('[data-any] .key-n', panel).textContent = `${left.length}${WORDS.panel[$('.key[data-button]', panel).dataset.button][3]}`;
+    const told = left.filter((t) => !t.hasAttribute('data-bare')).length || left.length; // 아무거나는 이름만 나온 집을 빼고 뽑는다
+    $('[data-any] .key-n', panel).textContent = `${told}${WORDS.panel[$('.key[data-button]', panel).dataset.button][3]}`;
   }
   if (machine) {
     // 주소는 #버튼/식권. 보낸 식권을 열면 그 식권이 펼쳐진 채로 나온다
