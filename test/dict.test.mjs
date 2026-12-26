@@ -152,3 +152,16 @@ test('따로 묻지 않는 이름난 곳: 좌표가 있고, 동네 이름이나 
   }
   assert.match(await readFile(new URL('../README.md', import.meta.url), 'utf8'), new RegExp(`따로 묻지 않는 곳 ${SPOTS.length}군데`));
 });
+
+test('버튼: 다른 가게나 주인 이야기, 낱말 속 낱말에 걸리지 않는다', () => {
+  const D = 'places-dining', one = (name, own, more = {}) => buttonsFor(D, name, [{ own, common: '', as: name, shared: 0, ...more }]);
+  assert.deepEqual(one('赤龍園', '赤龍園: 北京料理店です。'), ['chuka'], '北京料理 속의 京料理');
+  assert.deepEqual(one('麺処 まるよし', '麺処 まるよし 特徴: フレンチ、イタリアン、和食の経験を持つ店主のラーメン店。'), ['ramen'], '주인의 경력');
+  assert.deepEqual(one('天厨菜館 渋谷店', '「デ サリータ 渋谷」（隠れ家イタリアン）、 天厨菜館 渋谷店」（北京料理の老舗）', { as: '天厨菜館渋谷店' }), ['chuka'], '앞 가게의 괄호');
+  assert.equal(one('アジアンビストロDai', 'タイやベトナムのエスニック料理を楽しめる店。')[0], 'kakkoku');
+  assert.equal(one('ERICK SOUTH 八重洲店', '南インドの定食とビリヤニが名物です。')[0], 'kakkoku');
+  assert.deepEqual(one('鉄板焼 桜', 'ホテルのレストラン各店（鉄板焼 桜、陳）本格的な四川料理、目の前で焼く鉄板焼き。', { shared: 2 }), ['steak', 'hotel'], '여러 집을 함께 말한 글');
+  assert.equal(one('グリル満天星 新宿店', '洋食なら：グリル満天星 新宿店 — オムレツライスやハンバーグが定番。')[0], 'yoshoku', '쌍점 앞의 머리말');
+  assert.equal(one('鮨とラーメン うおがしや', '鮨とラーメン うおがしや。ラーメンも人気。')[0] === 'ramen', false, '이름에 적힌 순서');
+  assert.deepEqual(one('タイかぶれ食堂', 'タイかぶれ食堂: タイ料理の店です。'), ['kakkoku', 'teishoku'], '이름의 食堂');
+});

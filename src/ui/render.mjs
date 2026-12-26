@@ -103,7 +103,7 @@ export function ticket(t, c, { all = false, heading = 'h3' } = {}) {
   const bare = nameOnly(t);
   // 목욕 쪽은 누가 들어가는지를 늘 적는다. 답에 말이 없으면 없다고 적어야 남성 전용인 줄 모르고 가지 않는다.
   // 동네 목욕탕(銭湯)은 식권을 세어 보니 남성 전용이 거의 없어서 남성 전용 이야기를 꺼내지 않는다
-  const who = t.leaf === 'places-bathhouses' && !bare && !t.must?.some((m) => SEX.includes(m) || m === 'samesex') ? `<div><dt>남녀</dt><dd>${WHO[t.who]?.ko || `답에 없어요. ${t.tags[0] === 'sento' ? '' : '남성 전용일 수도 있으니 '}지도에서 먼저 확인하세요`}</dd></div>` : '';
+  const who = t.leaf === 'places-bathhouses' && !bare && !t.must?.some((m) => SEX.includes(m) || m === 'samesex') ? `<div><dt>남녀</dt><dd>${WHO[t.who]?.ko || `답에 없어요. ${t.tags.includes('sento') ? '' : '남성 전용일 수도 있으니 '}지도에서 먼저 확인하세요`}</dd></div>` : '';
   const rows = who + told, no = siftOf(t);
   const data = { id: t.id, name: t.name, read: t.read || '', leaf: t.leaf, region: t.region, rko: region.name_ko, rja: region.name_ja, kind: main?.ko || '', menu: [...t.menu, ...dish.filter((d) => canOrder(d.id)).map(({ ko, ja: name }) => ({ ja: name, ko }))], ...(t.must?.length ? { must: mustOf(t), ask: t.must.includes('booking') ? 'walkin' : '' } : {}), url: ticketPath(t) };
   // 휴대폰에서 접혀 있을 때만 보이는 한 줄. 넘겨 보며 고를 때 쓴다

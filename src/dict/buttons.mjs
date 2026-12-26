@@ -41,14 +41,14 @@ export const BUTTONS = [
   { id: 'chuka', leaf: D, paper: 'meshi', ko: '중화요리', ja: '中華', gloss: '마파두부, 딤섬, 볶음밥', re: /中華料理|中国料理|北京料理|小籠包|麻婆|点心|飲茶|炒飯|チャーハン|台湾料理|四川|広東|上海料理|北京ダック|町中華|中華(?!そば|蕎麦)/, name: /飯店|菜館|酒家|chinese/i },
   { id: 'curry', leaf: D, paper: 'meshi', ko: '카레', ja: 'カレー', gloss: '카레라이스, 수프 카레', re: /カレー/, name: /curry|spice/i },
   { id: 'yoshoku', leaf: D, paper: 'yo', ko: '경양식', ja: '洋食', gloss: '오므라이스, 하야시라이스, 나폴리탄', re: /洋食|オムライス|ハヤシライス|ビーフシチュー|ナポリタン|グラタン|ドリア|エビフライ|コロッケ|トルコライス/ },
-  { id: 'teishoku', leaf: D, paper: 'meshi', ko: '정식·덮밥', ja: '定食・丼', gloss: '밥과 국이 딸린 한 상, 오반자이, 솥밥', re: /定食|(?<!イタリア|イタリアン|欧風|洋風|洋食|ワイン|フレンチ|スペイン|アジアン|エスニック|韓国|中華|大衆|餃子|焼肉|ホルモン)食堂|大衆食堂|親子丼|牛丼|海鮮丼|おばんざい|丼|御膳|釜飯|釜めし|おにぎり|お茶漬け|鯛めし|鶏飯/ },
-  { id: 'washoku', leaf: D, paper: 'meshi', ko: '일식', ja: '和食・会席', gloss: '두루 내는 일식집, 가이세키, 갓포, 료테이, 교토 요리', re: /和食|会席|懐石|割烹|料亭|日本料理|京料理|精進料理|卓袱|しっぽく/ },
+  { id: 'teishoku', leaf: D, paper: 'meshi', ko: '정식·덮밥', ja: '定食・丼', gloss: '밥과 국이 딸린 한 상, 오반자이, 솥밥', re: /(?<!インドの)定食|(?<!イタリア|イタリアン|欧風|洋風|洋食|ワイン|フレンチ|スペイン|アジアン|エスニック|韓国|中華|大衆|餃子|焼肉|ホルモン)食堂|大衆食堂|親子丼|牛丼|海鮮丼|おばんざい|丼|御膳|釜飯|釜めし|おにぎり|お茶漬け|鯛めし|鶏飯/ },
+  { id: 'washoku', leaf: D, paper: 'meshi', ko: '일식', ja: '和食・会席', gloss: '두루 내는 일식집, 가이세키, 갓포, 료테이, 교토 요리', re: /和食|会席|懐石|割烹|料亭|日本料理|(?<![北南東])京料理|精進料理|卓袱|しっぽく/ },
   { id: 'izakaya', shop: '이자카야', leaf: D, paper: 'sake', ko: '이자카야', ja: '居酒屋', gloss: '술과 안주, 로바타, 야타이(포장마차)', re: /居酒屋|酒場|炉端|ろばた|炉ばた|立ち飲み|屋台(?!の(?:よう|雰囲気)|風|感)|ビアホール|(?<!ティ|ニ|カー|バイ)バル(?![サコセバトブーカナド])/, soft: /日本酒|焼酎|地酒|クラフトビール/, name: /(?<!中国)酒(?!家|楼)|呑/ },
   { id: 'kyodo', leaf: D, paper: 'meshi', ko: '향토 요리', ja: '郷土料理', gloss: '그 고장에서만 먹는 음식', re: /郷土料理|ご当地|名物料理|郷土の味|馬刺|きりたんぽ|せんべい汁|味噌煮込|台湾ラーメン|あんかけスパ|明太|治部煮|ずんだ|芋煮|(?:盛岡|別府)冷麺|じゃじゃ麺|柿の葉|湯葉|鱧|太平燕|佐世保バーガー|富山ブラック/ },
   { id: 'okinawa', leaf: D, paper: 'meshi', ko: '오키나와 요리', ja: '沖縄料理', gloss: '오키나와 소바, 고야 참푸루, 타코라이스', re: /沖縄そば|沖縄料理|ゴーヤ|タコライス|ソーキ|琉球料理|あぐー|アグー/ },
   { id: 'italian', shop: '이탈리안 식당', leaf: D, paper: 'yo', ko: '이탈리안', ja: 'イタリアン', gloss: '파스타, 피자', re: /イタリアン|イタリア(?:料理|食堂|家庭料理)|パスタ|ピザ|ピッツァ|ピッツェ|トラットリア|リストランテ|オステリア|スパゲッ/, name: /italian|trattoria|ristorante|osteria|pizz|cucina|pasta/i },
-  { id: 'french', shop: '프렌치 식당', leaf: D, paper: 'yo', ko: '프렌치', ja: 'フレンチ', gloss: '프랑스 요리, 비스트로', re: /フレンチ(?!トースト|フライ|プレス|ドレ|ブル)|フランス(?:料理|郷土料理|家庭料理)|ビストロ|ワイン食堂|ガストロノミー/, name: /bistro|brasserie|french/i },
-  { id: 'kakkoku', leaf: D, paper: 'yo', ko: '다른 나라 요리', ja: '各国料理', gloss: '태국, 인도, 스페인, 멕시코, 한국 요리', re: /韓国料理|タイ料理|インド料理|ベトナム料理|メキシコ|メキシカン|スペイン料理|エスニック|ネパール|トルコ料理|ロシア料理|ハワイアン|(?<!「)アメリカン|ハンバーガー/ },
+  { id: 'french', shop: '프렌치 식당', leaf: D, paper: 'yo', ko: '프렌치', ja: 'フレンチ', gloss: '프랑스 요리, 비스트로', re: /フレンチ(?!トースト|フライ|プレス|ドレ|ブル)|フランス(?:料理|郷土料理|家庭料理)|(?<!アジアン)ビストロ|ワイン食堂|ガストロノミー/, name: /bistro|brasserie|french/i },
+  { id: 'kakkoku', leaf: D, paper: 'yo', ko: '다른 나라 요리', ja: '各国料理', gloss: '태국, 인도, 스페인, 멕시코, 한국 요리', re: /韓国料理|タイ料理|インド料理|南インド|ビリヤニ|アジア料理|アジアン料理|アジアンビストロ|ベトナム料理|ベトナムカフェ|メキシコ|メキシカン|スペイン料理|エスニック|ネパール|トルコ料理|ロシア料理|ハワイアン|(?<!「)アメリカン|ハンバーガー/ },
   { id: 'hotel', shop: '호텔 식당·뷔페', leaf: D, paper: 'yo', ko: '호텔·뷔페', ja: 'ビュッフェ', gloss: '호텔 식당, 뷔페, 전망 레스토랑', re: /ビュッフェ|ブッフェ|バイキング|ホテル(?!のよう|ライク|出身|クオリティ)|スカイレストラン|展望レストラン/, name: /hotel|buffet/i },
   { id: 'cafe', shop: '카페 겸 식당', leaf: D, paper: 'cha', ko: '카페·디저트', ja: 'カフェ', gloss: '카페에서 먹는 밥과 디저트', re: /カフェ|喫茶|パンケーキ|パフェ|ベーカリー/, soft: /スイーツ/, name: /cafe|café|coffee/i },
   { id: 'gai', shop: '식당가·시장', leaf: D, paper: 'yu', ko: '식당가·시장', ja: 'レストラン街・市場', gloss: '여러 집이 한 건물이나 골목에 모인 곳. 일행끼리 입맛이 다를 때', re: /(?!)/ },
@@ -116,23 +116,36 @@ export function sectKind(mine, sect = '') {
   return parts.length && hit.every((h) => h.length === 1 && h[0] === hit[0][0]) ? hit[0][0] : null;
 }
 
+/** 카페 밥, 호텔처럼 넓은 버튼은 점수가 같을 때 좁은 버튼 뒤로 민다 */
+const BROAD = new Set(['cafe', 'hotel', 'teishoku', 'washoku', 'izakaya', 'cafemeshi', 'onsen', 'higaeri']);
+/** 주인이 전에 하던 음식: "フレンチ、イタリアン、和食の経験を持つ店主" 가 하는 라멘집은 프렌치가 아니다 */
+const CAREER = /(?:[ァ-ヴー一-龥]+[、・])*[ァ-ヴー一-龥]+の経験を持つ/g;
+/** 글에서 가게 이름이 놓인 자리 [처음, 끝]. raw 는 띄어쓰기를 없앤 이름일 수 있다 */
+const nameIn = (text, raw) => { if (!raw) return [-1, -1]; const i = text.indexOf(raw); if (i >= 0) return [i, i + raw.length]; const m = new RegExp([...raw].map((c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('\\s*'), 'i').exec(text); return m ? [m.index, m.index + m[0].length] : [-1, -1]; };
+/** 이름을 줄줄이 댄 글에서 앞 가게의 괄호 속 말: "「○○」（イタリアン）、天厨菜館（北京料理）" 의 イタリアン */
+const theirs = (b, text, raw) => { const [n] = nameIn(text, raw); return n > 0 && /[)）][、,・と\s「『]*$/.test(text.slice(0, n)) && !b.re.test(text.slice(n)); };
+
 export function buttonsFor(leaf, name, said) {
   const mine = BUTTONS.filter((b) => b.leaf === leaf && b.re), known = leaf === 'places-dining' && brandOf(name);
   const point = new Map(), sure = new Set(), first = new Map(); // sure: 약한 낱말 말고 굳은 낱말에 걸린 버튼, first: 그 말이 처음 나온 자리
-  // 이 가게 이름 앞에 적힌 말은 앞 가게 이야기일 수 있어 뒤로 민다: "「○○」（イタリアン）、天厨菜館（北京料理）"
-  const seen = (b, text, raw) => { const n = raw ? text.indexOf(raw) : -1, tail = n >= 0 ? text.slice(n + raw.length).search(b.re) : text.search(b.re), at = tail >= 0 ? tail : 1000 + text.search(b.re); if (at !== 999) first.set(b.id, Math.min(first.get(b.id) ?? 1e9, at)); };
+  // 이 가게 이름 앞에 적힌 말은 앞 가게 이야기일 수 있어 뒤로 민다. "駅近でうどん：もり家" 처럼 쌍점으로 끝나는 머리말은 이 집 이야기다
+  const seen = (b, text, raw) => { const [n, to] = nameIn(text, raw), after = n >= 0 && !/[:：]\s*[「『]?$/.test(text.slice(0, n)), tail = after ? text.slice(to).search(b.re) : text.search(b.re), at = tail >= 0 ? tail : 1000 + text.search(b.re); if (at !== 999) first.set(b.id, Math.min(first.get(b.id) ?? 1e9, at)); };
   const add = (id, n, firm = true) => { point.set(id, (point.get(id) || 0) + n); if (firm) sure.add(id); };
   if (known) add(known, 3);
-  for (const b of mine) if (b.re.test(name)) add(b.id, 3); else if (b.name?.test(name)) add(b.id, 1);
-  for (const s of said) for (const text of [s.own, s.common]) {
-    const firm = mine.filter((b) => b.re.test(text || '')), hit = firm.length ? firm : mine.filter((b) => b.soft?.test(text || ''));
-    for (const b of hit) { add(b.id, firm.length ? 1 : 0.5, !!firm.length); seen(b, text || '', s.as); }
+  // '○○食堂'은 밥집 말고도 흔히 쓰는 이름이라 정식 버튼의 근거로는 약하게 본다. 이름을 뺀 글에서 다시 찾는다
+  const canteen = (b) => b.id === 'teishoku' && /食堂/.test(name) && !b.re.test(name.replace(/食堂/g, ''));
+  for (const b of mine) if (b.re.test(name)) { add(b.id, canteen(b) ? 1 : 3); if (!canteen(b)) first.set(b.id, name.search(b.re) - 1000); } else if (b.name?.test(name)) add(b.id, 1); // 이름에 적힌 음식이 여럿이면 적힌 순서대로(鮨とラーメン)
+  const bold = mine.filter((b) => !BROAD.has(b.id) && b.re.test(name)).map((b) => b.id); // 이름이 음식을 말하는 집(鉄板焼 桜)
+  for (const s of said) for (const text0 of [s.own, s.common]) {
+    const text = (text0 || '').replace(CAREER, '');
+    const has = (b) => b.re.test(canteen(b) ? text.replaceAll(name, '').replaceAll(s.as || name, '') : text) && !theirs(b, text, s.as) && !(s.shared > 1 && bold.length && !bold.includes(b.id) && !BROAD.has(b.id));
+    const firm = mine.filter(has), hit = firm.length ? firm : mine.filter((b) => b.soft?.test(text || ''));
+    for (const b of hit) { add(b.id, firm.length ? 1 : 0.5, !!firm.length); seen(b, text, s.as); }
     if (hit.length) break; // 이 가게 몫에 단서가 있으면 함께 걸리는 말은 보지 않는다
   }
   if (!point.size) for (const s of said) { const b = sectKind(mine, s.sect); if (b) add(b.id, 0.5); }
   if (sure.size) for (const id of [...point.keys()]) if (!sure.has(id)) point.delete(id);
   if (!point.size) return [OTHER[leaf]];
-  // 카페 밥, 호텔처럼 넓은 버튼은 점수가 같을 때 좁은 버튼 뒤로 민다
-  const broad = new Set(['cafe', 'hotel', 'teishoku', 'washoku', 'izakaya', 'cafemeshi', 'onsen', 'higaeri']);
-  return [...point].sort((a, b) => (b[1] - (broad.has(b[0]) ? 0.5 : 0)) - (a[1] - (broad.has(a[0]) ? 0.5 : 0)) || (first.get(a[0]) ?? 1e9) - (first.get(b[0]) ?? 1e9)).slice(0, 3).map((x) => x[0]);
+  const weigh = ([id, n]) => n - (BROAD.has(id) ? 0.5 : 0) + (id === 'sento' ? 0.5 : 0); // 동네 목욕탕은 시설의 종류라 사우나, 노천탕 같은 딸린 것보다 앞에 둔다
+  return [...point].sort((a, b) => weigh(b) - weigh(a) || (first.get(a[0]) ?? 1e9) - (first.get(b[0]) ?? 1e9)).slice(0, 3).map((x) => x[0]);
 }

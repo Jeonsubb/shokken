@@ -69,13 +69,13 @@
     "leaf": "places-dining",
     "id": "chuka",
     "shops": 4,
-    "lift": 3.25
+    "lift": 3.26
    },
    {
     "leaf": "places-bathhouses",
     "id": "sento",
     "shops": 4,
-    "lift": 3.19
+    "lift": 3.08
    }
   ]
  }
