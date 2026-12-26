@@ -76,6 +76,13 @@
   }
   const fold = (tray, open) => { tray.classList.toggle('is-open', open); const b = $('[data-toggle]', tray); if (b) { b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기' : '펼치기'; } };
   const goTo = (el) => el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  /** 접힌 쟁반이 누른 버튼을 덮거나 아래가 잘리면, 버튼과 식권이 함께 보일 만큼 화면을 올린다. 전광판이 아직 화면 안에 있으면 전광판을 맨 위에 맞춘다 */
+  function lift(key, panel) {
+    if (wide()) return;
+    const room = innerHeight - $('.tray', panel).offsetHeight, k = key.getBoundingClientRect();
+    const need = Math.max(k.bottom + 12 - room, panel.getBoundingClientRect().top + 10 - room); if (need <= 0) return;
+    scrollBy({ top: Math.min(Math.max(need, machine.getBoundingClientRect().top), k.top - 8), behavior: calm ? 'auto' : 'smooth' });
+  }
 
   function press(panel, id, { quiet = false, ticket = '' } = {}) {
     const key = $(`.key[data-button="${CSS.escape(id)}"]`, panel); if (!key) return false;
@@ -122,8 +129,8 @@
         light(`${cut.dataset.ko} ${cut.dataset.count}${WORDS.panel[panel.dataset.first][3]} ${on ? '뺐어요' : '다시 넣었어요'}`); return;
       }
       if (!e.target.closest('.panel')) return;
-      const key = e.target.closest('.key[data-button]'); if (key) { press(panel, key.dataset.button); return; }
-      if (e.target.closest('[data-any]')) { anything(panel); return; }
+      const key = e.target.closest('.key[data-button]'); if (key) { press(panel, key.dataset.button); lift(key, panel); return; }
+      const any = e.target.closest('[data-any]'); if (any) { anything(panel); lift(any, panel); return; }
       const step = e.target.closest('[data-next]') ? 1 : e.target.closest('[data-prev]') ? -1 : 0;
       if (step) { panel._at += step; issue(panel); if (!wide() && $('.tray', panel).classList.contains('is-open')) goTo($('.tray', panel)); return; } // 접힌 채로 넘길 때는 화면을 움직이지 않는다
       const tray = e.target.closest('.tray'); if (!tray) return;
@@ -137,6 +144,7 @@
         $$('.chip', row).filter((a) => a.getAttribute('href') === `${base}/r/${last.slug}/`).forEach((a) => a.remove());
         const a = document.createElement('a'); a.className = 'chip'; a.href = `${base}/r/${last.slug}/`; a.textContent = `${last.ko} 이어 보기`;
         $('[data-near]', row).after(a);
+        while (wide() && $$('.chip', row).at(-1).getBoundingClientRect().right > machine.getBoundingClientRect().right + 1) $$('.chip', row).at(-1).remove(); // 넓은 화면에서는 줄이 자판기 밖으로 나가지 않게
       }
     } else { const s = read(); s.prev = { slug: machine.dataset.region, ko: machine.dataset.rko }; try { localStorage.setItem(STORE, JSON.stringify(s)); } catch { /* 저장이 막혀 있어도 자판기는 쓴다 */ } }
   }

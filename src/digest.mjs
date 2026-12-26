@@ -291,7 +291,7 @@ async function main() {
     language: LANG, week: source.week, previous_week: prev.qs.length ? source.previous_week : null,
     run_completed_at: cur.run?.completed_at || null, methodology_version: cur.qs[0].methodology_version,
     fetched_at: source.fetched_at, ais,
-    counts: { regions: regionsOut.length, questions: cur.qs.length, answers, shops: all.length, by_leaf: leafTotal },
+    counts: { regions: regionsOut.length, questions: cur.qs.length, answers, shops: all.length, by_leaf: leafTotal, guess: all.filter((t) => t.guess).length },
   };
   await writeFile(path.join(DATA, 'edition.json'), JSON.stringify(edition, null, 1) + '\n');
   await writeFile(path.join(DATA, 'regions.json'), JSON.stringify(regionsOut));
