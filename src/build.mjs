@@ -16,6 +16,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(ROOT, process.env.OUT_DIR || 'site');
 const BASE = (process.env.BASE || '').replace(/\/$/, '');
 const ORIGIN = (process.env.SITE_URL || 'http://localhost:8000').replace(/\/$/, '');
+// 주소 없이 배포하면 대표 주소, 사이트맵, 공유 그림이 모두 localhost 를 가리킨다. 배포하는 곳에서는 멈추고, 내 컴퓨터에서는 알리기만 한다
+if (!process.env.SITE_URL && !process.argv.includes('--sample')) {
+  if (process.env.CI) { console.error('SITE_URL 이 비어 있어 멈춥니다. 예: SITE_URL=https://이름.github.io BASE=/shokken'); process.exit(1); }
+  console.warn('SITE_URL 이 없어 http://localhost:8000 주소로 만듭니다. 이대로 올리지 마세요.');
+}
 const REPO = process.env.REPO_URL || '';
 const HOME = 'jp-fukuoka-hakata', TOUR = [HOME, 'jp-osaka-namba', 'jp-tokyo-shinjuku', 'jp-kyoto-kyoto-station', 'jp-hokkaido-sapporo', 'jp-okinawa-naha'];
 const readJson = (f, d = null) => readFile(path.join(ROOT, f), 'utf8').then(JSON.parse).catch(() => d);
