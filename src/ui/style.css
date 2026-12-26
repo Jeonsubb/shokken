@@ -255,6 +255,7 @@ code { font: 0.94em ui-monospace, Menlo, Consolas, monospace; }
 .tbl th, .tbl td { padding: 8px 6px 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
 .tbl th { border-bottom: 1.5px solid var(--ink); }
 .tbl .n { text-align: right; white-space: nowrap; padding-left: 8px; }
+.tbl .is-zero { color: var(--dim); }
 .tbl .sum td { font-weight: 700; border-bottom: 0; }
 .tbl small { display: block; font-size: 13px; color: var(--dim); }
 .bars { margin-top: 16px; }

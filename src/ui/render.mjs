@@ -80,7 +80,8 @@ export function ticket(t, c, { all = false, heading = 'h3' } = {}) {
     labels.length ? `<div><dt>이런 집</dt><dd>${esc(labels.join(', '))}</dd></div>` : '',
   ].join('');
   const quotes = (all ? t.quotes : t.quotes.slice(0, 1)).map((q) => `<figure class="tk-say"><blockquote lang="ja">${marked(q.ja, t)}</blockquote><figcaption>${esc(c.ed.ais[q.ai].name)}의 답에서 <button type="button" class="link" data-tr>우리말로 보기</button></figcaption></figure>`).join('') + (t.kin || []).map((q) => { const at = c.region(q.region)?.name_ko || ''; return `<figure class="tk-say"><blockquote lang="ja">${marked(q.ja, t)}</blockquote><figcaption>${esc(at)}${josa(at, '을', '를')} 물었을 때 ${esc(c.ed.ais[q.ai].name)}의 답에서 <button type="button" class="link" data-tr>우리말로 보기</button></figcaption></figure>`; }).join('');
-  const gloss = t.gloss.length && t.quotes.length ? `<p class="tk-gloss">${t.gloss.map((g) => `<span>${ja(g.ja)} ${esc(g.ko)}${g.mean === g.ko ? '' : `, ${esc(g.mean)}`}</span>`).join(' ')}</p>` : '';
+  const words = t.gloss.filter((g) => !(g.mean === g.ko && kindText(t).some((k) => k.ko === g.ko))); // 버튼 이름과 같은 낱말(サウナ 사우나)은 풀지 않는다
+  const gloss = words.length && t.quotes.length ? `<p class="tk-gloss">${words.map((g) => `<span>${ja(g.ja)} ${esc(g.ko)}${g.mean === g.ko ? '' : `, ${esc(g.mean)}`}</span>`).join(' ')}</p>` : '';
   const bare = !rows && !quotes && !t.must?.length;
   const data = { id: t.id, name: t.name, read: t.read || '', leaf: t.leaf, region: t.region, rko: region.name_ko, rja: region.name_ja, kind: main?.ko || '', menu: t.menu, ...(t.must?.length ? { must: mustOf(t), ask: t.must.includes('booking') ? 'walkin' : '' } : {}), url: ticketPath(t) };
   // 휴대폰에서 접혀 있을 때만 보이는 한 줄. 넘겨 보며 고를 때 쓴다
@@ -91,7 +92,7 @@ ${top(t, c)}
 <${heading} class="tk-name">${nameHtml(t)}</${heading}>
 <p class="tk-brief" aria-hidden="true">${esc(brief)}</p>
 <p class="tk-ai"><b>AI ${t.n}곳이 추천</b> ${esc(ais)}${sameFirm(t, c)}</p>
-${t.again ? '<p class="tk-again">지난번 측정에서도 추천받은 집이에요</p>' : ''}
+${t.again ? '<p class="tk-again">지난번에 물은 답에도 나온 집이에요</p>' : ''}
 ${rows ? `<dl class="tk-rows">${rows}</dl>` : ''}${bare ? '<p class="tk-bare">답에 이름만 나온 집이에요. 지도에서 사진과 후기를 먼저 보세요.</p>' : ''}
 ${quotes}${gloss}
 <p class="tk-foot"><a href="${esc(mapUrl(t.name, region))}" rel="noopener">지도에서 찾기</a> <a href="${esc(grEntity(t.slug))}" rel="noopener">GenRank.com에서 보기</a> <span>${esc(c.weekText)}</span></p>

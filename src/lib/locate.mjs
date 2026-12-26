@@ -36,6 +36,8 @@ function marks(s, place) {
   return m;
 }
 const sum = (m, a, b) => { let n = 0; for (let i = a; i < b; i++) n += m[i]; return n; };
+/** 이름에서 흔한 말을 뗀 글자 수. 이름만으로 같은 가게라고 볼 만한지 가늠한다 */
+export const ownLetters = (name) => norm(name).replace(COMMON, '').length;
 /** 두 글에 함께 있는 토막 가운데 이 가게만의 글자가 가장 많은 것 */
 function overlap(n, nm, f, fm) {
   let best = null;

@@ -105,8 +105,7 @@
      "karasu.tonosama.jp",
      1
     ]
-   ],
-   "gone": 5
+   ]
   },
   "places-cafes": {
    "slug": "places-cafes--jp-fukuoka-hakata",
@@ -181,8 +180,7 @@
      "nap-camp.com",
      1
     ]
-   ],
-   "gone": 12
+   ]
   },
   "places-dining": {
    "slug": "places-dining--jp-fukuoka-hakata",
@@ -257,8 +255,7 @@
      "map.yahoo.co.jp",
      1
     ]
-   ],
-   "gone": 27
+   ]
   }
  },
  "buttons": {
@@ -988,7 +985,7 @@
     }
    ],
    "read": null,
-   "again": false,
+   "again": true,
    "id": "4c51ecceb"
   },
   {
@@ -2447,7 +2444,7 @@
     }
    ],
    "read": "커피샤 노다 선플라자점",
-   "again": false,
+   "again": true,
    "id": "de8afe8dc"
   },
   {
@@ -2591,7 +2588,7 @@
     }
    ],
    "read": "JR 하카타 시티 「쿠우텐」",
-   "again": false,
+   "again": true,
    "id": "c4504b24"
   },
   {
@@ -2968,7 +2965,7 @@
     }
    ],
    "read": "하카타 모츠나베 오오야마 KITTE 하카타점",
-   "again": false,
+   "again": true,
    "id": "3a93126f"
   },
   {
@@ -3008,7 +3005,7 @@
     }
    ],
    "read": "하카타 하나미도리",
-   "again": false,
+   "again": true,
    "id": "79b76372"
   },
   {
@@ -3485,7 +3482,7 @@
    "quotes": [],
    "gloss": [],
    "read": "가와타로 하카타역점",
-   "again": false,
+   "again": true,
    "id": "ca31074a"
   },
   {
@@ -3662,7 +3659,7 @@
    "quotes": [],
    "gloss": [],
    "read": "하카타 하나미도리 하카타역 지쿠시구치점",
-   "again": false,
+   "again": true,
    "id": "a2e85417"
   },
   {
@@ -3712,7 +3709,7 @@
    "quotes": [],
    "gloss": [],
    "read": "이치란 본사 총본점",
-   "again": false,
+   "again": true,
    "id": "366dada8"
   },
   {

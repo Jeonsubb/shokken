@@ -5,7 +5,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { clean, norm, budgetOf, accessOf, hoursOf, agreeHours, closedOf, menuOf, quoteOf } from './lib/read.mjs';
-import { storiesOf } from './lib/locate.mjs';
+import { storiesOf, ownLetters } from './lib/locate.mjs';
 import { BUTTONS, PANELS, buttonsFor, OTHER } from './dict/buttons.mjs';
 import { SILENT, SPOKEN, MUST, SEX, labelsFor, mustFor, wordFor } from './dict/labels.mjs';
 import { glossOf } from './dict/glossary.mjs';
@@ -34,6 +34,14 @@ async function loadEdition(week) {
   const qs = [];
   for (const f of files) { const x = await readJson(path.join(dir, f)); if (x && LEAVES.includes(leafOf(x.question.slug))) qs.push(x); }
   return { dir, qs, regions: (await readJson(path.join(dir, '_regions.json')))?.regions || [], models: (await readJson(path.join(dir, '_models.json')))?.models || [], run: await readJson(path.join(dir, '_run.json')) };
+}
+
+/** 이름 뒤 괄호와 지점 이름을 뗀 것. 판이 바뀌면 같은 집도 표기가 조금 달라진다 */
+const stem = (name) => norm(name.replace(/[（(][^)）]*[)）]/g, '').replace(/\s+(?:総本店|本店|\S{1,8}店)$/, ''));
+/** 이 답들에 그 가게가 나왔는지 묻는 함수. 같은 가게 번호, 같은 이름, 글 속에 적힌 이름 가운데 하나면 나온 것으로 친다 */
+export function mentionedIn(responses) {
+  const es = responses.flatMap((r) => r.entities), ids = new Set(es.map((e) => e.id)), names = new Set(es.map((e) => stem(e.name)).filter(Boolean)), text = norm(responses.map((r) => r.response_text).join('\n'));
+  return ({ id, name }) => { const s = stem(name); return ids.has(id) || names.has(s) || (s.length >= 3 && ownLetters(s) >= 2 && text.includes(s)); };
 }
 
 /** 답에 이름만 나온 집: 값도 길도 메뉴도 따올 문장도 없다 */
@@ -138,9 +146,8 @@ async function main() {
   const aiIndex = (id) => order.indexOf(id);
   const ais = order.map((id) => { const m = models.find((k) => k.model_id === id) || cur.qs.flatMap((x) => x.models).find((k) => k.model_id === id) || {}; return { id, name: m.name || id, provider: m.provider || '' }; });
 
-  // 지난 판에 이름이 나온 가게 (질문별 entity id)
-  const before = new Map();
-  for (const x of prev.qs) before.set(x.question.slug, new Set(x.responses.filter((r) => r.status === 'ok').flatMap((r) => r.entities.map((e) => e.id))));
+  const answered = (x) => x.responses.filter((r) => r.status === 'ok');
+  const before = new Map(prev.qs.map((x) => [x.question.slug, { x, had: mentionedIn(answered(x)) }])); // 지난 판의 답
 
   const regionMeta = new Map(cur.regions.map((r) => [r.slug, r]));
   const byRegion = new Map();
@@ -160,7 +167,7 @@ async function main() {
       let say = yomi(t.name, region);
       if (!say?.full) { const said = rubyOf(t.name, textsAt.get(region), yomi); if (said.size) say = yomi(t.name, region, said) || say; }
       t.read = say?.full ? say.text : null; find.set(t, say?.text || 0); // 가게 이름을 한글로 읽은 것. 읽을 낱말이 없으면 null
-      t.again = was ? was.has(t.eid) : null; // 지난 판에도 이름이 나왔는가. 지난 판이 없으면 null
+      t.again = was ? was.had({ id: t.eid, name: t.name }) : null; // 지난 판의 답에도 나온 집인가. 지난 판이 없으면 null
       let id = t.eid.slice(0, 8) + SUFFIX[leaf];
       if (ids.has(id) && ids.get(id) !== t.eid) id = t.eid.slice(0, 12) + SUFFIX[leaf];
       ids.set(id, t.eid); t.id = id;
@@ -175,7 +182,6 @@ async function main() {
       slug: x.question.slug, text: x.question.text, week: x.week_start,
       answers: x.responses.map((r) => ({ ai: aiIndex(r.model_id), ok: r.status === 'ok', shops: r.entities.length, chars: (r.response_text || '').length, at: r.measured_at })).sort((a, b) => a.ai - b.ai),
       cited: Object.entries(hosts).sort((a, b) => b[1] - a[1]).slice(0, 6),
-      gone: was ? [...was].filter((id) => !tickets.some((t) => t.eid === id)).length : null,
     };
   }
 
@@ -242,12 +248,18 @@ async function main() {
   facts.nation = Object.fromEntries(LEAVES.map((leaf) => [leaf, { shops: leafTotal[leaf] || 0, buttons: BUTTONS.filter((b) => b.leaf === leaf && nation[b.id]).map((b) => [b.id, nation[b.id]]).sort((a, b) => b[1] - a[1]) }]));
   // 5. 지난 판에서 이번 판으로
   if (prev.qs.length) {
-    facts.again = { from: source.previous_week, to: source.week };
+    // 측정하는 AI 가 판마다 달라지므로 두 번 다 답한 AI 의 답끼리만 견준다. 날짜는 측정을 마친 날(일본 시각)
+    const day = (e) => new Date(new Date(e.run?.completed_at || e.qs[0].responses[0].measured_at).getTime() + 9 * 3600e3).toISOString().slice(0, 10);
+    facts.again = { from: day(prev), to: day(cur) };
     for (const leaf of LEAVES) {
-      const slugs = cur.qs.filter((x) => leafOf(x.question.slug) === leaf && before.has(x.question.slug)).map((x) => x.question.slug);
-      const was = slugs.reduce((s, q) => s + before.get(q).size, 0);
-      const now = all.filter((t) => t.leaf === leaf && t.again !== null);
-      facts.again[leaf] = { questions: slugs.length, before: was, now: now.length, kept: now.filter((t) => t.again).length, fresh: now.filter((t) => !t.again).length };
+      let now = 0, kept = 0;
+      for (const x of cur.qs) {
+        const old = before.get(x.question.slug)?.x; if (leafOf(x.question.slug) !== leaf || !old) continue;
+        const both = answered(x).map((r) => r.model_id).filter((id) => answered(old).some((r) => r.model_id === id)), pick = (q) => answered(q).filter((r) => both.includes(r.model_id));
+        const had = mentionedIn(pick(old)), shops = new Map(pick(x).flatMap((r) => r.entities.filter((e) => (!e.role || e.role === 'answer') && !PORTAL.test(e.name)).map((e) => [e.id, e])));
+        for (const e of shops.values()) { now++; if (had(e)) kept++; }
+      }
+      facts.again[leaf] = { now, kept, fresh: now - kept };
     }
   }
   // 6. 답이 근거로 단 사이트

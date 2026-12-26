@@ -492,28 +492,22 @@
   }
  },
  "again": {
-  "from": "2026-11-08",
-  "to": "2026-11-29",
+  "from": "2026-11-13",
+  "to": "2026-12-01",
   "places-dining": {
-   "questions": 162,
-   "before": 6784,
-   "now": 5083,
-   "kept": 2276,
-   "fresh": 2807
+   "now": 5037,
+   "kept": 2412,
+   "fresh": 2625
   },
   "places-cafes": {
-   "questions": 155,
-   "before": 4670,
-   "now": 3821,
-   "kept": 2149,
-   "fresh": 1672
+   "now": 3803,
+   "kept": 2271,
+   "fresh": 1532
   },
   "places-bathhouses": {
-   "questions": 52,
-   "before": 1236,
-   "now": 962,
-   "kept": 693,
-   "fresh": 269
+   "now": 959,
+   "kept": 709,
+   "fresh": 250
   }
  },
  "cited": {

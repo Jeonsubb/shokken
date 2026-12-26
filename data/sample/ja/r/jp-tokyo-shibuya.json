@@ -105,8 +105,7 @@
      "sauna.travel",
      1
     ]
-   ],
-   "gone": 8
+   ]
   },
   "places-cafes": {
    "slug": "places-cafes--jp-tokyo-shibuya",
@@ -181,8 +180,7 @@
      "rurubu.jp",
      1
     ]
-   ],
-   "gone": 17
+   ]
   },
   "places-dining": {
    "slug": "places-dining--jp-tokyo-shibuya",
@@ -257,8 +255,7 @@
      "bimi.jorudan.co.jp",
      1
     ]
-   ],
-   "gone": 22
+   ]
   }
  },
  "buttons": {
@@ -2014,7 +2011,7 @@
    ],
    "gloss": [],
    "read": "엑셀시오르 카페 시부야 마크 시티점",
-   "again": false,
+   "again": true,
    "id": "b1e1bf53c"
   },
   {
@@ -2185,7 +2182,7 @@
    "quotes": [],
    "gloss": [],
    "read": "스타벅스 커피 시부야 코엔도리점",
-   "again": false,
+   "again": true,
    "id": "ec54025dc"
   },
   {
@@ -2865,7 +2862,7 @@
    ],
    "gloss": [],
    "read": "비스트로 로지우라 (Bistro Rojiura)",
-   "again": false,
+   "again": true,
    "id": "03176959"
   },
   {
@@ -3029,7 +3026,7 @@
     }
    ],
    "read": "에릭 사우스 시부야점",
-   "again": false,
+   "again": true,
    "id": "56510102"
   },
   {

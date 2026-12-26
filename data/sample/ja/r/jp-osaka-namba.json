@@ -92,8 +92,7 @@
      "log.deep-exp.com",
      1
     ]
-   ],
-   "gone": 17
+   ]
   },
   "places-dining": {
    "slug": "places-dining--jp-osaka-namba",
@@ -168,8 +167,7 @@
      "mizuno-osaka.com",
      1
     ]
-   ],
-   "gone": 20
+   ]
   }
  },
  "buttons": {
@@ -1580,7 +1578,7 @@
    ],
    "gloss": [],
    "read": "스위스 호텔 난카이 오사카",
-   "again": false,
+   "again": true,
    "id": "ff648459"
   },
   {
@@ -1730,7 +1728,7 @@
     }
    ],
    "read": "난바 초츠가히",
-   "again": false,
+   "again": true,
    "id": "4dc49a54"
   },
   {
