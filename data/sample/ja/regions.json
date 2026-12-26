@@ -22,7 +22,7 @@
     "leaf": "places-cafes",
     "id": "bakery",
     "shops": 4,
-    "lift": 3.09
+    "lift": 3.08
    }
   ]
  },
@@ -63,7 +63,7 @@
     "leaf": "places-cafes",
     "id": "dengen",
     "shops": 4,
-    "lift": 3.7
+    "lift": 3.64
    },
    {
     "leaf": "places-dining",

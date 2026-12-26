@@ -21,7 +21,7 @@
    "leaf": "places-cafes",
    "id": "bakery",
    "shops": 4,
-   "lift": 3.09
+   "lift": 3.08
   }
  ],
  "week": "2026-11-29",
@@ -272,12 +272,12 @@
    [
     "yakitori",
     4,
-    4.39
+    4.32
    ],
    [
     "kyodo",
     4,
-    2.9
+    2.88
    ],
    [
     "hotel",
@@ -307,7 +307,7 @@
    [
     "washoku",
     3,
-    0.88
+    0.89
    ],
    [
     "udon",
@@ -332,7 +332,7 @@
    [
     "nabe",
     1,
-    1.52
+    1.51
    ],
    [
     "tempura",
@@ -362,24 +362,24 @@
    [
     "sonota",
     1,
-    0.31
+    0.32
    ]
   ],
   "places-cafes": [
    [
     "parfait",
     13,
-    1.4
+    1.39
    ],
    [
     "bakery",
     4,
-    3.09
+    3.08
    ],
    [
     "matcha",
     3,
-    2.37
+    2.36
    ],
    [
     "morning",
@@ -389,12 +389,12 @@
    [
     "pancake",
     3,
-    1.55
+    1.54
    ],
    [
     "coffee",
     3,
-    0.98
+    0.96
    ],
    [
     "yoru",
@@ -414,17 +414,17 @@
    [
     "hon",
     1,
-    1.74
-   ],
-   [
-    "dengen",
-    1,
-    1.17
+    1.72
    ],
    [
     "chain",
     1,
     1.17
+   ],
+   [
+    "dengen",
+    1,
+    1.15
    ],
    [
     "kominka",
@@ -446,7 +446,7 @@
    [
     "kashikiri",
     6,
-    1.73
+    1.72
    ],
    [
     "onsen",
@@ -476,7 +476,7 @@
    [
     "sonota-b",
     1,
-    1.08
+    1.11
    ]
   ]
  },
@@ -756,7 +756,9 @@
     "sauna",
     "super"
    ],
-   "must": [],
+   "must": [
+    "nocash"
+   ],
    "labels": [
     "ekichika"
    ],
@@ -815,7 +817,18 @@
    ],
    "read": "TOTOPA 하카타역앞점",
    "again": true,
-   "id": "5fd7f7b8b"
+   "id": "5fd7f7b8b",
+   "word": {
+    "nocash": "キャッシュレス決済とLINE登録"
+   },
+   "kin": [
+    {
+     "id": "nocash",
+     "region": "jp-fukuoka",
+     "ai": 2,
+     "ja": "予約不要ですが、キャッシュレス決済とLINE登録が必要です。"
+    }
+   ]
   },
   {
    "slug": "sauna-ooo-fukuoka-jp-fukuoka-hakata",
@@ -3167,7 +3180,7 @@
     "shinise",
     "koshitsu",
     "kinenbi",
-    "kokyu"
+    "settai"
    ],
    "menu": [],
    "dish": [],
@@ -3926,7 +3939,7 @@
    "must": [],
    "labels": [
     "ekichika",
-    "kokyu"
+    "settai"
    ],
    "menu": [],
    "dish": [],
