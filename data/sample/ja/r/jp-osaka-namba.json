@@ -1,0 +1,2751 @@
+{
+ "slug": "jp-osaka-namba",
+ "name_ko": "난바",
+ "name_ja": "なんば",
+ "name_en": "Namba",
+ "level": "district",
+ "parent": null,
+ "count": {
+  "places-dining": 37,
+  "places-cafes": 25
+ },
+ "standout": [
+  {
+   "leaf": "places-dining",
+   "id": "okonomiyaki",
+   "shops": 3,
+   "lift": 11.45
+  },
+  {
+   "leaf": "places-dining",
+   "id": "hotel",
+   "shops": 5,
+   "lift": 3.08
+  }
+ ],
+ "week": "2026-11-29",
+ "questions": {
+  "places-cafes": {
+   "slug": "places-cafes--jp-osaka-namba",
+   "text": "なんばでおすすめのカフェは？",
+   "week": "2026-11-29",
+   "answers": [
+    {
+     "ai": 0,
+     "ok": false,
+     "shops": 0,
+     "chars": 0,
+     "at": "2026-12-01T12:22:43.069+00:00"
+    },
+    {
+     "ai": 1,
+     "ok": true,
+     "shops": 8,
+     "chars": 3895,
+     "at": "2026-12-01T12:22:47.658+00:00"
+    },
+    {
+     "ai": 2,
+     "ok": true,
+     "shops": 4,
+     "chars": 702,
+     "at": "2026-12-01T12:22:53.729+00:00"
+    },
+    {
+     "ai": 3,
+     "ok": true,
+     "shops": 8,
+     "chars": 1289,
+     "at": "2026-12-01T12:22:47.127+00:00"
+    },
+    {
+     "ai": 4,
+     "ok": true,
+     "shops": 12,
+     "chars": 948,
+     "at": "2026-12-01T12:22:49.168+00:00"
+    },
+    {
+     "ai": 5,
+     "ok": true,
+     "shops": 9,
+     "chars": 1233,
+     "at": "2026-12-01T12:22:53.43+00:00"
+    }
+   ],
+   "cited": [
+    [
+     "retty.me",
+     5
+    ],
+    [
+     "hitosara.com",
+     1
+    ],
+    [
+     "pretty-online.jp",
+     1
+    ],
+    [
+     "nap-camp.com",
+     1
+    ],
+    [
+     "tour.ne.jp",
+     1
+    ],
+    [
+     "log.deep-exp.com",
+     1
+    ]
+   ],
+   "gone": 17
+  },
+  "places-dining": {
+   "slug": "places-dining--jp-osaka-namba",
+   "text": "なんばでおすすめのレストランは？",
+   "week": "2026-11-29",
+   "answers": [
+    {
+     "ai": 0,
+     "ok": true,
+     "shops": 4,
+     "chars": 1505,
+     "at": "2026-12-01T12:03:42.605+00:00"
+    },
+    {
+     "ai": 1,
+     "ok": true,
+     "shops": 4,
+     "chars": 2716,
+     "at": "2026-12-01T12:03:30.434+00:00"
+    },
+    {
+     "ai": 2,
+     "ok": true,
+     "shops": 4,
+     "chars": 745,
+     "at": "2026-12-01T12:03:37.312+00:00"
+    },
+    {
+     "ai": 3,
+     "ok": true,
+     "shops": 10,
+     "chars": 1108,
+     "at": "2026-12-01T12:03:29.822+00:00"
+    },
+    {
+     "ai": 4,
+     "ok": true,
+     "shops": 15,
+     "chars": 1147,
+     "at": "2026-12-01T12:03:33.704+00:00"
+    },
+    {
+     "ai": 5,
+     "ok": true,
+     "shops": 9,
+     "chars": 1085,
+     "at": "2026-12-01T12:03:36.145+00:00"
+    }
+   ],
+   "cited": [
+    [
+     "retty.me",
+     6
+    ],
+    [
+     "tripadvisor.jp",
+     1
+    ],
+    [
+     "rurubu.jp",
+     1
+    ],
+    [
+     "we-love-osaka.jp",
+     1
+    ],
+    [
+     "jalan.net",
+     1
+    ],
+    [
+     "mizuno-osaka.com",
+     1
+    ]
+   ],
+   "gone": 20
+  }
+ },
+ "buttons": {
+  "places-dining": [
+   [
+    "hotel",
+    5,
+    3.08
+   ],
+   [
+    "yoshoku",
+    5,
+    1.88
+   ],
+   [
+    "teishoku",
+    5,
+    1.47
+   ],
+   [
+    "washoku",
+    5,
+    1.43
+   ],
+   [
+    "italian",
+    5,
+    0.85
+   ],
+   [
+    "okonomiyaki",
+    3,
+    11.45
+   ],
+   [
+    "steak",
+    3,
+    0.98
+   ],
+   [
+    "kaisen",
+    3,
+    0.73
+   ],
+   [
+    "chuka",
+    2,
+    1.24
+   ],
+   [
+    "izakaya",
+    2,
+    0.6
+   ],
+   [
+    "takoyaki",
+    1,
+    15.27
+   ],
+   [
+    "tempura",
+    1,
+    1.36
+   ],
+   [
+    "tonkatsu",
+    1,
+    1.25
+   ],
+   [
+    "yakitori",
+    1,
+    1.06
+   ],
+   [
+    "curry",
+    1,
+    1.01
+   ],
+   [
+    "cafe",
+    1,
+    0.61
+   ],
+   [
+    "sushi",
+    1,
+    0.56
+   ],
+   [
+    "ramen",
+    1,
+    0.56
+   ],
+   [
+    "sonota",
+    6,
+    1.4
+   ]
+  ],
+  "places-cafes": [
+   [
+    "kissa",
+    14,
+    1.46
+   ],
+   [
+    "parfait",
+    10,
+    1.09
+   ],
+   [
+    "terrace",
+    4,
+    1.66
+   ],
+   [
+    "pancake",
+    3,
+    1.52
+   ],
+   [
+    "chain",
+    2,
+    2.18
+   ],
+   [
+    "coffee",
+    2,
+    0.63
+   ],
+   [
+    "matcha",
+    1,
+    0.71
+   ],
+   [
+    "morning",
+    1,
+    0.64
+   ],
+   [
+    "yoru",
+    1,
+    0.61
+   ],
+   [
+    "cafemeshi",
+    1,
+    0.25
+   ],
+   [
+    "sonota-c",
+    4,
+    0.81
+   ]
+  ]
+ },
+ "shops": [
+  {
+   "slug": "アラビヤコーヒー-jp-osaka-namba",
+   "name": "アラビヤコーヒー",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1,
+    2,
+    3,
+    5
+   ],
+   "n": 4,
+   "tags": [
+    "kissa",
+    "parfait",
+    "pancake"
+   ],
+   "labels": [
+    "shinise"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": {
+    "station": null,
+    "min": 1
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "レトロで温かみのある空間で、こだわりの自家焙煎コーヒーや名物のホットケーキ、プリンなどが味わえます。"
+    },
+    {
+     "ai": 1,
+     "ja": "ホットケーキやプリン、クリームソーダなど、昔ながらの王道メニューが楽しめます。"
+    },
+    {
+     "ai": 5,
+     "ja": "レトロな喫茶店で、自家製プリンやチーズケーキが評判。"
+    },
+    {
+     "ai": 2,
+     "ja": "法善寺近くで、街歩きの休憩にもぴったりです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "自家焙煎",
+     "ko": "지카바이센",
+     "mean": "직접 볶은 원두"
+    },
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    },
+    {
+     "ja": "ホットケーキ",
+     "ko": "홋토케키",
+     "mean": "도톰한 옛날식 팬케이크"
+    },
+    {
+     "ja": "プリン",
+     "ko": "푸린",
+     "mean": "푸딩"
+    }
+   ],
+   "read": "아라비야 커피",
+   "again": true,
+   "id": "19ac48b3c"
+  },
+  {
+   "slug": "cafe-annon-jp-osaka-namba",
+   "name": "CAFE ANNON",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1,
+    2,
+    4,
+    5
+   ],
+   "n": 4,
+   "tags": [
+    "parfait",
+    "pancake",
+    "kissa"
+   ],
+   "labels": [
+    "koshitsu"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": {
+    "station": null,
+    "min": 3
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "銅板で仕上げたふわとろスフレパンケーキや夜のシメパフェが人気の、和テイストな隠れ家カフェ。"
+    },
+    {
+     "ai": 1,
+     "ja": "注文が入ってから生地を焼き上げる、口の中でとろけるような“雲の上のパンケーキ”が大人気。"
+    },
+    {
+     "ai": 2,
+     "ja": "和テイストの落ち着いた店内で、ふわふわのパンケーキが人気。"
+    },
+    {
+     "ai": 4,
+     "ja": "飲み会のあとにスイーツを楽しめる店として紹介されています。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "パンケーキ",
+     "ko": "판케키",
+     "mean": "팬케이크"
+    },
+    {
+     "ja": "パフェ",
+     "ko": "파페",
+     "mean": "파르페"
+    },
+    {
+     "ja": "隠れ家",
+     "ko": "카쿠레가",
+     "mean": "숨은 집"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "6a6ef585c"
+  },
+  {
+   "slug": "パンケーキカフェmog-難波店-jp-osaka-namba",
+   "name": "パンケーキカフェmog 難波店",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1,
+    3,
+    4,
+    5
+   ],
+   "n": 4,
+   "tags": [
+    "pancake",
+    "parfait",
+    "kissa"
+   ],
+   "labels": [
+    "ekichika"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "ふわふわ食感の絶品パンケーキが人気の専門店。"
+    },
+    {
+     "ai": 1,
+     "ja": "ふわもち食感のバラエティ豊かなパンケーキが揃い、甘いもの好きにはたまりません。"
+    },
+    {
+     "ai": 5,
+     "ja": "ゆっくり過ごせるという声や、LINE登録でワンドリンク無料のお得感もあり、女子グループ中心ながら男性客も見られる、楽しい雰囲気が魅力です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "パンケーキ",
+     "ko": "판케키",
+     "mean": "팬케이크"
+    }
+   ],
+   "read": "팬케이크 카페 mog 난바점",
+   "again": true,
+   "id": "7e5aa7c0c"
+  },
+  {
+   "slug": "ロビーカフェ-ファシーノ-jp-osaka-namba",
+   "name": "ロビーカフェ ファシーノ",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3,
+    4,
+    5
+   ],
+   "n": 3,
+   "tags": [
+    "parfait",
+    "terrace",
+    "kissa"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 1
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "窓際からはなんばの街並みが眺められ、美味しいケーキやパフェを食べながら優雅なティータイムを過ごせます。"
+    },
+    {
+     "ai": 5,
+     "ja": "季節のフルーツを贅沢に使ったタルトやケーキが好評で、丁寧な接客も魅力。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "パフェ",
+     "ko": "파페",
+     "mean": "파르페"
+    }
+   ],
+   "read": "로비 카페 파시노",
+   "again": true,
+   "id": "d0519523c"
+  },
+  {
+   "slug": "ダマン-リュミエール-jp-osaka-namba",
+   "name": "ダマン リュミエール",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    2,
+    4
+   ],
+   "n": 2,
+   "tags": [
+    "parfait"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "紅茶とデザートを上質な空間で味わえる店です。"
+    },
+    {
+     "ai": 2,
+     "ja": "高島屋大阪店内にあるティーサロン。"
+    }
+   ],
+   "gloss": [],
+   "read": "다만 뤼미에르",
+   "again": false,
+   "id": "4fe3c83ac"
+  },
+  {
+   "slug": "chano-ma-和カフェyusoshi-chano-ma-なんば-jp-osaka-namba",
+   "name": "chano-ma 和カフェyusoshi chano-ma なんば",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "matcha",
+    "kissa",
+    "parfait"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "野菜たっぷりの定食やボリュームあるスイーツもあり、買い物の合間にも立ち寄りやすいです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "定食",
+     "ko": "테이쇼쿠",
+     "mean": "밥, 국, 반찬이 딸린 한 상"
+    }
+   ],
+   "read": "chano ma 일본식 카페 yusoshi chano ma 난바",
+   "again": true,
+   "id": "f3319e5cc"
+  },
+  {
+   "slug": "vourke-jp-osaka-namba",
+   "name": "Vourke",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "kissa",
+    "parfait"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": {
+    "station": null,
+    "min": 4
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "木の温もりが映える広々空間で、ティラミスが有名という声もあり、固めプリンやバニラアイスも評判。"
+    },
+    {
+     "ai": 1,
+     "ja": "丁寧に淹れられたドリップコーヒーと、絶品の濃厚ティラミスやベニエ(ドーナツ)が人気です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "プリン",
+     "ko": "푸린",
+     "mean": "푸딩"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "860497b6c"
+  },
+  {
+   "slug": "白玉専門店しらたまプラス-jp-osaka-namba",
+   "name": "白玉専門店しらたまプラス",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "kissa"
+   ],
+   "labels": [
+    "yoyaku"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 2
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "ピンポン玉サイズの白玉が彩り豊かに楽しめる専門店。"
+    }
+   ],
+   "gloss": [],
+   "read": "시라타마 전문점 시라타마 플러스",
+   "again": true,
+   "id": "de901aefc"
+  },
+  {
+   "slug": "cafe太陽ノ塔-nambacity店-jp-osaka-namba",
+   "name": "cafe太陽ノ塔 NAMBACITY店",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "kissa"
+   ],
+   "labels": [
+    "kozure"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 2
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "おもちゃやオムツ台など設備が充実し、店員さんが親切で居心地がいいと評判です。"
+    }
+   ],
+   "gloss": [],
+   "read": null,
+   "again": true,
+   "id": "1aa9a337c"
+  },
+  {
+   "slug": "absinthe-solaar-アブサン-ソラー-jp-osaka-namba",
+   "name": "Absinthe SOLAAR（アブサン ソラー）",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "terrace"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "テラスがあり、本格的なエスニック料理も楽しめる大人向けの隠れ家風カフェです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "隠れ家",
+     "ko": "카쿠레가",
+     "mean": "숨은 집"
+    }
+   ],
+   "read": "압생트 소라",
+   "again": false,
+   "id": "af90be83c"
+  },
+  {
+   "slug": "brooklyn-roasting-company-なんばekikan店-jp-osaka-namba",
+   "name": "BROOKLYN ROASTING COMPANY なんばEKIKAN店",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "sonota-c"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "天井が高く開放的な空間で、こだわりのコーヒーや美味しいペストリーが楽しめます。"
+    }
+   ],
+   "gloss": [],
+   "read": "BROOKLYN ROASTING COMPANY 난바 EKIKAN점",
+   "again": true,
+   "id": "794f9679c"
+  },
+  {
+   "slug": "cafe-de-la-paix-jp-osaka-namba",
+   "name": "Cafe de la Paix",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "sonota-c"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": null,
+   "again": true,
+   "id": "106af6d4c"
+  },
+  {
+   "slug": "tsuchi-jp-osaka-namba",
+   "name": "Tsuchi",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "kissa",
+    "cafemeshi"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": {
+    "lo": 2000,
+    "hi": 3000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "オープンサンドやランチ、カフェ利用まで幅広く、洗練された空間でゆっくり過ごせます。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ランチ",
+     "ko": "란치",
+     "mean": "점심"
+    }
+   ],
+   "read": null,
+   "again": false,
+   "id": "c5891b3fc"
+  },
+  {
+   "slug": "エルマーズグリーンカフェ-インザパーク-jp-osaka-namba",
+   "name": "エルマーズグリーンカフェ インザパーク",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "sonota-c"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "ショッピングの合間に、大人っぽい空間で静かに美味しいコーヒーや焼き菓子を味わいたいときにおすすめです。"
+    }
+   ],
+   "gloss": [],
+   "read": "엘마즈 그린 카페 인자 파크",
+   "again": true,
+   "id": "7e0aeb51c"
+  },
+  {
+   "slug": "カサブランカ難波リバーサイド-jp-osaka-namba",
+   "name": "カサブランカ難波リバーサイド",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    2
+   ],
+   "n": 1,
+   "tags": [
+    "yoru",
+    "terrace"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "道頓堀川沿いで、朝から夜まで営業。"
+    }
+   ],
+   "gloss": [],
+   "read": "카사블랑카 난바 리버 사이드",
+   "again": false,
+   "id": "6c0fe917c"
+  },
+  {
+   "slug": "サロン-ド-テ-アルション法善寺本店-jp-osaka-namba",
+   "name": "サロン・ド・テ アルション法善寺本店",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "parfait"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "こだわりの美味しい紅茶と、絶品のモンブランやタルト、本格的なクレープ・ガレットが楽しめます。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "モンブラン",
+     "ko": "몽블랑",
+     "mean": "밤 크림 케이크"
+    }
+   ],
+   "read": "살롱 드 테 아루숀 호젠지 본점",
+   "again": true,
+   "id": "5ff61ebac"
+  },
+  {
+   "slug": "洋食料理カフェ-ナンバリボン-jp-osaka-namba",
+   "name": "洋食料理カフェ ナンバリボン",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "kissa"
+   ],
+   "labels": [
+    "ekichika"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "駅から近いホテル内のカフェで、昭和レトロな雰囲気の中で洋食を楽しめます。"
+    }
+   ],
+   "gloss": [],
+   "read": "요쇼쿠 요리 카페 난바리본",
+   "again": false,
+   "id": "298bec58c"
+  },
+  {
+   "slug": "victoria-cafe-ビクトリアカフェ-jp-osaka-namba",
+   "name": "Victoria Cafe（ビクトリアカフェ）",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "sonota-c"
+   ],
+   "labels": [
+    "ekichika"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "駅近でゆったり過ごせる、多彩な軽食と名物ナポリタンが自慢のカフェです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    },
+    {
+     "ja": "ナポリタン",
+     "ko": "나폴리탄",
+     "mean": "케첩 스파게티"
+    }
+   ],
+   "read": "빅토리아 카페",
+   "again": false,
+   "id": "9c2f01c4c"
+  },
+  {
+   "slug": "陸カフェroom-jp-osaka-namba",
+   "name": "陸カフェROOM",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "kissa",
+    "parfait"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "2・3階がカフェスペースになっていて、焼きたてチーズケーキや季節のスイーツをその場で味わえます。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "チーズケーキ",
+     "ko": "치즈케키",
+     "mean": "치즈케이크"
+    }
+   ],
+   "read": null,
+   "again": false,
+   "id": "d8a90e69c"
+  },
+  {
+   "slug": "cora-coffee-jp-osaka-namba",
+   "name": "CORA COFFEE",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "kissa",
+    "coffee",
+    "morning"
+   ],
+   "labels": [
+    "asa"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "スペシャルティコーヒーが自慢のスタイリッシュなカフェ。"
+    }
+   ],
+   "gloss": [],
+   "read": null,
+   "again": false,
+   "id": "c0f54356c"
+  },
+  {
+   "slug": "カフェラウンジ-コアガリ-ホテルロイヤルクラシック大阪-jp-osaka-namba",
+   "name": "カフェラウンジ コアガリ/ホテルロイヤルクラシック大阪",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "kissa",
+    "parfait",
+    "terrace"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "ランチやケーキセットも好評で、落ち着いた雰囲気の中、休憩や待ち合わせにも使いやすい一軒です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ランチ",
+     "ko": "란치",
+     "mean": "점심"
+    }
+   ],
+   "read": "카페 라운지 코아가리 / 호텔 로열 클래식 오사카",
+   "again": true,
+   "id": "ca226eecc"
+  },
+  {
+   "slug": "hollys-ハーリス-なんばマルイ店-jp-osaka-namba",
+   "name": "HOLLYS（ハーリス）なんばマルイ店",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "coffee"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "韓国の人気エスプレッソカフェの日本第一号店です。"
+    }
+   ],
+   "gloss": [],
+   "read": "하리스 난바 마루이점",
+   "again": false,
+   "id": "b3391b92c"
+  },
+  {
+   "slug": "純喫茶アメリカン-jp-osaka-namba",
+   "name": "純喫茶アメリカン",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "kissa"
+   ],
+   "labels": [
+    "shinise"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "道頓堀エリアの老舗で、昭和21年に創業された歴史ある喫茶店です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "老舗",
+     "ko": "시니세",
+     "mean": "오래된 집"
+    },
+    {
+     "ja": "喫茶店",
+     "ko": "킷사텐",
+     "mean": "옛날식 다방"
+    }
+   ],
+   "read": "준킷사 아메리칸",
+   "again": true,
+   "id": "2030b886c"
+  },
+  {
+   "slug": "スターバックス-なんばスカイオ-3階店-jp-osaka-namba",
+   "name": "スターバックス なんばスカイオ 3階店",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "chain"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": null,
+   "again": false,
+   "id": "7bc8010bc"
+  },
+  {
+   "slug": "コメダ珈琲店なんば千日前店-jp-osaka-namba",
+   "name": "コメダ珈琲店なんば千日前店",
+   "leaf": "places-cafes",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "chain"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": "코메다 커피점 난바 센니치마에점",
+   "again": false,
+   "id": "bb7b4546c"
+  },
+  {
+   "slug": "551蓬莱-本店-jp-osaka-namba",
+   "name": "551蓬莱 本店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3,
+    4,
+    5
+   ],
+   "n": 3,
+   "tags": [
+    "chuka",
+    "teishoku"
+   ],
+   "labels": [
+    "gyoretsu"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 1
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "本店限定のチャーシューまんや出来立て豚まんが楽しめ、1階はテイクアウト、2・3階では中華料理や定食も味わえます。"
+    },
+    {
+     "ai": 3,
+     "ja": "1階でテイクアウトはもちろん、2階・3階のレストランでは本格的な中華料理も楽しめます。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "定食",
+     "ko": "테이쇼쿠",
+     "mean": "밥, 국, 반찬이 딸린 한 상"
+    }
+   ],
+   "read": "551 호라이 본점",
+   "again": true,
+   "id": "0ca7c2e1"
+  },
+  {
+   "slug": "なにわの味-味乃家-jp-osaka-namba",
+   "name": "なにわの味 味乃家",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "okonomiyaki",
+    "takoyaki",
+    "washoku"
+   ],
+   "labels": [
+    "gyoretsu"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "店員が焼くふわふわのお好み焼きはもちろん、明石焼や焼きそば、一品料理も人気で、ミックス焼きもおすすめです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "お好み焼き",
+     "ko": "오코노미야키",
+     "mean": "철판 부침"
+    },
+    {
+     "ja": "焼きそば",
+     "ko": "야키소바",
+     "mean": "볶음 면"
+    }
+   ],
+   "read": "나니와노아지 아지노야",
+   "again": true,
+   "id": "81f359b0"
+  },
+  {
+   "slug": "象印食堂-大阪本店-jp-osaka-namba",
+   "name": "象印食堂 大阪本店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    0,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "teishoku",
+    "washoku"
+   ],
+   "labels": [
+    "gyoretsu"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 2000,
+    "hi": 3000,
+    "open": false
+   },
+   "access": null,
+   "hours": "월~금 11:00~15:00·17:00~21:00, 토일 11:00~15:15·17:00~21:00",
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "五ツ星お米マイスターが厳選したごはんを主役に、3種のご飯食べ比べや彩り豊かな和定食が楽しめる店。"
+    },
+    {
+     "ai": 0,
+     "ja": "炊飯器「炎舞炊き」で炊き上げたご飯とおかずを味わえる定食・御膳のお店です 。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "定食",
+     "ko": "테이쇼쿠",
+     "mean": "밥, 국, 반찬이 딸린 한 상"
+    }
+   ],
+   "read": "조지루시 쇼쿠도 오사카 본점",
+   "again": true,
+   "id": "db32db9b"
+  },
+  {
+   "slug": "難波-ちょうつがひ-jp-osaka-namba",
+   "name": "難波 ちょうつがひ",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    0,
+    1
+   ],
+   "n": 2,
+   "tags": [
+    "washoku",
+    "sushi",
+    "kaisen"
+   ],
+   "labels": [
+    "koshitsu",
+    "kokyu",
+    "nagame"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 1800,
+    "hi": 5000,
+    "open": false
+   },
+   "access": null,
+   "hours": "월~일 11:00~15:30·17:00~23:00",
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "旬の魚介を使ったお造りや、名物の肉料理、記念日向けのメッセージ付きプレートプランも人気です。"
+    },
+    {
+     "ai": 0,
+     "ja": "なんばの景色を望む席やペアソファー席があり、季節の日本料理や鮨などを楽しめます 。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "お造り",
+     "ko": "오츠쿠리",
+     "mean": "모둠 회"
+    },
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    }
+   ],
+   "read": "난바 초츠가히",
+   "again": false,
+   "id": "4dc49a54"
+  },
+  {
+   "slug": "千とせ-べっかん-jp-osaka-namba",
+   "name": "千とせ べっかん",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    2,
+    4
+   ],
+   "n": 2,
+   "tags": [
+    "sonota"
+   ],
+   "labels": [
+    "gyoretsu"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "大阪らしい肉吸いと玉子かけごはんで知られる店です。"
+    },
+    {
+     "ai": 2,
+     "ja": "大阪名物「肉吸い」を食べるならここ。"
+    }
+   ],
+   "gloss": [],
+   "read": "치토세 벳칸",
+   "again": true,
+   "id": "bf9e479c"
+  },
+  {
+   "slug": "スイスホテル南海大阪-jp-osaka-namba",
+   "name": "スイスホテル南海大阪",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "hotel"
+   ],
+   "labels": [
+    "asa",
+    "yasui",
+    "kokyu",
+    "nagame",
+    "hodai"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 1
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "ホテルの最上階(36階)に位置し、大阪の街並みを一望しながらビュッフェや洗練されたグリル料理を楽しめます。"
+    },
+    {
+     "ai": 5,
+     "ja": "朝食からディナーまで楽しめます。"
+    }
+   ],
+   "gloss": [],
+   "read": "스위스 호텔 난카이 오사카",
+   "again": false,
+   "id": "ff648459"
+  },
+  {
+   "slug": "テーブル36-スイスホテル南海大阪-jp-osaka-namba",
+   "name": "テーブル36/スイスホテル南海大阪",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "hotel"
+   ],
+   "labels": [
+    "asa",
+    "yasui",
+    "kokyu",
+    "nagame",
+    "hodai"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 1
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "ホテルの最上階(36階)に位置し、大阪の街並みを一望しながらビュッフェや洗練されたグリル料理を楽しめます。"
+    },
+    {
+     "ai": 5,
+     "ja": "朝食からディナーまで楽しめます。"
+    }
+   ],
+   "gloss": [],
+   "read": "테이블 36 / 스위스 호텔 난카이 오사카",
+   "again": true,
+   "id": "32087ebf"
+  },
+  {
+   "slug": "りくろーおじさんの店-なんば本店-jp-osaka-namba",
+   "name": "りくろーおじさんの店 なんば本店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3,
+    4
+   ],
+   "n": 2,
+   "tags": [
+    "cafe"
+   ],
+   "labels": [
+    "kanko",
+    "gyoretsu"
+   ],
+   "menu": [
+    {
+     "ja": "焼きたてチーズケーキ",
+     "ko": "갓 구운 치즈케이크"
+    }
+   ],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "ふわふわでプルプルの「焼きたてチーズケーキ」が看板メニュー。"
+    },
+    {
+     "ai": 4,
+     "ja": "観光客に人気の定番店です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "チーズケーキ",
+     "ko": "치즈케키",
+     "mean": "치즈케이크"
+    },
+    {
+     "ja": "看板メニュー",
+     "ko": "간반 메뉴",
+     "mean": "대표 메뉴"
+    }
+   ],
+   "read": "리쿠로 오지산노미세 난바 본점",
+   "again": true,
+   "id": "8ddd295d"
+  },
+  {
+   "slug": "おばんざい-わびすけ-難波店-jp-osaka-namba",
+   "name": "おばんざい わびすけ 難波店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "teishoku"
+   ],
+   "labels": [
+    "gyoretsu",
+    "yasui"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "行列ができる絶品ボリュームランチ、贅沢定食がなんとワンコイン台で味わえるとのことです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "行列",
+     "ko": "교레츠",
+     "mean": "줄"
+    },
+    {
+     "ja": "ランチ",
+     "ko": "란치",
+     "mean": "점심"
+    },
+    {
+     "ja": "定食",
+     "ko": "테이쇼쿠",
+     "mean": "밥, 국, 반찬이 딸린 한 상"
+    }
+   ],
+   "read": "오반자이 와비스케 난바점",
+   "again": false,
+   "id": "37fa3edd"
+  },
+  {
+   "slug": "美津の-jp-osaka-namba",
+   "name": "美津の",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    2
+   ],
+   "n": 1,
+   "tags": [
+    "okonomiyaki"
+   ],
+   "labels": [
+    "gyoretsu"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": "なんば駅",
+    "min": 5,
+    "ko": "난바역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "人気店なので、行列は覚悟しておくとよさそうです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "行列",
+     "ko": "교레츠",
+     "mean": "줄"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "28d9dff1"
+  },
+  {
+   "slug": "千日前-はつせ-jp-osaka-namba",
+   "name": "千日前 はつせ",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "okonomiyaki"
+   ],
+   "labels": [
+    "koshitsu"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "個室の座敷に案内され、自分たちで鉄板を使ってお好み焼きを焼くスタイルのお店。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "個室",
+     "ko": "고시츠",
+     "mean": "방"
+    },
+    {
+     "ja": "お好み焼き",
+     "ko": "오코노미야키",
+     "mean": "철판 부침"
+    }
+   ],
+   "read": "센니치마에 하츠세",
+   "again": false,
+   "id": "53ce7dfa"
+  },
+  {
+   "slug": "天ぷら-まきの-難波千日前店-jp-osaka-namba",
+   "name": "天ぷら まきの 難波千日前店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "tempura",
+    "teishoku"
+   ],
+   "labels": [
+    "yasui"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "揚げたて天ぷらと止まらないご飯、贅沢な定食体験をリーズナブルに楽しめると紹介されています。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "天ぷら",
+     "ko": "텐푸라",
+     "mean": "튀김"
+    },
+    {
+     "ja": "定食",
+     "ko": "테이쇼쿠",
+     "mean": "밥, 국, 반찬이 딸린 한 상"
+    }
+   ],
+   "read": "텐푸라 마키노 난바 센니치마에점",
+   "again": false,
+   "id": "2b80adde"
+  },
+  {
+   "slug": "日本の台所-大坂浪漫亭-jp-osaka-namba",
+   "name": "日本の台所 大坂浪漫亭",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "teishoku",
+    "washoku"
+   ],
+   "labels": [
+    "shinise",
+    "koshitsu"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "ランチの御膳や、ディナー限定の土鍋ご飯と小鉢がセットになった「よるてい(夜定食)」が好評です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ランチ",
+     "ko": "란치",
+     "mean": "점심"
+    },
+    {
+     "ja": "御膳",
+     "ko": "고젠",
+     "mean": "격식 있는 한 상"
+    },
+    {
+     "ja": "ディナー",
+     "ko": "디나",
+     "mean": "저녁"
+    },
+    {
+     "ja": "定食",
+     "ko": "테이쇼쿠",
+     "mean": "밥, 국, 반찬이 딸린 한 상"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "e74653c3"
+  },
+  {
+   "slug": "bella-bocca-なんば店-jp-osaka-namba",
+   "name": "BELLA BOCCA なんば店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    0
+   ],
+   "n": 1,
+   "tags": [
+    "italian",
+    "izakaya",
+    "hotel"
+   ],
+   "labels": [
+    "hodai"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": null,
+   "hours": "월~금 11:30~14:30·17:00~23:00, 토일 11:00~15:00·17:00~23:00",
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 0,
+     "ja": "自社農園の有機無農薬野菜を使った料理やイタリアンバルメニューが楽しめるお店です。"
+    }
+   ],
+   "gloss": [],
+   "read": "BELLA BOCCA 난바점",
+   "again": true,
+   "id": "81702feb"
+  },
+  {
+   "slug": "meat-master-nakata-本店-jp-osaka-namba",
+   "name": "Meat Master NAKATA 本店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "sonota"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": "Meat Master NAKATA 본점",
+   "again": true,
+   "id": "58e550dc"
+  },
+  {
+   "slug": "to-the-herbs-なんばパークス店-jp-osaka-namba",
+   "name": "TO THE HERBS なんばパークス店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "italian"
+   ],
+   "labels": [
+    "ekichika",
+    "yasui"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "駅近くの落ち着いた雰囲気の店内で、本格的なピザやパスタ、ラザニアなどのイタリアンがリーズナブルに楽しめます。"
+    }
+   ],
+   "gloss": [],
+   "read": "TO THE HERBS 난바 파크스점",
+   "again": true,
+   "id": "5831a009"
+  },
+  {
+   "slug": "サンタ-アンジェロ-jp-osaka-namba",
+   "name": "サンタ・アンジェロ",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "italian"
+   ],
+   "labels": [
+    "shinise"
+   ],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 5000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "香ばしく焼き上げられたピッツァマルゲリータや、パルミジャーノチーズの中で仕上げるリゾット、お得なシェアセット。"
+    }
+   ],
+   "gloss": [],
+   "read": "산타 안제로",
+   "again": false,
+   "id": "83eb2a14"
+  },
+  {
+   "slug": "なにわ麺次郎-jp-osaka-namba",
+   "name": "なにわ麺次郎",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "ramen"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 1
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "貝だしの旨みが際立つラーメンが評判で、麺は細めながら味がしっかりしみているという声も。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ラーメン",
+     "ko": "라멘",
+     "mean": "국물 면"
+    }
+   ],
+   "read": "나니와 멘 지로",
+   "again": true,
+   "id": "82eada19"
+  },
+  {
+   "slug": "洋食あじと-jp-osaka-namba",
+   "name": "洋食あじと",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    2
+   ],
+   "n": 1,
+   "tags": [
+    "yoshoku",
+    "steak"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "なにわ黒牛を使ったハンバーグが看板。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ハンバーグ",
+     "ko": "함바그",
+     "mean": "햄버그스테이크"
+    }
+   ],
+   "read": "요쇼쿠 아지토",
+   "again": false,
+   "id": "e65ba4fa"
+  },
+  {
+   "slug": "italian-bar-pieno-jp-osaka-namba",
+   "name": "Italian Bar PIENO",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "italian"
+   ],
+   "labels": [
+    "yasui"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 1
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "料理はどれも満足度が高くコスパ抜群で、ピエーノスペシャルランチは売り切れもある人気ぶりです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ランチ",
+     "ko": "란치",
+     "mean": "점심"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "ac8d7bd3"
+  },
+  {
+   "slug": "カサブランカ-jp-osaka-namba",
+   "name": "カサブランカ",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    2
+   ],
+   "n": 1,
+   "tags": [
+    "sonota"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "フムスやシャワルマなど、粉もん以外を楽しみたいときに。"
+    }
+   ],
+   "gloss": [],
+   "read": "카사블랑카",
+   "again": false,
+   "id": "e208d857"
+  },
+  {
+   "slug": "グリルぶどう亭-jp-osaka-namba",
+   "name": "グリルぶどう亭",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    0
+   ],
+   "n": 1,
+   "tags": [
+    "steak",
+    "yoshoku"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": null,
+   "hours": "월~일 11:00~22:00",
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 0,
+     "ja": "肉汁あふれるハンバーグや洋食セットが楽しめる、なんばの定番洋食店です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ハンバーグ",
+     "ko": "함바그",
+     "mean": "햄버그스테이크"
+    }
+   ],
+   "read": "그릴 부도테이",
+   "again": true,
+   "id": "7e7a0bf6"
+  },
+  {
+   "slug": "牛かつ冨田-jp-osaka-namba",
+   "name": "牛かつ冨田",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "tonkatsu"
+   ],
+   "labels": [
+    "kanko"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "鉄板で自分で焼くスタイルの牛カツ店です。"
+    }
+   ],
+   "gloss": [],
+   "read": null,
+   "again": true,
+   "id": "eb424256"
+  },
+  {
+   "slug": "自由軒-難波本店-jp-osaka-namba",
+   "name": "自由軒 難波本店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "curry",
+    "yoshoku"
+   ],
+   "labels": [],
+   "menu": [
+    {
+     "ja": "名物カレー",
+     "ko": "명물 카레"
+    }
+   ],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "カレールーとご飯があらかじめ混ぜ合わされ、真ん中に生卵が乗った「名物カレー」。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "カレー",
+     "ko": "카레",
+     "mean": "카레라이스"
+    },
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    }
+   ],
+   "read": "지유켄 난바 본점",
+   "again": true,
+   "id": "1347a74b"
+  },
+  {
+   "slug": "豚足のかどや-jp-osaka-namba",
+   "name": "豚足のかどや",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "sonota"
+   ],
+   "labels": [
+    "shinise",
+    "ekichika"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": "南海難波駅",
+    "min": null,
+    "near": "近く",
+    "ko": "난카이 난바역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "トロトロに煮込まれた名物の豚足は、一度食べるとクセになる味わいです(お酒好き・ディープな雰囲気が好きな方におすすめ)。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    }
+   ],
+   "read": null,
+   "again": false,
+   "id": "602f8bdf"
+  },
+  {
+   "slug": "洋食重亭-jp-osaka-namba",
+   "name": "洋食重亭",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "yoshoku",
+    "steak"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 2
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "レトロな建物が印象的な洋食店で、名物のジューシーなハンバーグや、牛肉入りのオムライスが評判です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    },
+    {
+     "ja": "ハンバーグ",
+     "ko": "함바그",
+     "mean": "햄버그스테이크"
+    },
+    {
+     "ja": "オムライス",
+     "ko": "오므라이스",
+     "mean": "달걀로 덮은 볶음밥"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "9187c046"
+  },
+  {
+   "slug": "和牛と中華料理-けむり屋-フラワー-大阪なんば本店-jp-osaka-namba",
+   "name": "和牛と中華料理 けむり屋&フラワー 大阪なんば本店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "chuka"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "本格中華とくつろぎ空間が自慢のオシャレダイニングとされています。"
+    }
+   ],
+   "gloss": [],
+   "read": "와규토 중화요리 케무리야 & 플라워 오사카 난바 본점",
+   "again": false,
+   "id": "4482f6a1"
+  },
+  {
+   "slug": "kunsei-jp-osaka-namba",
+   "name": "KUNSEI",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "hotel"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "2023年に開業した大型ホテル内にある、モダンでスタイリッシュなレストラン。"
+    }
+   ],
+   "gloss": [],
+   "read": null,
+   "again": false,
+   "id": "787033d4"
+  },
+  {
+   "slug": "センタラグランドホテル大阪-jp-osaka-namba",
+   "name": "センタラグランドホテル大阪",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "hotel"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "2023年に開業した大型ホテル内にある、モダンでスタイリッシュなレストラン。"
+    }
+   ],
+   "gloss": [],
+   "read": "센타라 그랜드 호텔 오사카",
+   "again": false,
+   "id": "7dbe9efa"
+  },
+  {
+   "slug": "グリルキャピタル東洋亭-なんば店-jp-osaka-namba",
+   "name": "グリルキャピタル東洋亭 なんば店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "yoshoku"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "京都発の洋食店で、京都発の絶品トマトサラダと満足度抜群ランチが評判です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ランチ",
+     "ko": "란치",
+     "mean": "점심"
+    }
+   ],
+   "read": "그릴 캐피털 동양테이 난바점",
+   "again": true,
+   "id": "5ae81d8e"
+  },
+  {
+   "slug": "株式会社オペレーションファクトリー-心斎橋-ライム-jp-osaka-namba",
+   "name": "株式会社オペレーションファクトリー 心斎橋 ライム",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "italian"
+   ],
+   "labels": [
+    "hodai"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": {
+    "station": null,
+    "min": 2
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "パン食べ放題とドリンク飲み放題が評判で、メイン料理に加えて楽しめます。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "食べ放題",
+     "ko": "타베호다이",
+     "mean": "음식 무한리필"
+    },
+    {
+     "ja": "飲み放題",
+     "ko": "노미호다이",
+     "mean": "술 무한리필"
+    }
+   ],
+   "read": "주식회사 오퍼레이션 팩토리 신사이바시 라임",
+   "again": true,
+   "id": "d221b302"
+  },
+  {
+   "slug": "料理屋-紅炉庵-jp-osaka-namba",
+   "name": "料理屋 紅炉庵",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "washoku"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "上質な出汁と季節の恵み、心地よい雰囲気で楽しむ創作和食を提供しています。"
+    }
+   ],
+   "gloss": [],
+   "read": null,
+   "again": false,
+   "id": "9fe8ac94"
+  },
+  {
+   "slug": "法善寺-浅草-jp-osaka-namba",
+   "name": "法善寺 浅草",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "kaisen"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "ふぐやすっぽんなどを味わえる店で、ディナープラン人気ランキングで上位に入っています。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ふぐ",
+     "ko": "후구",
+     "mean": "복어"
+    },
+    {
+     "ja": "ディナー",
+     "ko": "디나",
+     "mean": "저녁"
+    }
+   ],
+   "read": "호젠지 아사쿠사",
+   "again": false,
+   "id": "b0ca7165"
+  },
+  {
+   "slug": "竜田屋-jp-osaka-namba",
+   "name": "竜田屋",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "kaisen",
+    "izakaya"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "魚料理が評価されている居酒屋です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "居酒屋",
+     "ko": "이자카야",
+     "mean": "술과 안주를 파는 집"
+    }
+   ],
+   "read": null,
+   "again": false,
+   "id": "c3d122ae"
+  },
+  {
+   "slug": "正起屋-nambaなんなん店-jp-osaka-namba",
+   "name": "正起屋 NAMBAなんなん店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "yakitori"
+   ],
+   "labels": [
+    "shinise"
+   ],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "焼き鳥の老舗で、秘伝ダレと伊勢赤どり使用の老舗焼き鳥専門店として知られています。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "焼き鳥",
+     "ko": "야키토리",
+     "mean": "닭꼬치"
+    },
+    {
+     "ja": "老舗",
+     "ko": "시니세",
+     "mean": "오래된 집"
+    }
+   ],
+   "read": null,
+   "again": false,
+   "id": "ef46e8ca"
+  },
+  {
+   "slug": "福太郎-なんばダイニングメゾン店-jp-osaka-namba",
+   "name": "福太郎 なんばダイニングメゾン店",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "sonota"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": "후쿠타로 난바 다이닝 메종점",
+   "again": false,
+   "id": "da3dec6a"
+  },
+  {
+   "slug": "南蛮亭-jp-osaka-namba",
+   "name": "南蛮亭",
+   "leaf": "places-dining",
+   "region": "jp-osaka-namba",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "sonota"
+   ],
+   "labels": [],
+   "menu": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [],
+   "read": null,
+   "again": false,
+   "id": "3411db40"
+  }
+ ]
+}

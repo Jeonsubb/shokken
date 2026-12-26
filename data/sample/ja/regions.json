@@ -1,0 +1,88 @@
+[
+ {
+  "slug": "jp-fukuoka-hakata",
+  "name_ko": "하카타",
+  "name_ja": "博多",
+  "name_en": "Hakata",
+  "level": "district",
+  "parent": null,
+  "count": {
+   "places-dining": 35,
+   "places-cafes": 23,
+   "places-bathhouses": 19
+  },
+  "standout": [
+   {
+    "leaf": "places-dining",
+    "id": "mizutaki",
+    "shops": 9,
+    "lift": 65.37
+   },
+   {
+    "leaf": "places-dining",
+    "id": "motsunabe",
+    "shops": 4,
+    "lift": 18.74
+   },
+   {
+    "leaf": "places-dining",
+    "id": "yakitori",
+    "shops": 4,
+    "lift": 4.47
+   }
+  ]
+ },
+ {
+  "slug": "jp-osaka-namba",
+  "name_ko": "난바",
+  "name_ja": "なんば",
+  "name_en": "Namba",
+  "level": "district",
+  "parent": null,
+  "count": {
+   "places-dining": 37,
+   "places-cafes": 25
+  },
+  "standout": [
+   {
+    "leaf": "places-dining",
+    "id": "okonomiyaki",
+    "shops": 3,
+    "lift": 11.45
+   },
+   {
+    "leaf": "places-dining",
+    "id": "hotel",
+    "shops": 5,
+    "lift": 3.08
+   }
+  ]
+ },
+ {
+  "slug": "jp-tokyo-shibuya",
+  "name_ko": "시부야",
+  "name_ja": "渋谷",
+  "name_en": "Shibuya",
+  "level": "district",
+  "parent": null,
+  "count": {
+   "places-dining": 28,
+   "places-cafes": 29,
+   "places-bathhouses": 14
+  },
+  "standout": [
+   {
+    "leaf": "places-dining",
+    "id": "chuka",
+    "shops": 3,
+    "lift": 2.46
+   },
+   {
+    "leaf": "places-dining",
+    "id": "cafe",
+    "shops": 3,
+    "lift": 2.41
+   }
+  ]
+ }
+]

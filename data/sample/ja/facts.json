@@ -1,0 +1,875 @@
+{
+ "silent": {
+  "places-dining": {
+   "mentions": 5625,
+   "terms": {
+    "yosan": {
+     "n": 1022,
+     "ex": []
+    },
+    "toho": {
+     "n": 972,
+     "ex": []
+    },
+    "eigyo": {
+     "n": 102,
+     "ex": []
+    },
+    "teikyu": {
+     "n": 38,
+     "ex": []
+    },
+    "genkin": {
+     "n": 8,
+     "ex": []
+    },
+    "card": {
+     "n": 5,
+     "ex": []
+    },
+    "gaikokugo": {
+     "n": 2,
+     "ex": []
+    },
+    "kinen": {
+     "n": 5,
+     "ex": []
+    }
+   }
+  },
+  "places-cafes": {
+   "mentions": 4801,
+   "terms": {
+    "yosan": {
+     "n": 623,
+     "ex": []
+    },
+    "toho": {
+     "n": 1005,
+     "ex": []
+    },
+    "eigyo": {
+     "n": 191,
+     "ex": []
+    },
+    "teikyu": {
+     "n": 65,
+     "ex": []
+    },
+    "genkin": {
+     "n": 11,
+     "ex": []
+    },
+    "card": {
+     "n": 4,
+     "ex": []
+    },
+    "gaikokugo": {
+     "n": 2,
+     "ex": []
+    },
+    "kinen": {
+     "n": 31,
+     "ex": []
+    }
+   }
+  },
+  "places-bathhouses": {
+   "mentions": 1771,
+   "terms": {
+    "yosan": {
+     "n": 262,
+     "ex": []
+    },
+    "toho": {
+     "n": 157,
+     "ex": []
+    },
+    "eigyo": {
+     "n": 292,
+     "ex": []
+    },
+    "teikyu": {
+     "n": 41,
+     "ex": []
+    },
+    "genkin": {
+     "n": 4,
+     "ex": []
+    },
+    "card": {
+     "n": 5,
+     "ex": []
+    },
+    "gaikokugo": {
+     "n": 0,
+     "ex": []
+    },
+    "kinen": {
+     "n": 1,
+     "ex": []
+    }
+   }
+  }
+ },
+ "agree": {
+  "places-dining": {
+   "shops": 5084,
+   "dist": {
+    "1": 4438,
+    "2": 530,
+    "3": 102,
+    "4": 13,
+    "5": 1
+   },
+   "four": 14,
+   "one": 4438,
+   "top": []
+  },
+  "places-cafes": {
+   "shops": 3821,
+   "dist": {
+    "1": 2909,
+    "2": 583,
+    "3": 238,
+    "4": 71,
+    "5": 19,
+    "6": 1
+   },
+   "four": 91,
+   "one": 2909,
+   "top": [
+    {
+     "id": "c5ae7d7fc",
+     "name": "キャンベル・アーリー 博多店",
+     "region": "jp-fukuoka-hakata",
+     "n": 5
+    }
+   ]
+  },
+  "places-bathhouses": {
+   "shops": 962,
+   "dist": {
+    "1": 523,
+    "2": 183,
+    "3": 101,
+    "4": 68,
+    "5": 72,
+    "6": 15
+   },
+   "four": 155,
+   "one": 523,
+   "top": [
+    {
+     "id": "58213fe4b",
+     "name": "みなと温泉 波葉の湯",
+     "region": "jp-fukuoka-hakata",
+     "n": 6
+    },
+    {
+     "id": "b3ac0cb9b",
+     "name": "ウェルビー福岡",
+     "region": "jp-fukuoka-hakata",
+     "n": 5
+    }
+   ]
+  }
+ },
+ "standout": [
+  {
+   "region": "jp-fukuoka-hakata",
+   "leaf": "places-dining",
+   "id": "mizutaki",
+   "shops": 9,
+   "lift": 65.37,
+   "of": 35
+  },
+  {
+   "region": "jp-osaka-namba",
+   "leaf": "places-dining",
+   "id": "okonomiyaki",
+   "shops": 3,
+   "lift": 11.45,
+   "of": 37
+  }
+ ],
+ "nation": {
+  "places-dining": {
+   "shops": 5084,
+   "buttons": [
+    [
+     "italian",
+     808
+    ],
+    [
+     "sonota",
+     587
+    ],
+    [
+     "kaisen",
+     561
+    ],
+    [
+     "french",
+     511
+    ],
+    [
+     "washoku",
+     481
+    ],
+    [
+     "teishoku",
+     467
+    ],
+    [
+     "izakaya",
+     456
+    ],
+    [
+     "steak",
+     420
+    ],
+    [
+     "yoshoku",
+     366
+    ],
+    [
+     "sushi",
+     246
+    ],
+    [
+     "ramen",
+     245
+    ],
+    [
+     "yakiniku",
+     232
+    ],
+    [
+     "cafe",
+     226
+    ],
+    [
+     "hotel",
+     223
+    ],
+    [
+     "chuka",
+     221
+    ],
+    [
+     "kyodo",
+     198
+    ],
+    [
+     "curry",
+     136
+    ],
+    [
+     "kakkoku",
+     134
+    ],
+    [
+     "yakitori",
+     130
+    ],
+    [
+     "tonkatsu",
+     110
+    ],
+    [
+     "soba",
+     104
+    ],
+    [
+     "unagi",
+     103
+    ],
+    [
+     "tempura",
+     101
+    ],
+    [
+     "nabe",
+     95
+    ],
+    [
+     "udon",
+     86
+    ],
+    [
+     "gyoza",
+     71
+    ],
+    [
+     "okonomiyaki",
+     36
+    ],
+    [
+     "motsunabe",
+     31
+    ],
+    [
+     "gyutan",
+     24
+    ],
+    [
+     "mizutaki",
+     20
+    ],
+    [
+     "jingisukan",
+     14
+    ],
+    [
+     "kushikatsu",
+     12
+    ],
+    [
+     "takoyaki",
+     9
+    ],
+    [
+     "okinawa",
+     9
+    ],
+    [
+     "champon",
+     6
+    ]
+   ]
+  },
+  "places-cafes": {
+   "shops": 3821,
+   "buttons": [
+    [
+     "kissa",
+     1461
+    ],
+    [
+     "parfait",
+     1408
+    ],
+    [
+     "sonota-c",
+     752
+    ],
+    [
+     "cafemeshi",
+     620
+    ],
+    [
+     "coffee",
+     488
+    ],
+    [
+     "terrace",
+     368
+    ],
+    [
+     "pancake",
+     302
+    ],
+    [
+     "yoru",
+     250
+    ],
+    [
+     "morning",
+     240
+    ],
+    [
+     "bakery",
+     226
+    ],
+    [
+     "matcha",
+     214
+    ],
+    [
+     "chain",
+     140
+    ],
+    [
+     "dengen",
+     128
+    ],
+    [
+     "hon",
+     105
+    ]
+   ]
+  },
+  "places-bathhouses": {
+   "shops": 962,
+   "buttons": [
+    [
+     "sauna",
+     746
+    ],
+    [
+     "onsen",
+     354
+    ],
+    [
+     "super",
+     270
+    ],
+    [
+     "kashikiri",
+     167
+    ],
+    [
+     "higaeri",
+     160
+    ],
+    [
+     "sento",
+     144
+    ],
+    [
+     "roten",
+     130
+    ],
+    [
+     "shinya",
+     91
+    ],
+    [
+     "sonota-b",
+     52
+    ]
+   ]
+  }
+ },
+ "again": {
+  "from": "2026-11-08",
+  "to": "2026-11-29",
+  "places-dining": {
+   "questions": 162,
+   "before": 6784,
+   "now": 5084,
+   "kept": 2276,
+   "fresh": 2808
+  },
+  "places-cafes": {
+   "questions": 155,
+   "before": 4670,
+   "now": 3821,
+   "kept": 2149,
+   "fresh": 1672
+  },
+  "places-bathhouses": {
+   "questions": 52,
+   "before": 1236,
+   "now": 962,
+   "kept": 693,
+   "fresh": 269
+  }
+ },
+ "cited": {
+  "places-dining": {
+   "answers": 746,
+   "withCite": 588,
+   "top": [
+    [
+     "retty.me",
+     206
+    ],
+    [
+     "restaurant.ikyu.com",
+     174
+    ],
+    [
+     "tabelog.com",
+     158
+    ],
+    [
+     "nap-camp.com",
+     74
+    ],
+    [
+     "hitosara.com",
+     72
+    ],
+    [
+     "hotpepper.jp",
+     62
+    ],
+    [
+     "tabiiro.jp",
+     56
+    ],
+    [
+     "tripadvisor.jp",
+     55
+    ],
+    [
+     "rtrp.jp",
+     51
+    ],
+    [
+     "ozmall.co.jp",
+     39
+    ]
+   ]
+  },
+  "places-cafes": {
+   "answers": 710,
+   "withCite": 564,
+   "top": [
+    [
+     "retty.me",
+     188
+    ],
+    [
+     "tabelog.com",
+     114
+    ],
+    [
+     "nap-camp.com",
+     114
+    ],
+    [
+     "rtrp.jp",
+     107
+    ],
+    [
+     "lemon8-app.com",
+     67
+    ],
+    [
+     "google.com",
+     62
+    ],
+    [
+     "jalan.net",
+     43
+    ],
+    [
+     "aumo.jp",
+     43
+    ],
+    [
+     "instagram.com",
+     39
+    ],
+    [
+     "tabiiro.jp",
+     28
+    ]
+   ]
+  },
+  "places-bathhouses": {
+   "answers": 276,
+   "withCite": 238,
+   "top": [
+    [
+     "nap-camp.com",
+     84
+    ],
+    [
+     "asoview.com",
+     64
+    ],
+    [
+     "sauna.travel",
+     57
+    ],
+    [
+     "onsen.nifty.com",
+     53
+    ],
+    [
+     "sauna-ikitai.com",
+     49
+    ],
+    [
+     "kimoty.com",
+     36
+    ],
+    [
+     "jalan.net",
+     33
+    ],
+    [
+     "travel.yahoo.co.jp",
+     30
+    ],
+    [
+     "google.com",
+     18
+    ],
+    [
+     "vokka.jp",
+     16
+    ]
+   ]
+  }
+ },
+ "known": {
+  "answers": 746,
+  "names": [
+   {
+    "ko": "이치란",
+    "ja": "一蘭",
+    "answers": 2,
+    "at": [
+     94,
+     687
+    ],
+    "regions": [
+     "jp-fukuoka-hakata"
+    ]
+   },
+   {
+    "ko": "잇푸도",
+    "ja": "一風堂",
+    "answers": 0,
+    "at": [],
+    "regions": []
+   },
+   {
+    "ko": "규카츠 모토무라",
+    "ja": "牛かつ もと村",
+    "answers": 0,
+    "at": [],
+    "regions": []
+   },
+   {
+    "ko": "스시잔마이",
+    "ja": "すしざんまい",
+    "answers": 0,
+    "at": [],
+    "regions": []
+   },
+   {
+    "ko": "스시로",
+    "ja": "スシロー",
+    "answers": 0,
+    "at": [],
+    "regions": []
+   },
+   {
+    "ko": "쿠라스시",
+    "ja": "くら寿司",
+    "answers": 0,
+    "at": [],
+    "regions": []
+   },
+   {
+    "ko": "요시노야",
+    "ja": "吉野家",
+    "answers": 1,
+    "at": [
+     66
+    ],
+    "regions": []
+   },
+   {
+    "ko": "스키야",
+    "ja": "すき家",
+    "answers": 0,
+    "at": [],
+    "regions": []
+   },
+   {
+    "ko": "코코이치방야",
+    "ja": "CoCo壱番屋",
+    "answers": 0,
+    "at": [],
+    "regions": []
+   },
+   {
+    "ko": "마루가메 제면",
+    "ja": "丸亀製麺",
+    "answers": 0,
+    "at": [],
+    "regions": []
+   },
+   {
+    "ko": "토리키조쿠",
+    "ja": "鳥貴族",
+    "answers": 1,
+    "at": [
+     455
+    ],
+    "regions": []
+   },
+   {
+    "ko": "사이제리야",
+    "ja": "サイゼリヤ",
+    "answers": 1,
+    "at": [
+     459
+    ],
+    "regions": []
+   },
+   {
+    "ko": "야바톤",
+    "ja": "矢場とん",
+    "answers": 5,
+    "at": [
+     15,
+     16,
+     19,
+     20,
+     22
+    ],
+    "regions": []
+   },
+   {
+    "ko": "세카이노 야마짱",
+    "ja": "世界の山ちゃん",
+    "answers": 4,
+    "at": [
+     5,
+     19,
+     20,
+     26
+    ],
+    "regions": []
+   },
+   {
+    "ko": "카니도라쿠",
+    "ja": "かに道楽",
+    "answers": 3,
+    "at": [
+     372,
+     377,
+     426
+    ],
+    "regions": []
+   },
+   {
+    "ko": "551 호라이",
+    "ja": "551蓬莱",
+    "answers": 3,
+    "at": [
+     390,
+     391,
+     395
+    ],
+    "regions": [
+     "jp-osaka-namba"
+    ]
+   },
+   {
+    "ko": "쿠시카츠 다루마",
+    "ja": "串かつ だるま",
+    "answers": 3,
+    "at": [
+     402,
+     403,
+     436
+    ],
+    "regions": []
+   },
+   {
+    "ko": "조조엔",
+    "ja": "叙々苑",
+    "answers": 6,
+    "at": [
+     203,
+     223,
+     367,
+     386,
+     483,
+     551
+    ],
+    "regions": []
+   },
+   {
+    "ko": "텐푸라 히라오",
+    "ja": "天麩羅処 ひらお",
+    "answers": 3,
+    "at": [
+     94,
+     107,
+     113
+    ],
+    "regions": [
+     "jp-fukuoka-hakata"
+    ]
+   },
+   {
+    "ko": "효탄스시",
+    "ja": "ひょうたん寿司",
+    "answers": 1,
+    "at": [
+     107
+    ],
+    "regions": []
+   },
+   {
+    "ko": "간소 하카타 멘타이주",
+    "ja": "元祖博多めんたい重",
+    "answers": 1,
+    "at": [
+     107
+    ],
+    "regions": []
+   },
+   {
+    "ko": "신신 라멘",
+    "ja": "博多らーめん ShinShin",
+    "answers": 2,
+    "at": [
+     108,
+     114
+    ],
+    "regions": []
+   }
+  ]
+ },
+ "ai": [
+  {
+   "id": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "provider": "Google",
+   "asked": 369,
+   "answered": 93,
+   "shops": 570
+  },
+  {
+   "id": "serpapi/google-ai-mode",
+   "name": "Google AI Mode",
+   "provider": "Google",
+   "asked": 369,
+   "answered": 365,
+   "shops": 2012
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "provider": "OpenAI",
+   "asked": 369,
+   "answered": 369,
+   "shops": 1521
+  },
+  {
+   "id": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "provider": "Google",
+   "asked": 369,
+   "answered": 369,
+   "shops": 2508
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic",
+   "asked": 369,
+   "answered": 369,
+   "shops": 4844
+  },
+  {
+   "id": "yahoo-japan/agent-i",
+   "name": "Yahoo! JAPAN Agent i",
+   "provider": "Yahoo! JAPAN",
+   "asked": 369,
+   "answered": 167,
+   "shops": 1503
+  }
+ ]
+}

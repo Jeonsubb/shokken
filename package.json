@@ -1,0 +1,22 @@
+{
+  "name": "shokken",
+  "version": "1.0.0",
+  "private": true,
+  "description": "식권 자판기: 일본어로 물었을 때 AI가 추천한 일본 맛집을 음식 버튼으로 뽑는 정적 사이트. 출처: GenRank.com",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "fetch": "node src/fetch.mjs --previous",
+    "digest": "node src/digest.mjs",
+    "extra": "node src/extra.mjs",
+    "build": "node src/build.mjs",
+    "font": "python3 src/font.py",
+    "og": "python3 src/og.py",
+    "sample": "node src/build.mjs --sample && python3 src/font.py && python3 src/og.py",
+    "all": "npm run fetch && npm run digest && npm run extra && npm run build && npm run font && npm run og",
+    "test": "node --test test/*.test.mjs",
+    "serve": "python3 -m http.server 8000 --bind 127.0.0.1 --directory site"
+  }
+}

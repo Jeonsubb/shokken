@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+node_modules/
+.cache/
+data/ja/
+data/status.json
+site/
+tools/
+*.log
+.DS_Store
+__pycache__/

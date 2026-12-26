@@ -1,0 +1,219 @@
+// 화면 조각. build.mjs 가 자료를 넣어 HTML 로 만든다. 본문은 모두 첫 HTML 에 들어 있고, app.js 는 누르는 동작만 맡는다.
+import { BUTTON, BUTTONS, PANELS } from '../dict/buttons.mjs';
+import { LABELS } from '../dict/labels.mjs';
+import { prefOf } from '../dict/pref.mjs';
+
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const num = (n) => Number(n).toLocaleString('ko-KR');
+export const ja = (s) => `<span lang="ja">${esc(s)}</span>`;
+const LABEL = Object.fromEntries(LABELS.map((l) => [l.id, l]));
+export const PANEL = Object.fromEntries(PANELS.map((p) => [p.leaf, p]));
+export const unit = (leaf) => (leaf === 'places-bathhouses' ? '곳' : '집');
+/** 받침이 있으면 앞의 것, 없으면 뒤의 것: josa('소바', '이', '가') -> 가 */
+export const josa = (w, a, b) => { const c = String(w).replace(/[^가-힣0-9A-Za-z]+$/, '').slice(-1).charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 ? (c % 28 ? a : b) : b; };
+
+export const GR = 'https://www.genrank.com/ko-kr';
+export const grEntity = (slug) => `${GR}/e/${encodeURIComponent(slug)}`;
+export const grQuestion = (slug) => `${GR}/q/${slug}`;
+export const grRegion = (leaf, region) => `${GR}/c/${leaf}/r/${region}`;
+export const mapUrl = (name, region) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${region.name_ja}`)}`;
+
+/** 판 이름: GenRank.com 이 부르는 대로 측정을 마친 날짜로 적고, 측정한 주를 함께 적는다 */
+export function editionText(ed) {
+  const w = ed.week.split('-').map(Number);
+  const week = `${w[1]}월 ${w[2]}일 주 측정`;
+  if (!ed.run_completed_at) return `${w[0]}년 ${week}`;
+  const d = new Date(new Date(ed.run_completed_at).getTime() + 9 * 3600e3);
+  return `${d.getUTCFullYear()}년 ${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 판(${week})`;
+}
+export function wonText(yen, rate) {
+  const v = Math.round((yen * rate) / 100) * 100;
+  if (v < 10000) return `${num(v)}원`;
+  const man = Math.floor(v / 10000), rest = v % 10000;
+  return rest ? `${num(man)}만 ${num(rest)}원` : `${num(man)}만 원`;
+}
+export function budgetText(b, rate) {
+  if (!b) return null;
+  const yen = b.lo === b.hi ? `¥${num(b.lo)}${b.open ? '부터' : ''}` : `¥${num(b.lo)}~${num(b.hi)}`;
+  const won = b.lo === b.hi ? `약 ${wonText(b.lo, rate)}` : `약 ${wonText(b.lo, rate)}~${wonText(b.hi, rate)}`;
+  return { yen, won };
+}
+const NEAR = { 直結: (s) => `${s}과 바로 이어져요`, すぐ: (s) => `${s} 바로 앞`, 前: (s) => `${s} 앞`, 近く: (s) => `${s} 근처` };
+export function accessText(a) {
+  if (!a) return null;
+  const st = a.station ? (a.ko ? `${esc(a.ko)}(${ja(a.station)})` : ja(a.station)) : '';
+  if (a.min != null) return `${st || '가까운 역'}에서 걸어서 ${a.min}분`;
+  return st ? (NEAR[a.near] || NEAR['近く'])(st) : null;
+}
+/** 2026-11-29 -> 11월 29일 */
+export const monthDay = (iso) => { const [, m, d] = iso.split('-').map(Number); return `${m}월 ${d}일`; };
+export const kindText = (t) => t.tags.map((id) => BUTTON[id]).filter(Boolean);
+/** 식권 주소: AI 두 곳 이상이 추천한 집은 쪽이 따로 있고, 나머지는 동네 자판기 안의 자리로 간다 */
+export const ticketPath = (t) => (t.n >= 2 ? `/shop/${t.id}/` : `/r/${t.region}/#${PANEL[t.leaf].id}/${t.tags[0]}/${t.id}`);
+
+/** 식권 한 장. all 이면 AI 마다 한 문장씩 모두 보인다(가게 쪽) */
+export function ticket(t, c, { all = false, heading = 'h3' } = {}) {
+  const region = c.region(t.region);
+  const kinds = kindText(t), main = kinds[0];
+  const b = budgetText(t.budget, c.fx.rate), acc = accessText(t.access);
+  const labels = t.labels.map((id) => LABEL[id]?.ko).filter(Boolean);
+  const ais = t.ai.map((i) => c.ed.ais[i].name).join(', ');
+  const rows = [
+    b ? `<div><dt>값</dt><dd>${b.yen} <span class="won" data-lo="${t.budget.lo}" data-hi="${t.budget.hi}">${b.won}</span></dd></div>` : '',
+    acc ? `<div><dt>가는 길</dt><dd>${acc}</dd></div>` : '',
+    t.hours || t.closed ? `<div><dt>여는 때</dt><dd>${esc([t.hours, t.closed ? (/요일$/.test(t.closed) ? `${t.closed}에 쉼` : t.closed) : ''].filter(Boolean).join(', '))}</dd></div>` : '',
+    t.menu.length ? `<div><dt>메뉴</dt><dd>${t.menu.map((m) => (m.ko ? `<span class="mn">${esc(m.ko)} <small lang="ja">${esc(m.ja)}</small></span>` : `<span class="mn" lang="ja">${esc(m.ja)}</span>`)).join('')}</dd></div>` : '',
+    labels.length ? `<div><dt>이런 집</dt><dd>${esc(labels.join(', '))}</dd></div>` : '',
+  ].join('');
+  const quotes = (all ? t.quotes : t.quotes.slice(0, 1)).map((q) => `<figure class="tk-say"><blockquote lang="ja">${esc(q.ja)}</blockquote><figcaption>${esc(c.ed.ais[q.ai].name)}의 답에서 <button type="button" class="link" data-tr>우리말로 보기</button></figcaption></figure>`).join('');
+  const gloss = t.gloss.length && t.quotes.length ? `<p class="tk-gloss">${t.gloss.map((g) => `<span>${ja(g.ja)} ${esc(g.ko)}${g.mean === g.ko ? '' : `, ${esc(g.mean)}`}</span>`).join(' ')}</p>` : '';
+  const data = { id: t.id, name: t.name, read: t.read || '', leaf: t.leaf, region: t.region, rko: region.name_ko, rja: region.name_ja, kind: main?.ko || '', menu: t.menu, url: ticketPath(t) };
+  const name = t.read ? `${esc(t.read)}<small lang="ja">${esc(t.name)}</small>` : `<span lang="ja">${esc(t.name)}</span>`;
+  return `<li class="ticket" id="t-${t.id}" data-tags="${t.tags.join(' ')}" data-t='${esc(JSON.stringify(data))}'>
+<p class="tk-top paper-${main?.paper || 'meshi'}"><span lang="ja">食券</span><b>${esc(main?.ko || '')}</b><span class="tk-where">${esc(region.name_ko)}</span></p>
+<div class="tk-body">
+<${heading} class="tk-name">${name}</${heading}>
+<p class="tk-ai"><b>AI ${t.n}곳이 추천</b> ${esc(ais)}</p>
+${t.again ? '<p class="tk-again">지난번 측정에서도 추천받은 집이에요</p>' : ''}
+${rows ? `<dl class="tk-rows">${rows}</dl>` : ''}
+${quotes}${gloss}
+<p class="tk-foot"><a href="${esc(mapUrl(t.name, region))}" rel="noopener">지도에서 찾기</a> <a href="${esc(grEntity(t.slug))}" rel="noopener">GenRank.com에서 보기</a> <span>${esc(c.edShort)}</span></p>
+</div>
+</li>`;
+}
+
+/** 자판기 버튼 */
+export function key(bt, shops, lift, big) {
+  const why = big ? `<span class="key-why">전국 평균보다 ${lift >= 10 ? Math.round(lift) : lift.toFixed(1)}배 자주 나와요</span>` : '';
+  return `<button class="key paper-${bt.paper}${big ? ' is-big' : ''}" type="button" data-button="${bt.id}" aria-pressed="false" title="${esc(bt.gloss)}"><span class="key-ko">${esc(bt.ko)}</span><span class="key-ja" lang="ja">${esc(bt.ja)}</span>${why}<span class="key-n">${shops}${unit(bt.leaf)}</span></button>`;
+}
+const soldKey = (b, c) => `<a class="key is-sold" href="${c.base}/d/${b.id}/" title="${esc(b.ko)} 추천이 많은 동네 보기"><span class="key-ko">${esc(b.ko)}</span><span class="key-ja" lang="ja">${esc(b.ja)}</span><span class="key-n" lang="ja">売切</span></a>`;
+
+/** 식권 나오는 곳 */
+export const tray = (tickets, { single = false } = {}) => `<div class="tray${single ? ' is-open' : ''}">
+<p class="tray-bar"><span lang="ja">取出口</span><b data-tray-count>${single ? '식권 한 장' : ''}</b>${single ? '' : '<button type="button" class="tray-toggle" data-toggle aria-expanded="false">펼치기</button>'}</p>
+<ol class="tickets">
+${tickets}
+</ol>
+<div class="tray-acts"><button class="btn btn-red" type="button" data-show>점원에게 보여주기</button><a class="btn" data-map href="#" rel="noopener">지도</a><button class="btn" type="button" data-keep aria-pressed="false">담기</button><button class="btn" type="button" data-send>보내기</button>${single ? '' : '<button class="btn" type="button" data-prev>이전</button><button class="btn btn-next" type="button" data-next>다음 식권</button>'}</div>
+</div>`;
+
+/** 자판기 한 대 (동네 하나) */
+export function machine(R, c, { home = false } = {}) {
+  const [prefJa, prefKo] = prefOf(R.slug);
+  const panels = PANELS.filter((p) => R.count[p.leaf]);
+  const tabs = `<nav class="tabs" aria-label="무엇을 뽑을지">${panels.map((p, i) => `<a href="#${p.id}" data-tab="${p.id}"${i ? '' : ' aria-current="true"'}>${p.ko}<span lang="ja">${p.ja}</span><i>${R.count[p.leaf]}</i></a>`).join('')}</nav>`;
+  const body = panels.map((p, pi) => {
+    const Q = R.questions[p.leaf];
+    const shops = R.shops.filter((t) => t.leaf === p.leaf);
+    const list = R.buttons[p.leaf];
+    const standout = R.standout.find((s) => s.leaf === p.leaf);
+    const first = standout ? standout.id : list[0][0];
+    const ordered = [...list].sort((a, b) => (b[0] === first) - (a[0] === first));
+    const keys = ordered.map(([id, n, lift]) => key(BUTTON[id], n, lift, id === first && !!standout)).join('');
+    const order = c.nation[p.leaf];
+    const none = BUTTONS.filter((b) => b.leaf === p.leaf && b.re && !list.some((x) => x[0] === b.id)).sort((a, b) => (order[b.id] || 0) - (order[a.id] || 0));
+    const any = `<button class="key is-any" type="button" data-any title="무엇이 나올지는 자판기 마음"><span class="key-ko">아무거나</span><span class="key-ja" lang="ja">おまかせ</span><span class="key-n">${shops.length}${unit(p.leaf)}</span></button>`;
+    const answered = Q.answers.filter((a) => a.ok).length;
+    return `<section class="panel" id="${p.id}" data-leaf="${p.leaf}" data-first="${first}"${pi ? ' data-later' : ''} aria-label="${p.ko}">
+<div class="keys">${keys}${any}${none.slice(0, 3).map((b) => soldKey(b, c)).join('')}</div>
+${tray(shops.map((t) => ticket(t, c)).join('\n'))}
+<p class="asked">물어본 말 <q lang="ja">${esc(Q.text)}</q> AI ${Q.answers.length}곳 중 ${answered}곳이 답했어요. <a href="${esc(grQuestion(Q.slug))}" rel="noopener">GenRank.com에서 답 전체 보기</a></p>
+</section>`;
+  }).join('\n');
+  const H = home ? 'h2' : 'h1';
+  return `<div class="machine" data-region="${R.slug}" data-rko="${esc(R.name_ko)}"${home ? ' data-home' : ''}>
+<p class="led" role="status" data-led><span lang="ja">食券をお求めください</span></p>
+<div class="plate"><${H} class="plate-name">${esc(R.name_ko)} ${ja(R.name_ja)}${home ? '' : '<span class="sr"> 식권 자판기</span>'}</${H}><p>${esc(prefKo)}, 식권 ${panels.reduce((s, p) => s + R.count[p.leaf], 0)}장</p></div>
+${tabs}
+${body}
+</div>`;
+}
+
+/** 식당 답 한 편이 전등 하나. 이름을 누르면 그 이름이 나온 답에 불이 들어온다. 자바스크립트가 없으면 첫 이름만 켜져 있다 */
+export function lamps(known, c, names = known.names) {
+  const led = (k) => `${k.ko} ${known.answers}편 중 ${k.answers}편`;
+  const say = (k) => { const at = k.regions.filter((s) => c.region(s)); return at.length ? `${at.map((s) => `<a href="${c.base}/r/${s}/">${esc(c.region(s).name_ko)}</a>`).join(', ')}${josa(c.region(at.at(-1)).name_ko, '을', '를')} 묻는 말에 나왔어요.` : k.answers ? '' : '한 번도 나오지 않았어요.'; };
+  const on = new Set(names[0].at);
+  return `<div class="lamps" data-lamps='${esc(JSON.stringify(names.map((k) => ({ at: k.at, led: led(k), say: say(k) }))))}'>
+<div class="lamp-names" role="group" aria-label="찾아볼 이름">${names.map((k, i) => `<button class="chip" type="button" data-lamp="${i}" aria-pressed="${!i}">${esc(k.ko)}</button>`).join('')}</div>
+<div class="lamp-board"><p class="lamp-led" role="status">${esc(led(names[0]))}</p><p class="bulbs" aria-hidden="true">${Array.from({ length: known.answers }, (_, i) => (on.has(i) ? '<i class="on"></i>' : '<i></i>')).join('')}</p></div>
+<p class="lamp-say">${say(names[0])}</p></div>`;
+}
+
+/** 동네를 고르는 띠. 지금 동네, 이웃 동네, 널리 가는 동네 순 */
+export function towns(slug, c) {
+  const r = c.region(slug);
+  const near = [r.parent && c.region(r.parent), ...c.children(slug), ...(r.parent ? c.children(r.parent).filter((x) => x.slug !== slug) : [])].filter(Boolean);
+  const popular = ['jp-fukuoka-hakata', 'jp-osaka-namba', 'jp-tokyo-shinjuku', 'jp-kyoto-kyoto-station', 'jp-hokkaido-sapporo', 'jp-okinawa-naha', 'jp-aichi-nagoya', 'jp-hyogo-kobe', 'jp-tokyo-shibuya', 'jp-hiroshima'].map((s) => c.region(s)).filter(Boolean);
+  const list = [r, ...near, ...popular].filter((x, i, a) => a.findIndex((y) => y.slug === x.slug) === i).slice(0, 12);
+  return `<nav class="towns" aria-label="동네 고르기"><a class="chip is-all" href="${c.base}/regions/">동네 ${c.ed.counts.regions}곳</a><button class="chip" type="button" data-near>내 주변</button>${list.map((x) => `<a class="chip" href="${c.base}/r/${x.slug}/"${x.slug === slug ? ' aria-current="page"' : ''}>${esc(x.name_ko)}</a>`).join('')}</nav>`;
+}
+
+/** 일본 지도 위의 동네 점. dots: [{ slug, r, paper, title }], labels: [{ slug, text, dx, dy, anchor }] */
+export function mapSvg(c, dots, labels = [], { id = 'map', title = '일본 지도' } = {}) {
+  const W = 360, H = 392, k = 24.8, cos = Math.cos((37.5 * Math.PI) / 180);
+  const main = ([x, y]) => [((x - 129.3) * cos * k + 8), ((45.75 - y) * k + 4)];
+  const oki = ([x, y]) => [((x - 126.6) * cos * k + 14), ((28.0 - y) * k + 14)]; // 오키나와는 왼쪽 위 칸에 옮겨 그린다
+  const isOki = ([, y]) => y < 28.6;
+  const f = (n) => n.toFixed(1);
+  const rings = c.coast.rings.filter((r) => !isOki(r[0]) || (r[0][0] > 126.6 && r[0][1] < 27.6 && r[0][1] > 25.8)).map((r) => { const to = isOki(r[0]) ? oki : main; return `M${r.map((p) => to(p).map(f).join(' ')).join('L')}Z`; }).join('');
+  const at = (slug) => { const g = c.geo[slug]; if (!g || g.lat == null) return null; const p = [g.lon, g.lat]; return isOki(p) ? oki(p) : main(p); };
+  const seen = dots.map((d) => ({ ...d, p: at(d.slug) })).filter((d) => d.p).sort((a, b) => b.r - a.r);
+  const marks = seen.map((d) => `<a href="${c.base}/r/${d.slug}/${d.hash || ''}" aria-label="${esc(d.title)}"><circle cx="${f(d.p[0])}" cy="${f(d.p[1])}" r="${f(d.r)}" class="fill-${d.paper}"><title>${esc(d.title)}</title></circle></a>`).join('');
+  const texts = labels.map((l) => { const p = at(l.slug); if (!p) return ''; const x = p[0] + l.dx, y = p[1] + l.dy; return `<g class="map-label" aria-hidden="true"><line x1="${f(p[0])}" y1="${f(p[1])}" x2="${f(x)}" y2="${f(y)}"/><text x="${f(l.anchor === 'middle' ? x : x + (l.anchor === 'end' ? -3 : 3))}" y="${f(l.anchor === 'middle' ? y - 4 : y + 4)}" text-anchor="${l.anchor || 'start'}"><tspan class="map-town">${esc(l.town)}</tspan> ${esc(l.text)}</text></g>`; }).join('');
+  return `<svg class="map" id="${id}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(title)}"><path class="map-land" d="${rings}"/><path class="map-box" d="M4 4H112V72H4Z"/>${texts}${marks}</svg>`;
+}
+
+export function head({ title, desc, url, image, c, type = 'website', jsonld = null, noindex = false }) {
+  return `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${esc(url)}">
+<meta property="og:type" content="${type}">
+<meta property="og:site_name" content="식권 자판기">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${esc(url)}">
+<meta property="og:image" content="${esc(image)}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="${c.base}/manifest.webmanifest">
+<link rel="icon" href="${c.base}/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${c.base}/icon-180.png">
+<link rel="preload" href="${c.base}/fonts/sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${c.base}/style.css?v=${c.v}">
+${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>\n` : ''}<script>document.documentElement.className='js'</script>
+</head>`;
+}
+
+export function page(opts, body) {
+  const { c } = opts;
+  return `${head(opts)}
+<body data-base="${c.base}" data-fx="${c.fx.rate}" data-fx-date="${c.fx.date}" data-week="${c.ed.week}">
+<a class="skip" href="#main">본문으로</a>
+<header class="top"><a class="brand" href="${c.base}/"><span lang="ja">食券</span>식권 자판기</a><nav aria-label="바로가기"><a href="${c.base}/regions/">동네</a><a href="${c.base}/facts/">알아낸 것</a><a class="mine" href="${c.base}/wallet/">내 식권 <b data-wallet-count>0</b></a></nav></header>
+<main id="main">
+${c.ed.sample ? `<p class="notice">견본 자료로 만든 사이트예요. 동네 ${c.ed.counts.regions}곳만 들어 있어요.</p>\n` : ''}<p class="notice" data-api-notice${c.status.ok === false ? '' : ' hidden'}>GenRank.com에서 새 자료를 받지 못해 ${esc(c.edText)} 자료를 그대로 보여 드려요.</p>
+<p class="notice" data-day-notice hidden></p>
+<p class="notice" data-near-state hidden></p>
+${body}
+</main>
+<footer class="foot">
+<nav aria-label="다른 쪽"><a href="${c.base}/">자판기</a><a href="${c.base}/regions/">동네 ${c.ed.counts.regions}곳</a><a href="${c.base}/facts/">답을 세어 알아낸 것</a><a href="${c.base}/wallet/">내 식권</a><a href="${c.base}/about/">만든 방법과 한계</a></nav>
+<p>출처: <a href="${GR}" rel="noopener">GenRank.com</a> 일본 지수 ${esc(c.edText)}. AI가 추천했다는 뜻이지 맛이나 품질의 순위가 아니에요. 값, 여는 때, 가는 길은 AI의 답에 적힌 내용이라 지금과 다를 수 있으니 가기 전에 지도에서 확인하세요.</p>
+<p>원화는 <span data-fx-note>${esc(c.fx.date)} 환율(100엔 = ${num(Math.round(c.fx.rate * 100))}원, 유럽중앙은행)</span>로 계산했어요. 동네 위치는 <a href="https://www.geonames.org" rel="noopener">GeoNames</a>(CC BY 4.0)에서 찾았어요.</p>
+</footer>
+<p class="toast" role="status" hidden></p>
+<script src="${c.base}/app.js?v=${c.v}" defer></script>
+</body>
+</html>
+`;
+}

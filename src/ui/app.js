@@ -1,0 +1,376 @@
+// 식권 자판기의 동작. 자바스크립트가 꺼져 있어도 버튼 이름과 식권은 모두 보인다(첫 HTML 에 있다).
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const WORDS = /*WORDS*/null;
+  const base = document.body.dataset.base || '';
+  const demo = new URLSearchParams(location.search).get('demo'); // 안 될 때의 화면을 미리 보는 주소: ?demo=slow|fail|empty|api|nogeo|novoice|day
+  const STORE = 'shokken.v1';
+  const read = () => { try { return { kept: {}, ...JSON.parse(localStorage.getItem(STORE)) }; } catch { return { kept: {} }; } };
+  const write = (s) => { try { localStorage.setItem(STORE, JSON.stringify(s)); return true; } catch { toast('이 브라우저에는 식권을 담아 둘 수 없어요. 저장이 막혀 있어요.'); return false; } };
+  const num = (n) => Number(n).toLocaleString('ko-KR');
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = () => matchMedia('(min-width: 900px)').matches;
+  const josa = (w, a, b) => { const c = String(w).slice(-1).charCodeAt(0) - 0xac00; return c >= 0 && c < 11172 && c % 28 ? a : b; };
+
+  let toastTimer;
+  function toast(msg) {
+    const t = $('.toast'); if (!t) return;
+    ($('dialog[open]') || document.body).append(t); // 점원 화면은 맨 위 층에 떠서, 그 안에 넣지 않으면 가려진다
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 3600);
+  }
+  const countKept = () => { const n = Object.values(read().kept).filter((k) => !k.torn).length; $$('[data-wallet-count]').forEach((el) => { el.textContent = n; }); };
+
+  /** 자료 받기. 0.4초 뒤 "받는 중", 3초 뒤 "느려요", 15초가 넘거나 끊기면 다시 받기 단추를 box 에 띄운다 */
+  async function load(path, box, what) {
+    const say = (kind, msg) => { if (box) { box.hidden = false; box.dataset.kind = kind; box.innerHTML = msg; } };
+    const t1 = setTimeout(() => say('wait', `${what} 받고 있어요.`), 400);
+    const t2 = setTimeout(() => say('wait', `연결이 느려요. ${what} 계속 받고 있어요.`), 3000);
+    try {
+      if (demo === 'slow') await new Promise((r) => setTimeout(r, 4500));
+      if (demo === 'fail') throw new Error('demo');
+      const ctl = new AbortController(); const t3 = setTimeout(() => ctl.abort(), 15000);
+      const res = await fetch(base + path, { signal: ctl.signal }); clearTimeout(t3);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      if (box) box.hidden = true;
+      return json;
+    } catch (e) {
+      say('bad', `${what} 받지 못했어요. ${navigator.onLine === false ? '인터넷이 끊겨 있어요.' : '잠시 뒤에 다시 눌러 주세요.'} <button class="link" type="button" data-retry>다시 받기</button>`);
+      throw e;
+    } finally { clearTimeout(t1); clearTimeout(t2); }
+  }
+
+  // ── 자판기 ──
+  const machine = $('.machine');
+  const led = $('[data-led]');
+  const light = (msg) => { if (led) led.textContent = msg; };
+  const dataOf = (el) => { try { return JSON.parse(el.dataset.t); } catch { return null; } };
+  const current = (tray) => $('.ticket.is-out', tray) || $('.ticket', tray);
+
+  function openPanel(id) {
+    const panels = $$('.panel'); const target = panels.find((p) => p.id === id) || panels[0];
+    panels.forEach((p) => { p.hidden = p !== target; p.toggleAttribute('data-on', p === target); });
+    $$('.tabs a').forEach((a) => (a.dataset.tab === target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    return target;
+  }
+  /** 식권 한 장을 내준다. 쟁반에는 늘 한 장만 놓인다 */
+  function issue(panel, { quiet = false } = {}) {
+    const tray = $('.tray', panel), list = panel._list, at = panel._at, t = list[at];
+    $$('.ticket.is-out', tray).forEach((x) => x.classList.remove('is-out', 'is-new'));
+    t.classList.add('is-out');
+    if (!quiet) { void t.offsetWidth; t.classList.add('is-new'); if (navigator.vibrate) navigator.vibrate(18); }
+    $('[data-tray-count]', tray).textContent = `${at + 1} / ${list.length}장`;
+    $('[data-prev]', tray).disabled = at === 0;
+    const next = $('[data-next]', tray); next.disabled = at === list.length - 1;
+    dress(tray);
+  }
+  /** 쟁반 아래 단추들을 지금 놓인 식권에 맞춘다 */
+  function dress(tray) {
+    const t = current(tray); if (!t) return;
+    const d = dataOf(t), on = !!read().kept[d.id], keep = $('[data-keep]', tray);
+    $('[data-map]', tray).href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${d.name} ${d.rja}`)}`;
+    keep.setAttribute('aria-pressed', String(on)); keep.textContent = on ? '담았어요' : '담기';
+  }
+  const fold = (tray, open) => { tray.classList.toggle('is-open', open); const b = $('[data-toggle]', tray); if (b) { b.setAttribute('aria-expanded', String(open)); b.textContent = open ? '접기' : '펼치기'; } };
+  const goTo = (el) => el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  const hash = (panel, extra = '') => history.replaceState(null, '', `#${panel.id}/${panel._key}${extra}`);
+
+  function press(panel, id, { quiet = false, ticket = '' } = {}) {
+    const key = $(`.key[data-button="${CSS.escape(id)}"]`, panel); if (!key) return false;
+    $$('.key[aria-pressed], .key[data-any]', panel).forEach((k) => k.setAttribute('aria-pressed', String(k === key)));
+    panel._key = id; panel._list = $$('.ticket', panel).filter((t) => t.dataset.tags.split(' ').includes(id));
+    panel._at = Math.max(0, panel._list.findIndex((t) => t.id === `t-${ticket}`));
+    issue(panel, { quiet });
+    if (!quiet) { fold($('.tray', panel), false); hash(panel); const [, ko, , unit] = WORDS.panel[id]; light(`${ko} ${panel._list.length}${unit} 있어요`); }
+    return true;
+  }
+  function anything(panel) {
+    const list = $$('.ticket', panel);
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    $$('.key[aria-pressed], .key[data-any]', panel).forEach((k) => k.setAttribute('aria-pressed', String(k.hasAttribute('data-any'))));
+    panel._list = list; panel._at = 0; panel._key = dataOf(list[0]) && list[0].dataset.tags.split(' ')[0];
+    issue(panel); fold($('.tray', panel), false); light('오늘은 여기 어때요?');
+  }
+  if (machine) {
+    const [pid, bid, tid] = decodeURIComponent(location.hash.slice(1)).split('/');
+    const here = openPanel(pid);
+    $$('.panel').forEach((p) => { if (!(p === here && bid && press(p, bid, { quiet: true, ticket: tid }))) press(p, p.dataset.first, { quiet: true }); });
+    if (tid && here._list) { fold($('.tray', here), true); if (!wide()) setTimeout(() => goTo($('.tray', here)), 60); }
+    machine.addEventListener('click', (e) => {
+      const tab = e.target.closest('.tabs a');
+      if (tab) { e.preventDefault(); const p = openPanel(tab.dataset.tab); hash(p); light(`${tab.firstChild.textContent} 식권으로 바꿨어요`); return; }
+      const panel = e.target.closest('.panel'); if (!panel) return;
+      const key = e.target.closest('.key[data-button]'); if (key) { press(panel, key.dataset.button); return; }
+      if (e.target.closest('[data-any]')) { anything(panel); return; }
+      const step = e.target.closest('[data-next]') ? 1 : e.target.closest('[data-prev]') ? -1 : 0;
+      if (step) { panel._at += step; issue(panel); if (!wide()) goTo($('.tray', panel)); return; }
+      const tray = e.target.closest('.tray'); if (!tray) return;
+      const toggle = e.target.closest('[data-toggle]'), peek = !tray.classList.contains('is-open') && !wide();
+      if (toggle || (peek && e.target.closest('.tickets') && !e.target.closest('a, button'))) { const open = !tray.classList.contains('is-open'); fold(tray, open); if (open) goTo(tray); }
+    });
+    if (machine.hasAttribute('data-home')) {
+      const last = read().prev; // 첫 화면에서는 지난번에 본 동네를 띠의 앞쪽에 끼워 준다
+      const row = $('.towns');
+      if (row && last && last.slug !== machine.dataset.region) {
+        $$('.chip', row).filter((a) => a.getAttribute('href') === `${base}/r/${last.slug}/`).forEach((a) => a.remove());
+        const a = document.createElement('a'); a.className = 'chip'; a.href = `${base}/r/${last.slug}/`; a.textContent = `${last.ko} 이어 보기`;
+        $('[data-near]', row).after(a);
+      }
+    } else { const s = read(); s.prev = { slug: machine.dataset.region, ko: machine.dataset.rko }; try { localStorage.setItem(STORE, JSON.stringify(s)); } catch { /* 저장이 막혀 있어도 자판기는 쓴다 */ } }
+  }
+  $$('.one .tray').forEach(dress);
+  if (demo === 'api') { const n = $('[data-api-notice]'); if (n) n.hidden = false; }
+  dayNotice();
+
+  // ── 전등판: 이름을 고르면 그 이름이 나온 답에 불이 들어온다 ──
+  $$('.lamps').forEach((box) => {
+    const names = JSON.parse(box.dataset.lamps), bulbs = $$('.bulbs i', box);
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lamp]'); if (!btn) return;
+      const k = names[btn.dataset.lamp];
+      $$('[data-lamp]', box).forEach((x) => x.setAttribute('aria-pressed', String(x === btn)));
+      bulbs.forEach((x, i) => x.classList.toggle('on', k.at.includes(i)));
+      $('.lamp-led', box).textContent = k.led; $('.lamp-say', box).innerHTML = k.say;
+    });
+  });
+
+  // ── 식권으로 하는 일 ──
+  document.addEventListener('click', async (e) => {
+    const on = (sel) => e.target.closest(sel);
+    if (on('[data-tr]')) return translate(on('[data-tr]'));
+    if (on('[data-near]')) return near();
+    const tray = on('.tray');
+    const show = on('[data-show]');
+    if (show) {
+      const holder = show.closest('[data-t]');
+      if (tray) return openShow(dataOf(current(tray)));
+      if (holder) return openShow(dataOf(holder));
+      return openShow(null, { scene: 'avoid', sample: true });
+    }
+    if (!tray) return;
+    const d = dataOf(current(tray));
+    if (on('[data-keep]')) {
+      const s = read();
+      if (s.kept[d.id]) delete s.kept[d.id]; else s.kept[d.id] = { ...d, at: Date.now() };
+      if (!write(s)) return;
+      dress(tray); countKept();
+      if (s.kept[d.id] && navigator.serviceWorker?.controller) navigator.serviceWorker.controller.postMessage({ type: 'keep', url: `${base}${d.url.split('#')[0]}` });
+      toast(s.kept[d.id] ? '내 식권에 담았어요. 인터넷이 끊겨도 열려요.' : '내 식권에서 뺐어요.');
+    } else if (on('[data-send]')) {
+      const link = `${location.origin}${base}${d.url}`, text = `${d.rko} ${d.kind}, ${d.read || d.name}`;
+      try {
+        if (navigator.share) await navigator.share({ title: d.read || d.name, text, url: link });
+        else { await navigator.clipboard.writeText(`${text}\n${link}`); toast('식권 주소를 복사했어요. 일행에게 붙여 보내세요.'); }
+      } catch (err) { if (err.name !== 'AbortError') toast('보내지 못했어요. 주소창의 주소를 복사해 주세요.'); }
+    }
+  });
+  /** 답에서 따온 일본어를 우리말로. 크롬에 든 번역기가 있으면 그 자리에서, 없으면 파파고를 연다 */
+  async function translate(btn) {
+    const fig = btn.closest('.tk-say'), text = $('blockquote', fig).textContent;
+    const papago = `https://papago.naver.com/?sl=ja&tl=ko&st=${encodeURIComponent(text)}`;
+    if (!('Translator' in self)) { window.open(papago, '_blank', 'noopener'); return; }
+    const opt = { sourceLanguage: 'ja', targetLanguage: 'ko' };
+    try {
+      btn.disabled = true; btn.textContent = '옮기는 중이에요';
+      if (await self.Translator.availability(opt) === 'unavailable') throw new Error('none');
+      const tr = await self.Translator.create(opt);
+      const p = document.createElement('p'); p.className = 'tk-ko'; p.textContent = await tr.translate(text);
+      $('blockquote', fig).after(p); btn.replaceWith('(브라우저가 옮긴 말)');
+    } catch { btn.outerHTML = `<a href="${papago}" target="_blank" rel="noopener">파파고에서 보기</a>`; }
+  }
+
+  // ── 점원에게 보여주기 ──
+  let dlg, cur, scene, lineId, menu = 0, sample = null, auto = true, felt = false, lock = null;
+  const people = () => read().people || 2;
+  const cannot = () => sample || read().avoid || [];
+  function build() {
+    dlg = document.createElement('dialog');
+    dlg.className = 'show'; dlg.setAttribute('aria-label', '점원에게 보여주는 말');
+    dlg.innerHTML = `<div class="show-bar"><button class="btn" type="button" data-x>닫기</button><button class="btn" type="button" data-flip aria-pressed="false">점원 쪽으로 돌리기</button><button class="btn" type="button" data-say>소리로 말하기</button></div>
+<div class="show-face"><p class="show-ja" lang="ja"></p><p class="show-shop" lang="ja" hidden></p><div class="show-me"><p class="show-say"></p><p class="show-ko"></p></div></div>
+<div class="show-pick"><div class="show-opts" data-opts></div><div class="show-row" data-lines></div><div class="show-scenes" data-scenes></div><p class="show-hint" data-hint></p></div>`;
+    document.body.append(dlg);
+    dlg.addEventListener('click', (e) => {
+      const on = (sel) => e.target.closest(sel);
+      if (on('[data-x]')) return dlg.close();
+      if (on('[data-flip]')) { auto = false; return flip(!dlg.classList.contains('is-flip')); }
+      if (on('[data-say]')) return speak();
+      if (on('[data-scene]')) { scene = on('[data-scene]').dataset.scene; lineId = null; return paint(); }
+      if (on('[data-line]')) { lineId = on('[data-line]').dataset.line; return paint(); }
+      if (on('[data-m]')) { menu = Number(on('[data-m]').dataset.m); return paint(); }
+      if (on('[data-n]')) { const s = read(); s.people = Math.min(12, Math.max(1, people() + Number(on('[data-n]').dataset.n))); write(s); return paint(); }
+      if (on('[data-a]')) { const k = on('[data-a]').dataset.a, s = read(), l = cannot(); s.avoid = l.includes(k) ? l.filter((x) => x !== k) : [...l, k]; sample = null; write(s); return paint(); }
+    });
+    dlg.addEventListener('close', () => { removeEventListener('deviceorientation', tilt); lock?.release().catch(() => {}); lock = null; window.speechSynthesis?.cancel(); });
+  }
+  const flip = (on) => { dlg.classList.toggle('is-flip', on); const b = $('[data-flip]', dlg); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '내 쪽으로 돌리기' : '점원 쪽으로 돌리기'; };
+  // 휴대폰을 세워 들면 beta 가 60도쯤, 앞으로 기울이면 20도 아래. 그 사이에서는 바꾸지 않아 글이 떨지 않는다.
+  function tilt(e) { if (e.beta == null) return; felt = true; if (!auto) return; if (e.beta < 20) flip(true); else if (e.beta > 42) flip(false); }
+  const linesOf = (sc) => sc.list.filter((l) => l.needs !== 'menu' || cur.menu.length);
+  function phrase() {
+    const scenes = WORDS.scenes[cur.leaf], sc = scenes.find((x) => x.scene === scene) || scenes[0], lines = linesOf(sc), l = lines.find((x) => x.id === lineId) || lines[0];
+    const n = people(), foods = cannot().map((k) => WORDS.avoid.find((x) => x[0] === k)).filter(Boolean);
+    if (l.needs === 'avoid' && !foods.length) return { sc, lines, l, ja: '食べられない|ものが|あります。', ko: '아래에서 못 먹는 음식을 골라 주세요.', say: '타베라레나이 모노가 아리마스.' };
+    const ko = foods.map((x) => x[0]).join(', ');
+    const m = cur.menu[menu] || { ja: '', ko: '' };
+    const fill = (s, ko1) => s.replace('{n}', n).replace('{N}', WORDS.people[n]).replace('{menu}', (ko1 && m.ko) || m.ja).replace('{y}', ko).replace('{s}', foods.map((x) => x[2]).join(', '));
+    return { sc, lines, l, ja: fill(l.ja).replace('{x}', foods.map((x) => x[1]).join('、|')), ko: fill(l.ko, true).replace('{x}', ko ? `${ko}${josa(ko, '을', '를')}` : ''), say: fill(l.say) };
+  }
+  const TILT = '휴대폰을 앞으로 기울이면 글자가 점원 쪽으로 돌아서요.', NOTILT = '이 기기는 기울기를 알 수 없어요. ‘점원 쪽으로 돌리기’를 눌러 주세요.';
+  let tiltHint = TILT;
+  function paint() {
+    const p = phrase(); scene = p.sc.scene; lineId = p.l.id;
+    $('.show-ja', dlg).innerHTML = esc(p.ja).replaceAll('|', '<wbr>'); $('.show-ko', dlg).textContent = p.ko; $('.show-say', dlg).textContent = p.say; $('.show-say', dlg).hidden = !p.say;
+    $('[data-hint]', dlg).textContent = p.l.needs === 'avoid' ? '알레르기가 심하면 이 문장만 믿지 말고, 가게에 꼭 한 번 더 확인하세요.' : tiltHint;
+    const shop = $('.show-shop', dlg); shop.hidden = !(p.l.shop && cur.name); shop.textContent = cur.name;
+    const chip = (attr, val, label, on, ja) => `<button class="chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${on}"${ja ? ' lang="ja"' : ''}>${esc(label)}</button>`;
+    $('[data-opts]', dlg).innerHTML = p.l.needs === 'n' ? `<span class="show-n"><button type="button" data-n="-1" aria-label="한 명 줄이기">−</button><output>${people()}명</output><button type="button" data-n="1" aria-label="한 명 늘리기">+</button></span>`
+      : p.l.needs === 'menu' ? cur.menu.map((m, i) => chip('m', i, m.ko || m.ja, i === menu, !m.ko)).join('')
+      : p.l.needs === 'avoid' ? WORDS.avoid.map((x) => chip('a', x[0], x[0], cannot().includes(x[0]))).join('') : '';
+    $('[data-lines]', dlg).innerHTML = p.lines.length > 1 ? p.lines.map((x) => chip('line', x.id, x.tab, x.id === p.l.id)).join('') : '';
+    $('[data-scenes]', dlg).innerHTML = WORDS.scenes[cur.leaf].map((s) => `<button type="button" data-scene="${s.scene}" aria-pressed="${s.scene === scene}">${esc(s.ko)}</button>`).join('');
+  }
+  function speak() {
+    const synth = window.speechSynthesis;
+    if (!synth || demo === 'novoice') return toast('이 기기는 소리로 말하지 못해요. 글자를 보여 주세요.');
+    const voices = synth.getVoices(), voice = voices.find((v) => v.lang === 'ja-JP') || voices.find((v) => /^ja/i.test(v.lang));
+    if (voices.length && !voice) return toast('이 기기에 일본어 목소리가 없어요. 글자를 보여 주세요.');
+    const p = phrase(), u = new SpeechSynthesisUtterance(p.ja.replaceAll('|', '') + (p.l.shop ? ` ${cur.name}` : ''));
+    u.lang = 'ja-JP'; if (voice) u.voice = voice; u.rate = 0.88;
+    u.onerror = (ev) => { if (!/interrupted|canceled/.test(ev.error)) toast('소리를 내지 못했어요. 글자를 보여 주세요.'); };
+    synth.cancel(); synth.speak(u);
+  }
+  async function openShow(d, opt = {}) {
+    if (!dlg) build();
+    cur = d || { leaf: 'places-dining', name: '', menu: [] };
+    scene = opt.scene || 'door'; lineId = null; menu = 0; auto = true;
+    sample = opt.sample && !(read().avoid || []).length ? ['새우'] : null;
+    tiltHint = TILT; flip(false); paint();
+    const noTilt = () => { tiltHint = NOTILT; paint(); };
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    try {
+      const DO = window.DeviceOrientationEvent; if (!DO) throw new Error('none');
+      if (typeof DO.requestPermission === 'function' && await DO.requestPermission() !== 'granted') throw new Error('denied');
+      felt = false; addEventListener('deviceorientation', tilt);
+      setTimeout(() => { if (!felt && dlg.open) noTilt(); }, 1500);
+    } catch { noTilt(); }
+    try { lock = await navigator.wakeLock?.request('screen'); } catch { /* 화면이 꺼지는 것을 막지 못해도 쓰는 데는 지장이 없다 */ }
+  }
+
+  // ── 내 주변 ──
+  async function near() {
+    const box = $('[data-near-state]');
+    const say = (kind, msg) => { box.hidden = false; box.dataset.kind = kind; box.innerHTML = msg; box.scrollIntoView({ block: 'nearest' }); };
+    const pick = `<a href="${base}/regions/">동네 목록</a>에서 골라 주세요.`;
+    if (!navigator.geolocation || demo === 'nogeo') return say('bad', `이 기기에서는 위치를 알 수 없어요. ${pick}`);
+    say('wait', '지금 있는 곳을 찾고 있어요.');
+    let pos;
+    try { pos = await new Promise((ok, no) => navigator.geolocation.getCurrentPosition(ok, no, { timeout: 12000, maximumAge: 300000 })); }
+    catch (e) { return say('bad', e.code === 1 ? `위치 권한이 꺼져 있어요. 브라우저 설정에서 켜거나 ${pick}` : `위치를 찾지 못했어요. 창가에서 다시 누르거나 ${pick}`); }
+    let list;
+    try { list = await load('/data/regions.json', box, '동네 목록을'); } catch { $('[data-retry]', box)?.addEventListener('click', near); return; }
+    const { latitude: la, longitude: lo } = pos.coords, rad = Math.PI / 180;
+    const km = (a) => { const h = Math.sin(((a.lat - la) * rad) / 2) ** 2 + Math.cos(la * rad) * Math.cos(a.lat * rad) * Math.sin(((a.lon - lo) * rad) / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
+    const best = list.filter((r) => r.lat != null).map((r) => ({ ...r, km: km(r) })).sort((a, b) => a.km - b.km).slice(0, 3);
+    if (!best.length || demo === 'empty') return say('bad', `가까운 동네를 찾지 못했어요. ${pick}`);
+    if (best[0].km > 60) return say('bad', `가장 가까운 자판기는 ${esc(best[0].ko)}인데 ${num(Math.round(best[0].km))}km 떨어져 있어요. 여행 전이라면 ${pick}`);
+    say('ok', `가까운 자판기는 ${best.map((r) => `<a href="${base}/r/${r.s}/">${esc(r.ko)}</a> ${r.km < 1 ? '1km 안' : `${r.km.toFixed(1)}km`}`).join(', ')}이에요.`);
+  }
+
+  // ── 일본 공휴일과 연말연시 ──
+  async function dayNotice() {
+    const box = $('[data-day-notice]'); if (!box || !machine) return;
+    let cal; try { cal = await (await fetch(`${base}/data/calendar.json`)).json(); } catch { return; }
+    const iso = (d) => d.toISOString().slice(0, 10), now = Date.now() + 9 * 3600e3;
+    const today = iso(new Date(now)), tomorrow = iso(new Date(now + 864e5)), md = today.slice(5);
+    const name = (d) => (cal.days[d] ? cal.ko[cal.days[d]] || cal.days[d] : '');
+    const msg = demo === 'day' || md >= cal.yearend.from || md <= cal.yearend.to ? '지금 일본은 연말연시(12월 29일~1월 3일)라 쉬는 가게가 많아요. 가기 전에 지도에서 확인하세요.'
+      : name(today) ? `오늘은 일본 공휴일(${name(today)})이에요. 붐비거나 쉬는 가게가 있으니 지도에서 확인하세요.`
+      : name(tomorrow) ? `내일은 일본 공휴일(${name(tomorrow)})이에요. 예약이 일찍 찰 수 있어요.` : '';
+    if (msg) { box.textContent = msg; box.hidden = false; }
+  }
+
+  // ── 동네와 가게 찾기 ──
+  const fr = $('[data-find-region]');
+  if (fr) {
+    fr.addEventListener('input', () => {
+      const q = fr.value.trim().toLowerCase(); let shown = 0;
+      $$('[data-area] [data-find]').forEach((a) => { const hit = !q || a.dataset.find.includes(q); a.hidden = !hit; if (hit) shown++; });
+      $$('[data-pref], [data-area]').forEach((el) => { el.hidden = !$$('[data-find]', el).some((a) => !a.hidden); });
+      $('[data-region-empty]').hidden = shown > 0;
+    });
+    const fs = $('[data-find-shop]'), box = $('[data-shop-state]'), hits = $('[data-shop-hits]');
+    const norm = (s) => String(s).normalize('NFKC').toLowerCase().replace(/[\s・･\-‐−–—~〜()（）]/g, '');
+    let index = null, names = null, timer;
+    async function search() {
+      const q = norm(fs.value); hits.innerHTML = '';
+      if (q.length < 2) { box.hidden = true; return; }
+      try { if (!index) { const [a, r] = await Promise.all([load('/data/index.json', box, '가게 이름을'), load('/data/regions.json', null, '')]); index = a; names = Object.fromEntries(r.map((x) => [x.s, x.ko])); } }
+      catch { index = null; $('[data-retry]', box)?.addEventListener('click', search); return; }
+      const found = demo === 'empty' ? [] : index.filter((x) => norm(x[1]).includes(q) || (x[5] && norm(x[5]).includes(q))).slice(0, 40);
+      box.hidden = false; box.dataset.kind = found.length ? 'ok' : 'bad';
+      if (!found.length) { box.innerHTML = `‘${esc(fs.value.trim())}’${josa(fs.value.trim(), '은', '는')} 일본어 답에 나오지 않았어요. 한국에서 유명한 집이 일본어 답에는 없을 때가 많아요. <a href="${base}/facts/#known">자주 찾는 이름 보기</a>`; return; }
+      box.textContent = found.length === 40 ? '먼저 40곳만 보여 드려요. 이름을 더 적으면 좁혀져요.' : `${found.length}곳을 찾았어요.`;
+      hits.innerHTML = found.map(([id, name, slug, tag, own, ko]) => { const [pid, kind] = WORDS.panel[tag]; const href = own ? `/shop/${id}/` : `/r/${slug}/#${pid}/${tag}/${id}`; return `<li><a href="${base}${href}"><b>${ko ? esc(ko) : `<span lang="ja">${esc(name)}</span>`}</b>${ko ? ` <span lang="ja">${esc(name)}</span>` : ''}<span>${esc(names[slug] || '')}, ${esc(kind)}</span></a></li>`; }).join('');
+    }
+    fs.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
+  }
+
+  // ── 내 식권 ──
+  const book = $('[data-book]');
+  if (book) {
+    const stubs = $('[data-stubs]'), day = (ts) => { const d = new Date(ts); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+    let cal = null, index = null;
+    const noteFor = (iso) => {
+      if (!iso) return '';
+      const wd = '일월화수목금토'[new Date(`${iso}T00:00:00Z`).getUTCDay()], md = iso.slice(5);
+      const extra = !cal ? '' : cal.days[iso] ? `, 일본 공휴일(${cal.ko[cal.days[iso]] || cal.days[iso]})` : md >= cal.yearend.from || md <= cal.yearend.to ? ', 연말연시라 쉬는 가게가 많아요' : '';
+      return `${wd}요일${extra}`;
+    };
+    const ics = (k) => { const d = k.day.replace(/-/g, ''), next = new Date(Date.parse(`${k.day}T00:00:00Z`) + 864e5).toISOString().slice(0, 10).replace(/-/g, ''); return `data:text/calendar;charset=utf-8,${encodeURIComponent(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//shokken//KO', 'BEGIN:VEVENT', `UID:${k.id}@shokken`, `DTSTAMP:${d}T000000Z`, `DTSTART;VALUE=DATE:${d}`, `DTEND;VALUE=DATE:${next}`, `SUMMARY:${k.read || k.name} (${k.rko} ${k.kind})`, `DESCRIPTION:${location.origin}${base}${k.url || '/'}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'))}`; };
+    const title = (k) => (k.read ? `${esc(k.read)}<small lang="ja">${esc(k.name)}</small>` : `<span lang="ja">${esc(k.name)}</span>`);
+    function draw() {
+      const all = Object.values(read().kept).sort((a, b) => (a.day || '9').localeCompare(b.day || '9') || b.at - a.at), live = all.filter((k) => !k.torn), torn = all.filter((k) => k.torn);
+      $('[data-book-empty]').hidden = live.length > 0;
+      book.innerHTML = live.map((k) => `<div class="kept" data-t='${esc(JSON.stringify(k))}'><h2><a href="${base}${k.url || `/shop/${k.id}/`}">${title(k)}</a></h2><p>${esc(k.rko)} ${esc(k.kind)}, ${day(k.at)}에 담음</p>${index && !index.has(k.id) ? '<p>새 자료에는 이 집이 없어요. 담아 둔 식권은 그대로 둘게요.</p>' : ''}<p><label>갈 날 <input type="date" data-day value="${esc(k.day || '')}"></label> <span>${noteFor(k.day)}</span>${k.day ? ` <a download="shokken-${k.id}.ics" href="${ics(k)}">달력에 넣기</a>` : ''}</p><div class="kept-acts"><button class="btn btn-red" type="button" data-show>점원에게 보여주기</button><a class="btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${k.name} ${k.rja}`)}" rel="noopener">지도</a><button class="btn" type="button" data-torn>다녀왔어요</button><button class="link" type="button" data-drop>빼기</button></div></div>`).join('');
+      stubs.innerHTML = torn.length ? torn.map((k) => `<div class="kept is-torn" data-t='${esc(JSON.stringify(k))}'><h2>${title(k)}</h2><p>${esc(k.rko)} ${esc(k.kind)}, ${day(k.torn)}에 다녀왔어요. <button class="link" type="button" data-untorn>되돌리기</button></p></div>`).join('') : '<p>아직 없어요.</p>';
+      countKept();
+    }
+    const edit = (el, fn) => { const s = read(), id = dataOf(el.closest('[data-t]')).id; if (s.kept[id]) { fn(s.kept[id], s); write(s); draw(); } };
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('[data-torn]')) { edit(e.target, (k) => { k.torn = Date.now(); }); navigator.vibrate?.([12, 40, 12]); toast('식권을 찢어 ‘다녀온 곳’에 두었어요.'); }
+      else if (e.target.closest('[data-untorn]')) edit(e.target, (k) => { delete k.torn; });
+      else if (e.target.closest('[data-drop]')) edit(e.target, (k, s) => { delete s.kept[k.id]; });
+    });
+    document.addEventListener('change', (e) => { if (e.target.matches('[data-day]')) edit(e.target, (k) => { k.day = e.target.value || undefined; }); });
+    draw();
+    (async () => {
+      try { cal = await (await fetch(`${base}/data/calendar.json`)).json(); draw(); } catch { /* 달력이 없어도 식권은 보인다 */ }
+      if (!Object.keys(read().kept).length) return;
+      const box = $('[data-book-state]');
+      const check = async () => { try { index = new Set((await load('/data/index.json', box, '새 자료에 그 집이 있는지')).map((x) => x[0])); draw(); } catch { $('[data-retry]', box)?.addEventListener('click', check); } };
+      check();
+    })();
+  }
+
+  // ── 환율: 하루에 한 번 새로 받아 원화를 고친다. 받지 못하면 만들 때의 값을 그대로 둔다 ──
+  (async () => {
+    const wons = $$('.won'); if (!wons.length) return;
+    const today = new Date().toISOString().slice(0, 10); let fx = read().fx;
+    if (!fx || fx.got !== today) {
+      try { const j = await (await fetch('https://api.frankfurter.dev/v1/latest?base=JPY&symbols=KRW', { signal: AbortSignal.timeout(6000) })).json(); if (!(j.rates?.KRW > 3)) return; fx = { rate: j.rates.KRW, date: j.date, got: today }; const s = read(); s.fx = fx; localStorage.setItem(STORE, JSON.stringify(s)); } catch { return; }
+    }
+    if (fx.date <= document.body.dataset.fxDate) return;
+    const won = (yen) => { const v = Math.round((yen * fx.rate) / 100) * 100, man = Math.floor(v / 10000), rest = v % 10000; return v < 10000 ? `${num(v)}원` : rest ? `${num(man)}만 ${num(rest)}원` : `${num(man)}만 원`; };
+    wons.forEach((el) => { const { lo, hi } = el.dataset; el.textContent = lo === hi ? `약 ${won(lo)}` : `약 ${won(lo)}~${won(hi)}`; });
+    const note = $('[data-fx-note]'); if (note) note.textContent = `${fx.date} 환율(100엔 = ${num(Math.round(fx.rate * 100))}원, 유럽중앙은행)`;
+  })();
+
+  countKept();
+  addEventListener('offline', () => toast('인터넷이 끊겼어요. 봤던 자판기와 내 식권은 열려요.'));
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register(`${base}/sw.js`).catch(() => {});
+})();

@@ -1,0 +1,52 @@
+{
+ "language": "ja",
+ "week": "2026-11-29",
+ "previous_week": "2026-11-08",
+ "run_completed_at": "2026-12-01T13:28:02.485143+00:00",
+ "methodology_version": "6.1",
+ "fetched_at": "2026-12-25T16:40:00.000Z",
+ "ais": [
+  {
+   "id": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "provider": "Google"
+  },
+  {
+   "id": "serpapi/google-ai-mode",
+   "name": "Google AI Mode",
+   "provider": "Google"
+  },
+  {
+   "id": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "provider": "OpenAI"
+  },
+  {
+   "id": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "provider": "Google"
+  },
+  {
+   "id": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "provider": "Anthropic"
+  },
+  {
+   "id": "yahoo-japan/agent-i",
+   "name": "Yahoo! JAPAN Agent i",
+   "provider": "Yahoo! JAPAN"
+  }
+ ],
+ "counts": {
+  "regions": 3,
+  "questions": 8,
+  "answers": 41,
+  "shops": 210,
+  "by_leaf": {
+   "places-bathhouses": 33,
+   "places-cafes": 77,
+   "places-dining": 100
+  }
+ },
+ "sample": true
+}
