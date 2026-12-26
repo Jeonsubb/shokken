@@ -73,7 +73,7 @@ test('빈말과 기호를 쓰지 않는다', () => {
   }
 });
 test('찾아 쓰는 파일이 모두 있다', () => {
-  for (const f of ['app.js', 'style.css', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', '404.html', 'icon.svg', 'icon-180.png', 'data/index.json', 'data/regions.json', 'data/calendar.json']) assert.ok(existsSync(path.join(OUT, f)), f);
+  for (const f of ['app.js', 'style.css', 'sw.js', 'manifest.webmanifest', 'robots.txt', 'sitemap.xml', '404.html', 'icon.svg', 'icon-180.png', 'data/find/0.json', 'data/ids/0.json', 'data/regions.json', 'data/calendar.json']) assert.ok(existsSync(path.join(OUT, f)), f);
   execFileSync(process.execPath, ['--check', path.join(OUT, 'app.js')]); execFileSync(process.execPath, ['--check', path.join(OUT, 'sw.js')]);
 });
 test('전등판: 전등 수는 답의 수, 켜진 전등은 그 이름이 나온 답의 수와 같다', async () => {

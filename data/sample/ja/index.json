@@ -149,7 +149,7 @@
   "jp-tokyo-shibuya",
   "onsen",
   1,
-  "시부야 笹塚 온천 栄湯"
+  "시부야 사사즈카 온천 사카에유"
  ],
  [
   "c1ddbc8ab",
@@ -157,13 +157,13 @@
   "jp-tokyo-shibuya",
   "sauna",
   1,
-  "텟펜 사우나 道場"
+  "텟펜 사우나 도조"
  ],
  [
   "228a97ebb",
   "天空のアジト マルシンスパ",
   "jp-tokyo-shibuya",
-  "super",
+  "sauna",
   1,
   "천공노 아지토 마루신스파"
  ],
@@ -237,7 +237,7 @@
   "jp-osaka-namba",
   "kissa",
   1,
-  "cafe 태양 노 塔 NAMBACITY점"
+  "cafe 태양 노 토 NAMBACITY점"
  ],
  [
   "58a2c61dc",
@@ -275,9 +275,9 @@
   "c4504b24",
   "JR博多シティ「くうてん」",
   "jp-fukuoka-hakata",
-  "sushi",
+  "gai",
   1,
-  "JR 하카타 시티 「쿠우텐」"
+  "JR 하카타 시티 「쿠텐」"
  ],
  [
   "179c5167",
@@ -301,7 +301,7 @@
   "jp-fukuoka-hakata",
   "kaisen",
   1,
-  "하카타 시푸드 うお田"
+  "하카타 시푸드 우오덴"
  ],
  [
   "55caa517",
@@ -461,7 +461,7 @@
   "jp-fukuoka-hakata",
   "onsen",
   0,
-  "천연온천 御笠の유 도미인 하카타 기온"
+  "천연온천 미카사노유 도미인 하카타 기온"
  ],
  [
   "6a5906adb",
@@ -469,13 +469,13 @@
   "jp-fukuoka-hakata",
   "sauna",
   0,
-  0
+  "먀쿠 MYAKU PRIVATE SAUNA"
  ],
  [
   "30c4663ab",
   "西鉄ホテル クルーム博多",
   "jp-fukuoka-hakata",
-  "higaeri",
+  "sauna",
   0,
   "니시테쓰 호텔 크룸 하카타"
  ],
@@ -501,7 +501,7 @@
   "jp-tokyo-shibuya",
   "sauna",
   0,
-  "올드 루키 사우나 시부야 忠犬 하치 公口店"
+  "올드 루키 사우나 시부야 추켄 하치 코구치점"
  ],
  [
   "7afa7d11b",
@@ -517,7 +517,7 @@
   "jp-tokyo-shibuya",
   "sauna",
   0,
-  "사우나 道場"
+  "사우나 도조"
  ],
  [
   "0ebf701ab",
@@ -557,15 +557,15 @@
   "jp-tokyo-shibuya",
   "sento",
   0,
-  0
+  "분카요쿠센"
  ],
  [
   "d11d3b4fb",
   "ドーミーインPREMIUM渋谷神宮前",
   "jp-tokyo-shibuya",
-  "sento",
+  "sauna",
   0,
-  "도미인 PREMIUM 시부야 神宮前"
+  "도미인 PREMIUM 시부야 진구우마에"
  ],
  [
   "4562ffe6c",
@@ -747,7 +747,7 @@
   "6c0fe917c",
   "カサブランカ難波リバーサイド",
   "jp-osaka-namba",
-  "yoru",
+  "terrace",
   0,
   "카사블랑카 난바 리버 사이드"
  ],
@@ -781,7 +781,7 @@
   "jp-osaka-namba",
   "kissa",
   0,
-  "陸 카페 ROOM"
+  "리쿠 카페 ROOM"
  ],
  [
   "c0f54356c",
@@ -821,7 +821,7 @@
   "jp-osaka-namba",
   "chain",
   0,
-  "스타벅스 난바 스카이오 3階店"
+  "스타벅스 난바 스카이오 3가이점"
  ],
  [
   "bb7b4546c",
@@ -837,7 +837,7 @@
   "jp-tokyo-shibuya",
   "parfait",
   0,
-  "스즈 카페 神南"
+  "스즈 카페 진난"
  ],
  [
   "179e8abcc",
@@ -853,7 +853,7 @@
   "jp-tokyo-shibuya",
   "kissa",
   0,
-  0
+  "차테이 하토"
  ],
  [
   "305840ebc",
@@ -869,7 +869,15 @@
   "jp-tokyo-shibuya",
   "terrace",
   0,
-  "가든 라운지 坐忘 (세룰리안 타워)"
+  "가든 라운지 자보 (세룰리안 타워)"
+ ],
+ [
+  "74d62362c",
+  "宇田川カフェ suite",
+  "jp-tokyo-shibuya",
+  "parfait",
+  0,
+  "우다가와 카페 suite"
  ],
  [
   "ac51f69fc",
@@ -925,7 +933,7 @@
   "jp-tokyo-shibuya",
   "kissa",
   0,
-  "松涛 카페 시부야 본점"
+  "쇼토 카페 시부야 본점"
  ],
  [
   "12a5d205c",
@@ -957,7 +965,7 @@
   "jp-tokyo-shibuya",
   "coffee",
   0,
-  "Blue Bottle Coffee (시부야 北谷 공원)"
+  "Blue Bottle Coffee (시부야 키타야 공원)"
  ],
  [
   "706907edc",
@@ -1000,14 +1008,6 @@
   "케냔"
  ],
  [
-  "74d62362c",
-  "宇田川カフェ suite",
-  "jp-tokyo-shibuya",
-  "sonota-c",
-  0,
-  "우다가와 카페 suite"
- ],
- [
   "17ce1a3fc",
   "トウキョウ サロナード カフェ ダブ",
   "jp-tokyo-shibuya",
@@ -1043,7 +1043,7 @@
   "79b76372",
   "博多華味鳥",
   "jp-fukuoka-hakata",
-  "yakitori",
+  "mizutaki",
   0,
   "하카타 하나미도리"
  ],
@@ -1053,7 +1053,7 @@
   "jp-fukuoka-hakata",
   "mizutaki",
   0,
-  "하카타 하나미도리 하카타역앞점 離れ"
+  "하카타 하나미도리 하카타역앞점 하나레"
  ],
  [
   "57f3a52e",
@@ -1061,7 +1061,7 @@
   "jp-fukuoka-hakata",
   "motsunabe",
   0,
-  0
+  "잇케이"
  ],
  [
   "cb66437d",
@@ -1077,7 +1077,7 @@
   "jp-fukuoka-hakata",
   "kyodo",
   0,
-  "喜水亭 和樂 쿠우텐 하카타점"
+  "키스이테이 와라쿠 쿠텐 하카타점"
  ],
  [
   "fe43137f",
@@ -1101,7 +1101,7 @@
   "jp-fukuoka-hakata",
   "steak",
   0,
-  "텟판야키 天 HAKATA"
+  "텟판야키 텐 HAKATA"
  ],
  [
   "16861df2",
@@ -1125,7 +1125,7 @@
   "jp-fukuoka-hakata",
   "kaisen",
   0,
-  0
+  "코야"
  ],
  [
   "87f41adf",
@@ -1149,7 +1149,7 @@
   "jp-fukuoka-hakata",
   "yakitori",
   0,
-  0
+  "토리토리켄큐단 하카타"
  ],
  [
   "39a0f3f9",
@@ -1157,7 +1157,7 @@
   "jp-fukuoka-hakata",
   "teishoku",
   0,
-  0
+  "와쿠이"
  ],
  [
   "43efb116",
@@ -1165,7 +1165,7 @@
   "jp-fukuoka-hakata",
   "sonota",
   0,
-  0
+  "하카타 하타나카"
  ],
  [
   "e5fde18e",
@@ -1173,7 +1173,7 @@
   "jp-fukuoka-hakata",
   "motsunabe",
   0,
-  "하카타 모츠나베 徳永屋 총본점"
+  "하카타 모츠나베 토쿠나가야 총본점"
  ],
  [
   "6bb9a83c",
@@ -1221,7 +1221,7 @@
   "jp-fukuoka-hakata",
   "sushi",
   0,
-  "스시 安吉"
+  "스시 야스키치"
  ],
  [
   "0efc0bcc",
@@ -1259,9 +1259,9 @@
   "28d9dff1",
   "美津の",
   "jp-osaka-namba",
-  "sonota",
+  "okonomiyaki",
   0,
-  0
+  "미즈노"
  ],
  [
   "53ce7dfa",
@@ -1285,7 +1285,7 @@
   "jp-osaka-namba",
   "teishoku",
   0,
-  "일본노 다이도코로 大坂 로만테이"
+  "일본노 다이도코로 오오사카 로만테이"
  ],
  [
   "81702feb",
@@ -1365,7 +1365,7 @@
   "jp-osaka-namba",
   "tonkatsu",
   0,
-  "규카츠 冨田"
+  "규카츠 토미타"
  ],
  [
   "1347a74b",
@@ -1381,7 +1381,7 @@
   "jp-osaka-namba",
   "sonota",
   0,
-  "豚足の 카도야"
+  "톤소쿠노 카도야"
  ],
  [
   "9187c046",
@@ -1389,7 +1389,7 @@
   "jp-osaka-namba",
   "yoshoku",
   0,
-  "요쇼쿠 重亭"
+  "요쇼쿠 주테이"
  ],
  [
   "4482f6a1",
@@ -1437,7 +1437,7 @@
   "jp-osaka-namba",
   "washoku",
   0,
-  "요리집 紅炉庵"
+  "요리집 코로안"
  ],
  [
   "b0ca7165",
@@ -1451,9 +1451,9 @@
   "c3d122ae",
   "竜田屋",
   "jp-osaka-namba",
-  "kaisen",
+  "izakaya",
   0,
-  0
+  "타츠타야"
  ],
  [
   "ef46e8ca",
@@ -1461,7 +1461,7 @@
   "jp-osaka-namba",
   "yakitori",
   0,
-  "正起屋 NAMBA 난난점"
+  "마사키야 NAMBA 난난점"
  ],
  [
   "da3dec6a",
@@ -1477,7 +1477,7 @@
   "jp-osaka-namba",
   "sonota",
   0,
-  0
+  "난반테이"
  ],
  [
   "e8d4017d",
@@ -1531,7 +1531,7 @@
   "6d98e931",
   "渋谷DRAエイトマン",
   "jp-tokyo-shibuya",
-  "kaisen",
+  "italian",
   0,
   "시부야 DRA 에이트맨"
  ],
@@ -1541,7 +1541,7 @@
   "jp-tokyo-shibuya",
   "washoku",
   0,
-  0
+  "시부야 산신"
  ],
  [
   "b82325eb",
@@ -1549,7 +1549,7 @@
   "jp-tokyo-shibuya",
   "steak",
   0,
-  "텟판야키 桜"
+  "텟판야키 사쿠라"
  ],
  [
   "2ed57bc6",
@@ -1565,13 +1565,13 @@
   "jp-tokyo-shibuya",
   "washoku",
   0,
-  0
+  "숏칸 시부야"
  ],
  [
   "12a5d205",
   "347CAFE&LOUNGE",
   "jp-tokyo-shibuya",
-  "italian",
+  "cafe",
   0,
   0
  ],
@@ -1587,9 +1587,9 @@
   "5b001bbf",
   "天厨菜館 渋谷店",
   "jp-tokyo-shibuya",
-  "italian",
+  "chuka",
   0,
-  "天厨 사이칸 시부야점"
+  "텐추 사이칸 시부야점"
  ],
  [
   "03176959",
@@ -1605,7 +1605,7 @@
   "jp-tokyo-shibuya",
   "izakaya",
   0,
-  0
+  "헤이돈 시부야점"
  ],
  [
   "655d8a88",
@@ -1621,7 +1621,7 @@
   "jp-tokyo-shibuya",
   "izakaya",
   0,
-  "스미야키 居 사카바 IGOR COSY 시부야 본점"
+  "스미야키 이 사카바 IGOR COSY 시부야 본점"
  ],
  [
   "56510102",
@@ -1645,7 +1645,7 @@
   "jp-tokyo-shibuya",
   "chuka",
   0,
-  "兆楽 도겐자카점"
+  "초라쿠 도겐자카점"
  ],
  [
   "db5bf88c",
@@ -1669,13 +1669,13 @@
   "jp-tokyo-shibuya",
   "sonota",
   0,
-  "미야자키 요리 万作 시부야 히카리에점"
+  "미야자키 요리 만사쿠 시부야 히카리에점"
  ],
  [
   "69f9de0b",
   "旬彩",
   "jp-tokyo-shibuya",
-  "steak",
+  "washoku",
   0,
   "슌사이"
  ]

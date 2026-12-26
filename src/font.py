@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE, KEEP = os.path.join(ROOT, 'site'), os.path.join(ROOT, '.cache', 'font')
 os.makedirs(KEEP, exist_ok=True); os.makedirs(os.path.join(SITE, 'fonts'), exist_ok=True)
 chars = set(map(chr, range(0x20, 0x7f))) | set('·…‘’“”~‐–−＋×÷¥￥₩°©※①②③④⑤「」『』、。・ー')
-for f in glob.glob(f'{SITE}/**/*.html', recursive=True) + [f'{SITE}/app.js', f'{SITE}/data/regions.json', f'{SITE}/data/index.json', f'{SITE}/data/calendar.json']:
+for f in glob.glob(f'{SITE}/**/*.html', recursive=True) + glob.glob(f'{SITE}/data/find/*.json') + [f'{SITE}/app.js', f'{SITE}/data/regions.json', f'{SITE}/data/calendar.json']:
     chars |= set(open(f, encoding='utf-8').read())
 ko = {c for c in chars if not ('\u3040' <= c <= '\u30ff' or '\u3400' <= c <= '\u9fff' or c < ' ')}
 app = open(f'{SITE}/app.js', encoding='utf-8').read()

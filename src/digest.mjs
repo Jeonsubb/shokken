@@ -4,15 +4,17 @@
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { clean, norm, budgetOf, accessOf, hoursOf, agreeHours, closedOf, menuOf, quoteOf } from './lib/read.mjs';
+import { clean, norm, budgetOf, mealsOf, pauseOf, accessOf, hoursOf, agreeHours, closedOf, menuOf, quoteOf } from './lib/read.mjs';
 import { storiesOf, ownLetters } from './lib/locate.mjs';
 import { BUTTONS, PANELS, buttonsFor, OTHER } from './dict/buttons.mjs';
-import { SILENT, SPOKEN, MUST, SEX, labelsFor, mustFor, wordFor } from './dict/labels.mjs';
+import { SILENT, SPOKEN, MUST, SEX, labelsFor, mustFor, wordFor, saidBy, whoOf } from './dict/labels.mjs';
+import { kindOf } from './dict/notshop.mjs';
 import { glossOf } from './dict/glossary.mjs';
 import { menuKo } from './dict/menu.mjs';
 import { KNOWN } from './dict/known.mjs';
 import { makeYomi } from './lib/yomi.mjs';
 import { rubyOf } from './lib/ruby.mjs';
+import { readKanji } from './lib/names.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LANG = 'ja';
@@ -20,8 +22,6 @@ const DATA = path.join(ROOT, 'data', LANG);
 const readJson = (f, d = null) => readFile(f, 'utf8').then(JSON.parse).catch(() => d);
 const LEAVES = PANELS.map((p) => p.leaf);
 const SUFFIX = { 'places-dining': '', 'places-cafes': 'c', 'places-bathhouses': 'b' };
-// 가게가 아니라 가게를 모아 둔 사이트 이름. 답에 이름이 나와 가게처럼 잡힌 것을 뺀다
-const PORTAL = /^(?:yahoo!?|食べログ|tabelog|ホットペッパー|hot ?pepper|じゃらん|楽天|ぐるなび|retty|一休\.com|トリップアドバイザー|tripadvisor|サウナイキタイ|ニフティ温泉|google|instagram|インスタグラム|エキテン|アソビュー|るるぶ|まっぷる|icotto|食べログ百名店|table ?check|opentable)/i;
 const leafOf = (slug) => slug.split('--')[0];
 const regionOf = (slug) => slug.split('--')[1];
 
@@ -57,12 +57,12 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
     const ai = aiIndex(r.model_id), named = r.entities.filter((e) => !e.role || e.role === 'answer');
     const stories = storiesOf(r.response_text, named, place);
     for (const e of named) {
-      if (PORTAL.test(e.name)) continue;
+      const kind = kindOf(e.name, leaf), p = stories.get(e.id);
+      if (kind === 'no' || p?.passing) continue;
       let t = by.get(e.id);
-      if (!t) by.set(e.id, (t = { eid: e.id, slug: e.slug, name: e.name.replace(/(\S+)([（(])\1[）)]/g, '$1'), leaf, region, said: [] })); // 兎に角(兎に角) 처럼 겹쳐 적힌 이름은 한 번만
+      if (!t) by.set(e.id, (t = { eid: e.id, slug: e.slug, name: e.name.replace(/(\S+)([（(])\1[）)]/g, '$1'), leaf, region, said: [], ...(kind && { hall: 1 }) })); // 兎に角(兎に角) 처럼 겹쳐 적힌 이름은 한 번만
       if (t.said.some((s) => s.ai === ai)) continue; // 한 답에 같은 가게가 두 번 잡힌 경우
       // text 는 원문 대목, own 은 그 가운데 이 가게 몫, common 은 함께 적힌 가게 모두에게 걸리는 말, as 는 답에 적힌 이름
-      const p = stories.get(e.id);
       t.said.push({ ai, rank: e.rank ?? null, as: p?.name || '', text: p ? clean(p.raw).slice(0, 600) : '', own: p ? clean(p.own) : '', common: p ? clean(p.common) : '', shared: p?.shared || 0, lead: p?.lead || '' });
     }
   }
@@ -73,18 +73,21 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
     t.ai = [...new Set(t.said.map((s) => s.ai))];
     t.n = t.ai.length;
     t.best = Math.min(...t.said.map((s) => s.rank ?? 99));
-    t.tags = buttonsFor(leaf, t.name, t.said);
+    t.tags = buttonsFor(leaf, t.name, t.said); if (t.hall) t.tags = ['gai', ...t.tags.filter((b) => b !== OTHER[leaf]).slice(0, 2)];
     t.must = mustFor(t.said.map((s) => s.own), t.name); // 가기 전에 알 것
     if (t.must.length) t.word = Object.fromEntries(t.must.map((id) => [id, wordFor(id, t.said.map((s) => s.own))])); // 답에 적힌 그 낱말
+    if (t.must.length) { const told = t.said.map((s) => s.own).filter(Boolean); t.told = told.length; t.by = Object.fromEntries(t.must.map((id) => [id, saidBy(id, told)])); } // 이 가게를 말한 답 가운데 몇 편이 그렇게 말했나
     t.labels = labelsFor(all).filter((l) => !(l === 'yoyaku' && t.must.includes('booking')));
     // 풀리지 않은 「○○珈琲」「○○鮨」는 메뉴가 아니라 가게 이름일 때가 많아 뺀다
     t.menu = leaf === 'places-bathhouses' ? [] : menuOf(all, t.name, names).map((ja) => ({ ja, ko: menuKo(ja) })).filter((m) => m.ko || !/珈琲|コーヒー|鮨|寿司|すし|屋/.test(m.ja));
     t.budget = budgetOf(all);
     if (leaf === 'places-dining' && t.budget && t.budget.hi < 500) t.budget = null; // 한 접시나 한 잔의 값이지 한 끼 값이 아니다
+    if (leaf === 'places-dining') { const meals = t.said.map((s) => mealsOf(s.own)).find(Boolean); if (meals) t.meals = meals; }
     t.access = accessOf(all, t.name);
     const hours = agreeHours(t.said.map((s) => hoursOf(s.own)));
     t.hours = hours.text; if (hours.differ) t.differ = hours.differ; // AI 마다 다르게 적었으면 하나를 고르지 않고 모두 보인다
     t.closed = t.said.map((s) => closedOf(s.own)).find(Boolean) || null;
+    if (leaf === 'places-bathhouses') { const pause = t.said.map((s) => pauseOf(s.own)).find(Boolean); if (pause) t.pause = pause; if (!t.must.some((m) => SEX.includes(m) || m === 'samesex')) t.who = whoOf(t.said.map((s) => s.own)); }
     // 화면에 따올 문장. 답마다 하나까지, 같은 문장은 한 번만. 답 전체는 싣지 않고 GenRank.com 으로 보낸다
     t.quotes = [];
     const want = MUST.filter((m) => t.must.includes(m.id)).map((m) => m.re); // 가기 전에 알 것은 그 말이 든 문장을 따와 근거로 보인다
@@ -115,7 +118,7 @@ export function shareMust(all) {
       if (mine && mine !== 'men') continue; // "남성 전용"보다 "여성은 정해진 날만"이 더 자세하다. 나머지는 제 동네 답을 따른다
       const q = o.quotes.find((x) => MUST[order.indexOf(id)].re.test(x.ja)); if (!q) continue;
       t.must = [...t.must.filter((m) => m !== mine), id].sort((a, b) => order.indexOf(a) - order.indexOf(b));
-      t.word = { ...t.word, [id]: wordFor(id, [q.ja]) }; if (mine) delete t.word[mine];
+      t.word = { ...t.word, [id]: wordFor(id, [q.ja]) }; if (mine) { delete t.word[mine]; delete t.by?.[mine]; }
       t.kin = [...(t.kin || []), { id, region: o.region, ai: q.ai, ja: q.ja }];
     } }));
   }
@@ -151,10 +154,18 @@ async function main() {
 
   const regionMeta = new Map(cur.regions.map((r) => [r.slug, r]));
   const byRegion = new Map();
-  const yomi = makeYomi(cur.regions);
+  const plain = makeYomi(cur.regions), yomi = makeYomi(cur.regions, readKanji); // plain 은 낱말표만, yomi 는 이름 읽기 표까지
   // 그 동네를 물은 답 모두(이번 판과 지난 판). 가게 이름 뒤 괄호에 적힌 읽는 법을 여기서 찾는다
   const textsAt = new Map();
   for (const x of [...cur.qs, ...prev.qs]) { const at = regionOf(x.question.slug); textsAt.set(at, [...(textsAt.get(at) || []), ...x.responses.filter((r) => r.status === 'ok').map((r) => r.response_text.normalize('NFKC'))]); }
+  /** 가게 이름의 한글 읽기. 낱말표, 답 두 편 이상이 똑같이 적은 읽는 법, 이름 읽기 표 순. 짐작인 읽기는 답 한 편이라도 적은 것이 있으면 그것으로 바꾸되 짐작 표시는 남긴다 */
+  const readName = (name, region) => {
+    const first = plain(name, region); if (first?.full) return first;
+    const texts = textsAt.get(region), twice = rubyOf(name, texts, plain), best = yomi(name, region, twice.size ? twice : null) || first;
+    if (!best?.guess || /[A-Za-z]{3}/.test(name)) return best;
+    const once = rubyOf(name, texts, { known: plain.known, loan: plain.loan, need: 1 }), other = once.size ? yomi(name, region, once) : null;
+    return other?.full ? { ...other, guess: true } : best;
+  };
   const ids = new Map();
   const find = new Map(); // 검색에만 쓰는 한글 읽기. 모르는 한자가 섞여 있어 화면에는 내지 않는 것까지 담는다
   const all = [];
@@ -164,9 +175,8 @@ async function main() {
     const was = before.get(x.question.slug);
     for (const t of tickets) {
       if (t.access?.station) t.access.ko = yomi.station(t.access.station, region); // 역 이름 읽기. 확실하지 않으면 null
-      let say = yomi(t.name, region);
-      if (!say?.full) { const said = rubyOf(t.name, textsAt.get(region), yomi); if (said.size) say = yomi(t.name, region, said) || say; }
-      t.read = say?.full ? say.text : null; find.set(t, say?.text || 0); // 가게 이름을 한글로 읽은 것. 읽을 낱말이 없으면 null
+      const say = readName(t.name, region);
+      t.read = say?.full ? say.text : null; if (t.read && say.guess) t.guess = 1; find.set(t, say?.text || 0); // 가게 이름을 한글로 읽은 것. 읽을 낱말이 없으면 null
       t.again = was ? was.had({ id: t.eid, name: t.name }) : null; // 지난 판의 답에도 나온 집인가. 지난 판이 없으면 null
       let id = t.eid.slice(0, 8) + SUFFIX[leaf];
       if (ids.has(id) && ids.get(id) !== t.eid) id = t.eid.slice(0, 12) + SUFFIX[leaf];
@@ -256,7 +266,7 @@ async function main() {
       for (const x of cur.qs) {
         const old = before.get(x.question.slug)?.x; if (leafOf(x.question.slug) !== leaf || !old) continue;
         const both = answered(x).map((r) => r.model_id).filter((id) => answered(old).some((r) => r.model_id === id)), pick = (q) => answered(q).filter((r) => both.includes(r.model_id));
-        const had = mentionedIn(pick(old)), shops = new Map(pick(x).flatMap((r) => r.entities.filter((e) => (!e.role || e.role === 'answer') && !PORTAL.test(e.name)).map((e) => [e.id, e])));
+        const had = mentionedIn(pick(old)), shops = new Map(pick(x).flatMap((r) => r.entities.filter((e) => (!e.role || e.role === 'answer') && kindOf(e.name, leaf) !== 'no').map((e) => [e.id, e])));
         for (const e of shops.values()) { now++; if (had(e)) kept++; }
       }
       facts.again[leaf] = { now, kept, fresh: now - kept };

@@ -3,6 +3,7 @@
 import { PLACES, WORDS, BRANDS, LOAN, TAILS } from '../dict/yomi.mjs';
 import { PLACES2, WORDS2, BRANDS2, BEFORE_NO, AFTER_NO, TAILS2, LOAN2 } from '../dict/yomi-more.mjs';
 import { STATIONS, STATIONS_AT } from '../dict/stations.mjs';
+import { PREF } from '../dict/pref.mjs';
 import { WHOLE, PARTS } from '../dict/yomi-loan.mjs';
 import { SHOPS, MORE, HERE, ALONE } from '../dict/yomi-shop.mjs';
 import { kanaToHangul, isLoan, loanToHangul } from './kana.mjs';
@@ -14,8 +15,11 @@ const runEnd = (s, i, kind) => { let j = i; while (j < s.length && kindOf(s[j]) 
 // 이것만 읽혀서는 가게 이름을 읽은 것이 아니다: 본점, 역앞점, 동쪽 출구
 const BRANCH = /^(?:총?본점|지점|분점|직영점|중앙점|역점|공원점|초메점|반가이점|가이점|도리점|히가시점|니시점|미나미점|기타점|본사|별관|본관|신관|.*역앞점?|.*출구점?)$/;
 
-/** 동네 이름(GenRank.com 의 name_ja, name_ko)을 더해 읽는 함수를 만든다 */
-export function makeYomi(regions = []) {
+/**
+ * 동네 이름(GenRank.com 의 name_ja, name_ko)을 더해 읽는 함수를 만든다.
+ * read(한자 토막, 이름) 는 낱말표에 없는 한자의 읽는 법을 가나로 돌려주는 함수(src/lib/names.mjs). 없으면 그 한자는 일본어로 남는다
+ */
+export function makeYomi(regions = [], read = null) {
   const dict = new Map();
   const tails = { ...TAILS2, ...TAILS };
   for (const [ja, ko] of MORE) dict.set(ja, { ko, t: 'word' });
@@ -24,6 +28,8 @@ export function makeYomi(regions = []) {
   for (const [ja, ko] of BRANDS2) dict.set(ja, { ko, t: 'brand' });
   for (const [ja, ko] of PLACES) dict.set(ja, { ko, t: 'place' });
   for (const r of regions) if (r.name_ja && r.name_ko && r.name_ja.length > 1) dict.set(r.name_ja, { ko: r.name_ko, t: 'place' });
+  for (const [ja, ko] of Object.values(PREF)) dict.set(ja, { ko: ja === '北海道' ? ko : ko + { 都: '도', 府: '부', 県: '현' }[ja.slice(-1)], t: 'place' });
+  for (const r of regions) if (r.name_ja && r.name_ko && r.name_ja.length > 1 && !/[市区町駅]$/.test(r.name_ja)) for (const [k, x] of [['市', '시'], ['区', '구']]) if (!dict.has(r.name_ja + k)) dict.set(r.name_ja + k, { ko: r.name_ko + x, t: 'place' });
   for (const [ja, ko] of WORDS) dict.set(ja, { ko, t: 'word' });
   for (const [ja, ko] of BRANDS) dict.set(ja, { ko, t: 'brand' });
   for (const [ja, ko] of SHOPS) if (!dict.has(ja)) dict.set(ja, { ko, t: 'brand' });
@@ -64,6 +70,7 @@ export function makeYomi(regions = []) {
         const w = s.slice(i, i + L); const d = dict.get(w);
         if (!d) continue;
         if (/駅$/.test(w) && L > 1 && /^(?:前|ビル|[東西南北]口)/.test(s.slice(i + L))) continue; // 金沢駅前店은 金沢 + 駅前店
+        if (/[市区]$/.test(w) && L > 1 && /^(?:役所|立)/.test(s.slice(i + L))) continue; // 水戸市役所前店은 水戸 + 市役所前 + 店
         if (/^[ァ-ヺー]+$/.test(w) && kindOf(s[i + L] || ' ') === 'K') continue;
         if (/^[ぁ-ゖ]+$/.test(w)) { // 히라가나 낱말은 덩어리의 처음이나 끝일 때만
           const atStart = i === 0 || kindOf(s[i - 1]) !== 'h', atEnd = kindOf(s[i + L] || ' ') !== 'h';
@@ -116,8 +123,22 @@ export function makeYomi(regions = []) {
     return `${ps.map((p, i) => (i && p.t !== 'join' && p.t !== 'tail' ? ' ' : '') + p.ko).join('')}역`;
   }
 
-  /** 이름 전체. 읽을 것이 없으면 null. said 는 답에 적힌 읽는 법(src/lib/ruby.mjs) */
-  function yomi(name, region = '', said = null) {
+  /** 모르는 한자와 거기 맞닿은 가나(とり田)를 한 토막으로 묶어 읽기 사전에서 찾는다 */
+  function fill(ps, name, look) {
+    for (let i = 0; i < ps.length; i++) {
+      if (ps[i].t !== 'unknown') continue;
+      let a = i, b = i; const with_ = (p) => p && (p.t === 'unknown' || p.t === 'kana' || (p.t === 'tail' && p.ko !== '점'));
+      while (with_(ps[a - 1])) a--; while (with_(ps[b + 1])) b++;
+      const ja = ps.slice(a, b + 1).map((p) => p.ja).join(''), got = look(ja, name);
+      const shop = got && /店$/.test(ja) && /てん$/.test(got.yo); // 万世橋店 은 "만세이바시점"
+      if (got) ps.splice(a, b - a + 1, { ja, ko: shop ? `${kanaToHangul(got.yo.slice(0, -2))}점` : kanaToHangul(got.yo), t: 'read', branch: shop, guess: !got.sure });
+      i = got ? a : b;
+    }
+  }
+
+  /** 이름 전체. 읽을 것이 없으면 null. said 는 답에 적힌 읽는 법(src/lib/ruby.mjs). guess 는 읽는 법을 짐작한 토막이 있다는 뜻 */
+  const yomi = (name, region = '', said = null) => makeOne(name, region, said, read);
+  function makeOne(name, region, said, read) {
     // 이름에 읽는 법이 딸려 있으면(盛喜（もりき）) 그것을 읽는다
     const paren = name.normalize('NFKC').match(/^([^()]+)\(([ぁ-ゖァ-ヺー・ &]{2,})\)(.*)$/);
     if (paren && !(/^[^A-Za-z]+$/.test(paren[1]) && /タワー|ビル|ホテル|モール|プラザ|パーク|ヒルズ|シティ/.test(paren[2]))) name = `${paren[2]} ${paren[3]}`;
@@ -125,12 +146,13 @@ export function makeYomi(regions = []) {
       .replace(/日本橋/g, region.startsWith('jp-osaka') ? 'ニッポンバシ' : 'ニホンバシ');
     const here = Object.entries(HERE).filter(([at]) => region === at || region.startsWith(`${at}-`)).flatMap(([, list]) => list);
     if (here.length) said = new Map([...here, ...(said || [])]);
-    let core = 0, unread = 0, latin = 0; // latin: 영문 이름은 그대로 읽히므로, 뒤에 붙은 지명만 한글로 바꿔도 이름을 다 읽은 셈이다
+    let core = 0, unread = 0, latin = 0, guess = 0; // latin: 영문 이름은 그대로 읽히므로, 뒤에 붙은 지명만 한글로 바꿔도 이름을 다 읽은 셈이다
     const words = s.split(' ').map((chunk) => {
       const m = chunk.match(/^([「『（(【〈"“]*)(.*?)([」』）)】〉"”、,。.]*)$/);
       const ps = pieces(m[2], said);
       // 한 글자 낱말(肉, 旬 따위)은 모르는 한자와 맞닿아 있으면 다른 낱말의 일부일 수 있어 읽지 않는다
       for (let i = 0; i < ps.length; i++) if (ps[i].ko && !ps[i].kun && ps[i].ja.length === 1 && ['word', 'place'].includes(ps[i].t) && [ps[i - 1], ps[i + 1]].some((q) => q && q.t === 'unknown')) ps[i] = { ...ps[i], ko: null, t: 'unknown' };
+      if (read) fill(ps, name, read);
       // 모르는 한자와 맞닿은 가나는 한 낱말일 때가 많다(とり田). 함께 일본어로 남긴다
       for (let i = 0; i < ps.length; i++) if (ps[i].t === 'unknown') for (const j of [i - 1, i + 1]) if (ps[j] && ['kana', 'join', 'tail'].includes(ps[j].t)) ps[j] = { ...ps[j], ko: null, t: 'left' };
       let text = '';
@@ -142,17 +164,22 @@ export function makeYomi(regions = []) {
         const glue = !prev || p.t === 'join' || p.t === 'tail' || (raw && prevRaw) || (p.t === 'latin' && prev.t === 'latin') || (/^\d/.test(prev.ko || '') && p.t !== 'word' && p.t !== 'place')
           || (/점$/.test(p.ko || '') && p.ko === '점') || (prev.t === 'latin' && /^['&]/.test(p.ja)) || /^[”’]/.test(p.ja) || /[“‘]$/.test(prev.ja);
         text += (glue ? '' : ' ') + piece;
+        if (p.guess) guess++;
         if (raw) unread++;
-        else if (['word', 'brand', 'kana', 'kata'].includes(p.t) && /[가-힣]/.test(piece) && !BRANCH.test(piece)) core++;
+        else if (['word', 'brand', 'kana', 'kata', 'read'].includes(p.t) && /[가-힣]/.test(piece) && !BRANCH.test(piece) && !p.branch) core++;
         else if (p.t === 'latin' && /[A-Za-z]{3,}/.test(piece)) latin++;
       });
       return `${m[1]}${text}${m[3]}`;
     });
     const text = words.join(' ').replace(/\s+/g, ' ').replace(/([「『（(【〈]) /g, '$1').replace(/ ([」』）)】〉])/g, '$1').trim()
       .replace(/ ?찬(?=야?(?:$|[\s)」』]))/g, (x) => (/ちゃん/.test(name) ? '짱' : x)); // 산짱, 킨짱야
-    if (!core && !(latin && /[가-힣]/.test(text))) return null;
-    return { text, full: unread === 0 };
+    // 땅 이름과 지점 이름만 읽혔으면 가게 이름을 읽은 것이 아니다. 다만 이름 전체가 그것뿐이면(但馬屋, 銀座湯) 다 읽은 것이다
+    if (!/[가-힣]/.test(text) || (!core && !latin && (unread || words.every((w) => BRANCH.test(w))))) return null;
+    return { text, full: unread === 0, guess: guess > 0 };
   }
+  /** 낱말표로 읽지 못한 토막들. 읽기 사전을 채울 때 쓴다 */
+  yomi.pieces = (name, region = '') => name.normalize('NFKC').split(/\s+/).map((w) => { const ps = pieces(w); if (read) fill(ps, name, read); return ps; });
+  yomi.unread = (name, region = '', said = null) => { const out = []; makeOne(name, region, said, (ja) => { out.push(ja); return null; }); return out; };
   yomi.station = station;
   yomi.known = (w) => dict.has(w) || stations.has(w) || stations.has(w.replace(/駅$/, ''));
   yomi.loan = (w) => loan.has(w) || whole.has(w);

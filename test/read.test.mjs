@@ -1,9 +1,9 @@
 // 답 원문 읽기 규칙. 글은 답의 꼴을 본떠 지은 것이다.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { ownPart, quoteOf, budgetOf, accessOf, hoursOf, agreeHours, closedOf, norm } from '../src/lib/read.mjs';
+import { ownPart, quoteOf, budgetOf, mealsOf, pauseOf, accessOf, hoursOf, agreeHours, closedOf, norm } from '../src/lib/read.mjs';
 import { locate, storiesOf } from '../src/lib/locate.mjs';
-import { mustFor } from '../src/dict/labels.mjs';
+import { mustFor, saidBy, whoOf } from '../src/dict/labels.mjs';
 import { shareMust } from '../src/digest.mjs';
 
 const own = (line, name, all) => ownPart(line, name, all.map(norm));
@@ -148,4 +148,58 @@ test('이웃 동네를 물은 답이 말한 문 앞 조건을 출처와 함께 �
   assert.deepEqual(far.must, [], '다른 현의 같은 이름은 다른 가게일 수 있다'); assert.equal(b.kin, undefined);
   const c = t('jp-tokyo-ueno', '北の湯', ['men'], '男性専用です。'), d = t('jp-tokyo', '北の湯', ['ladiesday'], '男性専用（不定期でレディースデー有）');
   shareMust([c, d]); assert.deepEqual(c.must, ['ladiesday'], '더 자세한 쪽을 따른다'); assert.deepEqual(d.must, ['ladiesday']);
+});
+
+// ── 옆 가게의 말이 섞이던 꼴들 ──
+test('바로 옆 줄 가게의 "남성 전용"을 가져오지 않는다', () => {
+  const text = '- **森のサウナ**（駅前）: 個室で1〜4名まで貸切利用できます。\n- **漢専用サウナ KAWA**: 男性専用のサウナです。';
+  const list = shops('森のサウナ', '漢専用サウナ KAWA');
+  assert.deepEqual(mustFor(story(text, list, 's1').own), []); assert.deepEqual(mustFor(story(text, list, 's2').own), ['men']);
+});
+test('다른 가게의 줄 속에 지나가듯 적힌 이름은 그 문장만 제 몫이고, 원래 가게의 이야기에서는 뺀다', () => {
+  const text = '- **山の湯**\n  - 特徴: 露天風呂が自慢です。同じビルの「川のスパ」は女性専用です。\n- **海の湯**\n  - 特徴: 岩盤浴が人気です。';
+  const list = shops('山の湯', '川のスパ', '海の湯');
+  assert.match(story(text, list, 's1').own, /露天風呂/); assert.doesNotMatch(story(text, list, 's1').own, /女性専用/);
+  assert.match(story(text, list, 's2').own, /女性専用/); assert.doesNotMatch(story(text, list, 's2').own, /露天風呂|岩盤浴/);
+});
+test('들른 곳, 자리, 술 이름으로 나온 이름은 추천한 가게로 세지 않는다', () => {
+  const text = '- **川の湯**: 青山寺を参拝した後に立ち寄りやすい温泉です。\n- **茶寮みどり**: 青空神宮の境内にある茶房です。\n- **食堂あかね**: 黒虎など県内の地酒がそろいます。';
+  const list = shops('川の湯', '青山寺', '茶寮みどり', '青空神宮', '食堂あかね', '黒虎'), at = storiesOf(text, list);
+  for (const id of ['s2', 's4', 's6']) assert.equal(at.get(id)?.passing, true, id);
+  for (const id of ['s1', 's3', 's5']) assert.equal(at.get(id).passing, false, id);
+});
+test('되묻는 맺음말은 마지막 가게의 이야기가 아니다', () => {
+  const text = '- **焼鳥 みどり**: 地鶏の串焼きが評判です。\n\nご希望のジャンル（和食・焼肉・ラーメンなど）や予算を教えていただければ、さらに絞り込みます。';
+  const s = story(text, shops('焼鳥 みどり'), 's1'); assert.match(s.own, /串焼き/); assert.doesNotMatch(s.own, /焼肉|ラーメン/);
+});
+test('괄호 속에 이름만 늘어놓은 줄에서 뒤 가게의 말을 가져오지 않는다', () => {
+  const text = '- 夜の一杯なら（黒豚の店 みどり、海鮮寿司 あおい）。';
+  assert.doesNotMatch(story(text, shops('黒豚の店 みどり', '海鮮寿司 あおい'), 's1').own, /寿司/);
+});
+test('"24時間営業日あり" 는 날마다 24시간 연다는 말이 아니다', () => {
+  assert.equal(hoursOf('宇宙がテーマで、24時間営業日ありとされています。'), null); assert.equal(hoursOf('24時間営業です。'), '24시간');
+});
+test('점심 값과 저녁 값을 따로 적은 답은 둘을 나누어 읽는다', () => {
+  assert.deepEqual(mealsOf('価格: ランチ 約2,000円〜3,000円 ／ ディナー 約6,000円〜15,000円'), { day: { lo: 2000, hi: 3000, open: false }, night: { lo: 6000, hi: 15000, open: false } });
+  assert.equal(mealsOf('ランチ 1,200円が人気です。'), null, '하나만 적혀 있으면 나누지 않는다');
+});
+test('24시간 여는 곳도 청소로 못 쓰는 때를 따로 읽는다', () => {
+  assert.equal(pauseOf('24時間営業ですが、浴場清掃のため毎日2:00〜4:00は利用不可です。'), '2:00~4:00');
+  assert.equal(pauseOf('24時間営業です。'), null);
+});
+test('예약: 일부만 예약인 곳, 예약 없이도 된다는 곳은 빼고, 몇 편이 말했는지 센다', () => {
+  for (const x of ['予約制（一部自由枠あり）の施設です。', '人数制限のため事前予約制をとっている日もあります。', '予約制の1人用「おこもりサウナ」を楽しめます。', '「滝のサウナ小屋」と「森のサウナ小屋」はいずれも完全予約制です。']) assert.deepEqual(mustFor(x), [], x);
+  assert.deepEqual(mustFor(['完全予約制の施設です。', '予約せずに利用できます。']), [], '답이 어긋나면 찍지 않는다');
+  assert.equal(saidBy('booking', ['完全予約制です。', '駅からすぐです。', '事前予約制です。']), 2);
+});
+test('남성 전용이고 여성 시설이 따로 있는 곳은 답이 갈린 것이 아니다', () => {
+  assert.deepEqual(mustFor(['男性専用の老舗サウナです。', '女性は同じビルの月のレディススパへ。男性専用です。']), ['mensister']);
+});
+test('목욕탕: 남녀가 함께인지 따로인지, 말이 없으면 비워 둔다', () => {
+  assert.equal(whoOf(['男女一緒に利用できる貸切サウナです。']), 'together'); assert.equal(whoOf(['男女別の大浴場があります。']), 'apart'); assert.equal(whoOf(['駅からすぐです。']), null);
+  // "함께는 안 된다"를 함께로, "이용하는 요일이 다르다"를 함께로 읽지 않는다
+  const kuuma = ['シェアルームは通常男性向け営業で、男女一緒には利用できません。'], desse = ['男女で利用できる曜日やエリアが異なるので、行く日のスケジュールを確認して。'];
+  assert.equal(whoOf(kuuma), null); assert.deepEqual(mustFor(kuuma), ['samesex']);
+  assert.equal(whoOf(desse), null); assert.deepEqual(mustFor(desse), ['byday']);
+  assert.deepEqual(mustFor(['水着着用で男女一緒に利用できる大型サウナがあります。']), []);
 });

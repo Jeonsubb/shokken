@@ -21,7 +21,7 @@ export const SCENES = {
     { scene: 'door', ko: '들어갈 때', list: [
       { id: 'seat', tab: '자리', ko: '{n}명이에요. 들어갈 수 있나요?', ja: '{n}名です。|入れますか？', say: '{N}데스. 하이레마스카?', needs: 'n' },
       walkin, wait, card] },
-    { scene: 'order', ko: '주문할 때', list: [order, best, menuko, { id: 'shokken', tab: '식권 사기', ko: '식권은 어디서 사나요?', ja: '食券は|どこで|買えますか？', say: '쇼켄와 도코데 카에마스카?' }, point] },
+    { scene: 'order', ko: '주문할 때', list: [order, best, menuko, { id: 'shokken', tab: '식권 사기', ko: '식권은 어디서 사나요?', ja: '食券は|どこで|買えますか？', say: '숏켄와 도코데 카에마스카?' }, point] },
     { scene: 'avoid', ko: '못 먹는 것', list: [avoid, allergy, { id: 'mild', tab: '안 맵게', ko: '맵지 않게 해 주실 수 있나요?', ja: '辛くしないで|もらえますか？', say: '카라쿠 시나이데 모라에마스카?' }] },
     { scene: 'pay', ko: '계산할 때', list: [kaikei, split, receipt, { id: 'thanks', tab: '잘 먹었어요', ko: '잘 먹었습니다.', ja: 'ごちそうさま|でした。', say: '고치소사마데시타.' }] },
     way,
@@ -41,6 +41,8 @@ export const SCENES = {
   'places-bathhouses': [
     { scene: 'door', ko: '들어갈 때', list: [
       { id: 'seat', tab: '인원', ko: '어른 {n}명이에요.', ja: '大人|{n}名です。', say: '오토나 {N}데스.', needs: 'n' },
+      { id: 'canwomen', tab: '여자도 되는지', ko: '여자도 들어갈 수 있나요?', ja: '女性も|入れますか？', say: '조세이모 하이레마스카?' },
+      { id: 'together', tab: '남녀 함께', ko: '남녀가 함께 들어갈 수 있나요?', ja: '男女一緒に|入れますか？', say: '단조 잇쇼니 하이레마스카?' },
       { id: 'tattoo', tab: '문신', ko: '문신이 있어도 들어갈 수 있나요?', ja: 'タトゥーが|あっても|入れますか？', say: '타투가 앗테모 하이레마스카?' },
       { id: 'last', tab: '마감 시간', ko: '몇 시까지 들어갈 수 있나요?', ja: '最終受付は|何時ですか？', say: '사이슈 우케츠케와 난지데스카?' }, walkin, card] },
     { scene: 'use', ko: '들어가서', list: [

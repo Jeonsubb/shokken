@@ -4,6 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { BUTTONS, buttonsFor, PANELS } from '../src/dict/buttons.mjs';
+import { brandOf } from '../src/dict/brands.mjs';
+import { kindOf } from '../src/dict/notshop.mjs';
 import { SCENES, AVOID, PEOPLE } from '../src/dict/phrases.mjs';
 import { makeYomi } from '../src/lib/yomi.mjs';
 import { rubyOf, align, romajiToHira } from '../src/lib/ruby.mjs';
@@ -23,6 +25,23 @@ test('버튼: 제 몫의 글에 단서가 없을 때만 함께 걸리는 말을 
   assert.equal(buttonsFor(D, '花の家', said('手打ちそばの店', '焼肉なら'))[0], 'soba');
   assert.equal(buttonsFor(D, '花の家', said('', '焼肉なら'))[0], 'yakiniku');
 });
+test('버튼: 음식이 분명한 낱말이 있으면 재료나 분위기 말로 고르지 않는다', () => {
+  assert.equal(buttonsFor(D, '花の家', said('イタリア料理の店で、新鮮な魚介を使ったパスタが人気です。'))[0], 'italian');
+  assert.ok(!buttonsFor(D, '花の家', said('イタリア料理の店で、新鮮な魚介を使ったパスタが人気です。')).includes('kaisen'));
+  assert.equal(buttonsFor(D, '花の家', said('新鮮な魚介を楽しめます。'))[0], 'kaisen');
+});
+test('버튼: 中華蕎麦는 라멘이고 메밀국수가 아니다', () => {
+  const tags = buttonsFor(D, '中華蕎麦 花の家', said('行列のできる中華蕎麦の店で、つけ麺も人気です。')); assert.equal(tags[0], 'ramen'); assert.ok(!tags.includes('soba'));
+});
+test('버튼: 널리 알려진 체인은 답에 음식 말이 없어도 이름으로 안다', () => {
+  assert.equal(brandOf('一蘭 新宿中央東口店'), 'ramen'); assert.equal(buttonsFor(D, '一蘭 新宿中央東口店', said(''))[0], 'ramen');
+  assert.equal(brandOf('花の一蘭'), null, '이름 첫머리가 아니면 다른 집이다');
+});
+test('가게가 아닌 이름은 식권으로 내지 않고, 식당가는 따로 모은다', () => {
+  for (const n of ['食べログ', 'ホットペッパー', '一休.com', 'JRセントラルタワーズ', '名古屋駅周辺']) assert.equal(kindOf(n, D), 'no', n);
+  assert.equal(kindOf('近江町市場', D), 'hall'); assert.equal(kindOf('近江町市場', 'places-cafes'), 'no');
+  for (const n of ['一休庵', '駅前食堂', '市場食堂 花の家', 'カフェ ルミネ']) assert.equal(kindOf(n, D), null, n);
+});
 test('버튼 이름은 겹치지 않고 우리말, 일본어, 뜻이 모두 있다', () => {
   assert.equal(new Set(BUTTONS.map((b) => b.id)).size, BUTTONS.length);
   for (const b of BUTTONS) assert.ok(b.ko && b.ja && b.gloss && b.paper && PANELS.some((p) => p.leaf === b.leaf), b.id);
@@ -30,7 +49,7 @@ test('버튼 이름은 겹치지 않고 우리말, 일본어, 뜻이 모두 있�
 test('가게 이름 읽기: 확실하면 끝까지, 모르는 한자가 있으면 다 읽었다고 하지 않는다', async () => {
   const regions = JSON.parse(await readFile(new URL('../data/sample/ja/regions.json', import.meta.url), 'utf8'));
   const yomi = makeYomi(regions), say = (n) => yomi(n, 'jp-tokyo-shibuya');
-  assert.deepEqual(say('THE RIGOLETTO 渋谷'), { text: 'THE RIGOLETTO 시부야', full: true });
+  assert.deepEqual(say('THE RIGOLETTO 渋谷'), { text: 'THE RIGOLETTO 시부야', full: true, guess: false });
   assert.equal(say('一蘭 渋谷店').text, '이치란 시부야점');
   const odd = say('鰯鯖鯵庵 渋谷店'); assert.ok(!odd || odd.full === false);
 });
@@ -85,4 +104,10 @@ test('메뉴 풀이: 끝까지 풀리는 이름만 우리말로 옮기고, 모�
 test('메뉴 이름: 대회 이름이나 가게 이름은 메뉴로 세지 않는다', () => {
   const text = '「からあげグランプリ」で金賞の「チキン南蛮」が名物。「丸美珈琲店」も近く、「上野とんかつ御三家」のひとつです。';
   assert.deepEqual(menuOf(text, '食堂あおい', []), ['チキン南蛮']);
+});
+test('읽기 사전: 표에 없는 한자는 읽기 사전에서 찾고, 짐작이면 짐작이라고 표시한다', () => {
+  const look = (ja) => ({ 灯環: { yo: 'とわ', sure: false }, きく田: { yo: 'きくた', sure: true } }[ja] || null), y = makeYomi([], look);
+  assert.deepEqual(y('カフェ 灯環'), { text: '카페 토와', full: true, guess: true });
+  assert.deepEqual(y('水炊き きく田'), { text: '미즈타키 키쿠타', full: true, guess: false });
+  assert.equal(y('カフェ 鰯鯖庵').full, false, '사전에도 없으면 일본어로 남긴다');
 });

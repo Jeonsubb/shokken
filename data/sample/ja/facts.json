@@ -1,22 +1,22 @@
 {
  "silent": {
   "places-dining": {
-   "mentions": 5799,
+   "mentions": 5782,
    "terms": {
     "yosan": {
-     "n": 1096,
+     "n": 1095,
      "ex": []
     },
     "toho": {
-     "n": 997,
+     "n": 998,
      "ex": []
     },
     "eigyo": {
-     "n": 102,
+     "n": 100,
      "ex": []
     },
     "teikyu": {
-     "n": 36,
+     "n": 35,
      "ex": []
     },
     "genkin": {
@@ -38,10 +38,10 @@
    }
   },
   "places-cafes": {
-   "mentions": 5127,
+   "mentions": 5110,
    "terms": {
     "yosan": {
-     "n": 684,
+     "n": 683,
      "ex": []
     },
     "toho": {
@@ -75,18 +75,18 @@
    }
   },
   "places-bathhouses": {
-   "mentions": 1897,
+   "mentions": 1876,
    "terms": {
     "yosan": {
-     "n": 284,
+     "n": 283,
      "ex": []
     },
     "toho": {
-     "n": 189,
+     "n": 187,
      "ex": []
     },
     "eigyo": {
-     "n": 312,
+     "n": 310,
      "ex": []
     },
     "teikyu": {
@@ -116,15 +116,17 @@
   "places-dining": {
    "closed": 1,
    "men": 0,
+   "mensister": 0,
    "ladiesday": 0,
    "byday": 0,
    "menpublic": 0,
    "mixed": 0,
    "women": 0,
    "mixedw": 0,
+   "samesex": 0,
    "guest": 0,
    "member": 0,
-   "booking": 68,
+   "booking": 67,
    "cash": 7,
    "nocash": 3,
    "swimsuit": 0,
@@ -133,12 +135,14 @@
   "places-cafes": {
    "closed": 1,
    "men": 0,
+   "mensister": 0,
    "ladiesday": 0,
    "byday": 0,
    "menpublic": 0,
    "mixed": 0,
    "women": 0,
    "mixedw": 0,
+   "samesex": 0,
    "guest": 0,
    "member": 0,
    "booking": 13,
@@ -150,15 +154,17 @@
   "places-bathhouses": {
    "closed": 2,
    "men": 63,
-   "ladiesday": 17,
-   "byday": 4,
+   "mensister": 2,
+   "ladiesday": 15,
+   "byday": 5,
    "menpublic": 2,
-   "mixed": 4,
+   "mixed": 2,
    "women": 9,
    "mixedw": 2,
+   "samesex": 4,
    "guest": 4,
    "member": 5,
-   "booking": 55,
+   "booking": 49,
    "cash": 2,
    "nocash": 5,
    "swimsuit": 6,
@@ -167,30 +173,30 @@
  },
  "agree": {
   "places-dining": {
-   "shops": 5083,
+   "shops": 5067,
    "dist": {
-    "1": 4437,
-    "2": 530,
+    "1": 4423,
+    "2": 528,
     "3": 102,
     "4": 13,
     "5": 1
    },
    "four": 14,
-   "one": 4437,
+   "one": 4423,
    "top": []
   },
   "places-cafes": {
-   "shops": 3821,
+   "shops": 3805,
    "dist": {
-    "1": 2909,
-    "2": 583,
+    "1": 2894,
+    "2": 582,
     "3": 238,
     "4": 71,
     "5": 19,
     "6": 1
    },
    "four": 91,
-   "one": 2909,
+   "one": 2894,
    "top": [
     {
      "id": "c5ae7d7fc",
@@ -201,17 +207,17 @@
    ]
   },
   "places-bathhouses": {
-   "shops": 962,
+   "shops": 948,
    "dist": {
-    "1": 523,
-    "2": 183,
-    "3": 101,
-    "4": 68,
+    "1": 513,
+    "2": 181,
+    "3": 100,
+    "4": 67,
     "5": 72,
     "6": 15
    },
-   "four": 155,
-   "one": 523,
+   "four": 154,
+   "one": 513,
    "top": [
     {
      "id": "58213fe4b",
@@ -233,86 +239,94 @@
    "region": "jp-fukuoka-hakata",
    "leaf": "places-dining",
    "id": "mizutaki",
-   "shops": 9,
-   "lift": 62.24,
+   "shops": 8,
+   "lift": 60.96,
    "of": 35
+  },
+  {
+   "region": "jp-osaka-namba",
+   "leaf": "places-dining",
+   "id": "okonomiyaki",
+   "shops": 3,
+   "lift": 11.41,
+   "of": 37
   }
  ],
  "nation": {
   "places-dining": {
-   "shops": 5083,
+   "shops": 5067,
    "buttons": [
     [
      "italian",
      832
     ],
     [
-     "kaisen",
-     560
-    ],
-    [
-     "sonota",
-     545
-    ],
-    [
      "french",
-     520
+     525
     ],
     [
      "washoku",
-     488
-    ],
-    [
-     "teishoku",
-     466
+     489
     ],
     [
      "izakaya",
-     462
+     480
+    ],
+    [
+     "kaisen",
+     471
+    ],
+    [
+     "teishoku",
+     467
+    ],
+    [
+     "sonota",
+     445
     ],
     [
      "steak",
-     424
+     425
     ],
     [
      "yoshoku",
-     373
+     374
+    ],
+    [
+     "cafe",
+     255
+    ],
+    [
+     "ramen",
+     252
     ],
     [
      "sushi",
      246
     ],
     [
-     "ramen",
-     245
-    ],
-    [
      "yakiniku",
-     234
-    ],
-    [
-     "cafe",
-     233
-    ],
-    [
-     "chuka",
-     223
+     239
     ],
     [
      "hotel",
-     222
+     232
+    ],
+    [
+     "chuka",
+     219
     ],
     [
      "kyodo",
-     208
+     207
     ],
     [
      "curry",
-     140
+     141
     ],
     [
      "kakkoku",
-     137
+     139
     ],
     [
      "yakitori",
@@ -323,16 +337,16 @@
      112
     ],
     [
+     "unagi",
+     100
+    ],
+    [
      "soba",
-     106
+     99
     ],
     [
      "tempura",
-     101
-    ],
-    [
-     "unagi",
-     100
+     99
     ],
     [
      "nabe",
@@ -344,23 +358,27 @@
     ],
     [
      "gyoza",
-     72
+     73
     ],
     [
      "okonomiyaki",
-     35
+     36
     ],
     [
      "motsunabe",
-     32
+     31
     ],
     [
      "gyutan",
      23
     ],
     [
+     "gai",
+     20
+    ],
+    [
      "mizutaki",
-     21
+     19
     ],
     [
      "jingisukan",
@@ -389,39 +407,35 @@
    ]
   },
   "places-cafes": {
-   "shops": 3821,
+   "shops": 3805,
    "buttons": [
     [
-     "kissa",
-     1547
+     "parfait",
+     1504
     ],
     [
-     "parfait",
-     1500
+     "kissa",
+     1495
     ],
     [
      "cafemeshi",
-     669
+     678
     ],
     [
      "sonota-c",
-     652
+     659
     ],
     [
      "coffee",
-     513
+     515
     ],
     [
      "terrace",
-     379
+     384
     ],
     [
      "pancake",
      311
-    ],
-    [
-     "yoru",
-     259
     ],
     [
      "morning",
@@ -433,7 +447,11 @@
     ],
     [
      "matcha",
-     219
+     217
+    ],
+    [
+     "yoru",
+     156
     ],
     [
      "chain",
@@ -441,52 +459,52 @@
     ],
     [
      "dengen",
-     136
+     135
     ],
     [
      "hon",
-     112
+     88
     ]
    ]
   },
   "places-bathhouses": {
-   "shops": 962,
+   "shops": 948,
    "buttons": [
     [
      "sauna",
-     776
+     772
     ],
     [
      "onsen",
-     365
+     380
     ],
     [
      "super",
-     277
+     226
     ],
     [
      "kashikiri",
-     169
-    ],
-    [
-     "higaeri",
-     164
-    ],
-    [
-     "sento",
-     150
+     173
     ],
     [
      "roten",
-     135
+     168
     ],
     [
      "shinya",
-     94
+     106
+    ],
+    [
+     "sento",
+     88
+    ],
+    [
+     "higaeri",
+     76
     ],
     [
      "sonota-b",
-     43
+     46
     ]
    ]
   }
@@ -495,19 +513,19 @@
   "from": "2026-11-13",
   "to": "2026-12-01",
   "places-dining": {
-   "now": 5037,
-   "kept": 2412,
-   "fresh": 2625
+   "now": 5025,
+   "kept": 2404,
+   "fresh": 2621
   },
   "places-cafes": {
-   "now": 3803,
-   "kept": 2271,
-   "fresh": 1532
+   "now": 3794,
+   "kept": 2266,
+   "fresh": 1528
   },
   "places-bathhouses": {
-   "now": 959,
-   "kept": 709,
-   "fresh": 250
+   "now": 953,
+   "kept": 705,
+   "fresh": 248
   }
  },
  "cited": {

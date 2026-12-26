@@ -4,7 +4,7 @@
 export const norm = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFKC').toLowerCase().replace(/[\s\u3000\\*_`「」『』（）()\[\]【】・･,，、。.:：\-‐−–—~〜／/&＆'’"“”!！?？]/g, '');
 
 /** 글자마다 norm 을 거친 글자와 원래 자리를 짝지어, norm 글에서 찾은 자리를 원문 자리로 되돌린다 */
-function mapped(line) {
+export function mapped(line) {
   let flat = ''; const at = [];
   for (let i = 0; i < line.length; i++) for (const c of norm(line[i])) { flat += c; at.push(i); }
   return { flat, at };
@@ -45,11 +45,13 @@ export function ownPart(block, name, others = []) {
   if ((me < last && names[me].joined) || (me > 0 && names[me - 1].joined)) {
     let k = me; while (k > 0 && !lead(k) && names[k - 1].joined) k--; // "寿司なら A、B" 의 B 는 앞에 걸린 말을 함께 쓴다
     const topic = line.slice(0, names[0].s).match(/^.*?(?:[:：]|なら|では|は、)/)?.[0] || ''; // "中華：…" 처럼 줄 전체에 걸리는 갈래
+    const told = norm(tail); // "A、B：「B」は…" 처럼 뒤의 말이 그 가운데 한 집만 가리키면 나머지에는 붙이지 않는다
+    if (/^[\s*]*[:：]/.test(tail) && names.every((x, i) => i === last || x.joined) && (told.includes(n) || !others.some((o) => o.length >= 3 && told.includes(o)))) return { own: [`${lead(me)} ${line.slice(names[me].s, names[me].e)}${tail.split(/(?<=。)/)[0]}`.trim(), ...rest].join('\n'), common: '', shared: spots.length, lead: '' }; // "A、B：どちらも銭湯で…" 는 둘 다의 이야기다
     return { own: [`${lead(me)} ${line.slice(names[me].s, names[me].e)}`.trim(), ...rest].join('\n'), common: `${topic} ${k === me ? '' : lead(k)} ${tail}`.trim(), shared: spots.length, lead: lead(me) };
   }
   const next = me < last ? names[me + 1].s : line.length;
   let own = line.slice(names[me].s, next);
-  if (me === last) { const m = own.match(/^[^、。:：]*?(?:[（(][^）)]*[）)])?/); own = m && m[0] ? m[0] : own; } // 마지막 가게 뒤의 말은 모두에게 걸릴 수 있다
+  if (me === last) { if (/^\s*(?:[、,／/・]|[）)][^。]{0,3}$)/.test(line.slice(names[me].e))) own = line.slice(names[me].s, names[me].e); } // "…A、이 가게、ひょうたん寿司）。" 뒤에 이어 적힌 것은 우리가 모르는 다른 가게다
   else own = own.replace(/[^、。]*[「『“"]\**$/, ''); // "…。近くの蕎麦店「B」" 의 꼬리는 다음 가게 이야기다
   return { own: [own, ...rest].join('\n'), common: `${line.slice(0, names[0].s)} ${tail}`, shared: spots.length };
 }
@@ -99,8 +101,32 @@ export function budgetOf(text) {
   return { lo, hi, open: open && lo === hi };
 }
 
+const MEAL = /(ランチ|昼|ディナー|夜)(?:平均|コース|タイム|予算|目安|の?目安|の?予算|の?平均)?[^\d¥。\n]{0,8}¥?\s?([\d,]{3,7})\s?円?(?:\s?(?:~|-|–)\s?¥?\s?([\d,]{3,7}))?\s?円?\s?(~|前後|程度|以上|から|台|未満)?/g;
+/** 점심 값과 저녁 값을 따로 적은 답: "ランチ 約1,800円〜3,000円 ／ ディナー 約6,000円〜15,000円". 둘 다 있을 때만 읽는다 */
+export function mealsOf(text) {
+  const t = text.normalize('NFKC').replace(/[〜～]/g, '~').replace(/\\~/g, '~');
+  for (const line of t.split('\n')) {
+    const got = {};
+    for (const m of line.matchAll(MEAL)) {
+      const k = /ランチ|昼/.test(m[1]) ? 'day' : 'night'; if (got[k]) continue;
+      if (LESS.test(line.slice(m.index + m[0].length, m.index + m[0].length + 6))) continue;
+      const lo = num(m[2]), hi = m[3] ? num(m[3]) : lo; if (lo < 300 || hi > 100000 || hi < lo) continue;
+      got[k] = m[4] === '未満' ? { lo: hi, hi, upto: true } : { lo, hi, open: !m[3] && /~|以上|から|台/.test(m[4] || '') };
+    }
+    if (got.day && got.night) return got;
+  }
+  return null;
+}
+const CLK = '(\\d{1,2})(?::(\\d{2})|時)?';
+/** 여는 동안에도 청소로 못 쓰는 때: "24時間営業ですが、浴室は毎日8:30〜10:30に清掃で利用できません" */
+export function pauseOf(text) {
+  const t = text.normalize('NFKC').replace(/[〜～]/g, '~');
+  const m = t.match(new RegExp(`${CLK}\\s?[~\\-–]\\s?${CLK}\\s?(?:は|に|の間は|まで|\\))?[^。\\n\\d]{0,10}(?:清掃|利用不可|入浴不可|利用できません|入浴できません)`)) || t.match(new RegExp(`清掃(?:時間|のため)?\\s?[:は(]?\\s?(?:毎日)?\\s?${CLK}\\s?[~\\-–]\\s?${CLK}`));
+  return m ? `${m[1]}:${m[2] || '00'}~${m[3]}:${m[4] || '00'}` : null;
+}
+
 // 히라가나가 든 역 이름. 이 밖에는 히라가나를 역 이름의 끝으로 보고 그 뒤만 쓴다("本店は函館駅" -> "函館駅")
-const HIRA_STATION = /(?:流山おおたかの森|松江しんじ湖温泉|びわ湖浜大津|たまプラーザ|豊水すすきの|すすきの|なかもず|つくば|千葉みなと|みなとみらい|あおば通|さくら夙川|かしわ台|なんば|はりまや橋|藤の牛島|溝の口|自由が丘|島の関|ときわ台|第一通り|さっぽろ|あびこ|いわき|さいたま新都心|新さっぽろ|ひばりヶ丘|つきみ野|あざみ野|ことでん瓦町|むつ湊|うるま|おもろまち|てだこ浦西|ふじみ野|みどり台|西なかじま南方)駅$/;
+const HIRA_STATION = /(?:流山おおたかの森|おおたかの森|松江しんじ湖温泉|びわ湖浜大津|たまプラーザ|豊水すすきの|すすきの|なかもず|つくば|千葉みなと|みなとみらい|あおば通|さくら夙川|かしわ台|なんば|はりまや橋|藤の牛島|溝の口|自由が丘|島の関|ときわ台|第一通り|さっぽろ|あびこ|いわき|さいたま新都心|新さっぽろ|ひばりヶ丘|つきみ野|あざみ野|ことでん瓦町|むつ湊|うるま|おもろまち|てだこ浦西|ふじみ野|みどり台|西なかじま南方)駅$/;
 /** 글 끝에 붙은 역 이름만 떼어 낸다. 역 이름으로 볼 수 없으면 null */
 export function stationOf(s) {
   const h = s.match(HIRA_STATION); if (h) return h[0];
@@ -135,7 +161,7 @@ const daysKo = (s) => s.replace(/[:：は]/g, '').replace(/平日/g, '평일').r
   .replace(/[月火水木金土日祝]/g, (d) => DAY_KO[d]).replace(/[〜～]/g, '~').replace(/[・、と]/g, '·').replace(/([월화수목금토일])(공휴일)/g, '$1·$2').replace(/평일·일(?!요일)/, '평일·일요일').trim();
 const TIME = '\\d{1,2}[:時]\\d{0,2}分?', RANGE = `${TIME}\\s?[~〜\\-–]\\s?翌?(?:${TIME})`;
 const DAY = '(?:平日|祝前日|祝日前|祝日|祝|[月火水木金土日](?:曜日?)?)', DAYS = `(?<![料賃税資代貯本当休毎翌定末連])${DAY}(?:[・、〜~と\\-–]?${DAY})*`; // "料金" 의 金 은 금요일이 아니다
-const SPAN = `(?:${RANGE}(?:\\s?[・、/]\\s?(?:夜|昼|ディナー|ランチ)?\\s?${RANGE})*|24時間(?:営業)?)`;
+const SPAN = `(?:${RANGE}(?:\\s?[・、/]\\s?(?:夜|昼|ディナー|ランチ)?\\s?${RANGE})*|24時間(?!営業日)(?:営業)?)`;
 const SEG = new RegExp(`^[\\s、/・と]*(?:のみ)?((?:(?:${DAYS})\\s?[:：は]?\\s?)?)(${SPAN})((?:\\s?\\([^)]{1,24}\\))?)`);
 // 하루 가운데 한때나 일부 손님에게만 걸리는 시간. 여닫는 시간이 아니다
 const PART = /ランチ|昼|朝食|朝風呂|朝割|モーニング|ディナー|夜|清掃|ティー|プラン|割引?|限定|受付|女性|男性|レディース|メンズ|コース|特典|イベント|ロウリュ|アウフグース|貸切|予約|電話|チェック|シャトル|バス|混雑|時間帯|ハッピー|滞在/;

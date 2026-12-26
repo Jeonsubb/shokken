@@ -12,9 +12,15 @@
  "standout": [
   {
    "leaf": "places-dining",
+   "id": "okonomiyaki",
+   "shops": 3,
+   "lift": 11.41
+  },
+  {
+   "leaf": "places-dining",
    "id": "hotel",
    "shops": 5,
-   "lift": 3.09
+   "lift": 2.95
   }
  ],
  "week": "2026-11-29",
@@ -175,17 +181,17 @@
    [
     "washoku",
     6,
-    1.69
+    1.68
    ],
    [
     "hotel",
     5,
-    3.09
+    2.95
    ],
    [
     "yoshoku",
     5,
-    1.84
+    1.83
    ],
    [
     "teishoku",
@@ -195,7 +201,17 @@
    [
     "italian",
     5,
-    0.83
+    0.82
+   ],
+   [
+    "kaisen",
+    4,
+    1.16
+   ],
+   [
+    "okonomiyaki",
+    3,
+    11.41
    ],
    [
     "steak",
@@ -203,39 +219,29 @@
     0.97
    ],
    [
-    "kaisen",
+    "izakaya",
     3,
-    0.74
-   ],
-   [
-    "okonomiyaki",
-    2,
-    7.85
+    0.86
    ],
    [
     "chuka",
     2,
-    1.23
-   ],
-   [
-    "izakaya",
-    2,
-    0.59
+    1.25
    ],
    [
     "akashiyaki",
     1,
-    19.63
+    19.56
    ],
    [
     "tempura",
     1,
-    1.36
+    1.38
    ],
    [
     "tonkatsu",
     1,
-    1.23
+    1.22
    ],
    [
     "yakitori",
@@ -245,17 +251,12 @@
    [
     "curry",
     1,
-    0.98
-   ],
-   [
-    "cafe",
-    1,
-    0.59
+    0.97
    ],
    [
     "yakiniku",
     1,
-    0.59
+    0.57
    ],
    [
     "sushi",
@@ -263,31 +264,36 @@
     0.56
    ],
    [
+    "cafe",
+    1,
+    0.54
+   ],
+   [
     "ramen",
     1,
-    0.56
+    0.54
    ],
    [
     "sonota",
-    6,
-    1.51
+    5,
+    1.54
    ]
   ],
   "places-cafes": [
    [
     "kissa",
     15,
-    1.48
+    1.53
    ],
    [
     "parfait",
     12,
-    1.22
+    1.21
    ],
    [
     "terrace",
     4,
-    1.61
+    1.59
    ],
    [
     "pancake",
@@ -297,17 +303,17 @@
    [
     "chain",
     2,
-    2.18
+    2.17
    ],
    [
     "coffee",
     2,
-    0.6
+    0.59
    ],
    [
     "cafemeshi",
     2,
-    0.46
+    0.45
    ],
    [
     "matcha",
@@ -317,17 +323,12 @@
    [
     "morning",
     1,
-    0.61
-   ],
-   [
-    "yoru",
-    1,
-    0.59
+    0.6
    ],
    [
     "sonota-c",
     3,
-    0.7
+    0.69
    ]
   ]
  },
@@ -792,7 +793,7 @@
     }
    ],
    "gloss": [],
-   "read": null,
+   "read": "cafe 태양 노 토 NAMBACITY점",
    "again": true,
    "id": "1aa9a337c"
   },
@@ -978,7 +979,6 @@
    ],
    "n": 1,
    "tags": [
-    "yoru",
     "terrace"
    ],
    "must": [],
@@ -1147,7 +1147,7 @@
      "mean": "치즈케이크"
     }
    ],
-   "read": null,
+   "read": "리쿠 카페 ROOM",
    "again": false,
    "id": "d8a90e69c"
   },
@@ -1321,7 +1321,7 @@
    "closed": null,
    "quotes": [],
    "gloss": [],
-   "read": null,
+   "read": "스타벅스 난바 스카이오 3가이점",
    "again": false,
    "id": "7bc8010bc"
   },
@@ -1547,7 +1547,8 @@
    ],
    "n": 2,
    "tags": [
-    "hotel"
+    "hotel",
+    "kaisen"
    ],
    "must": [],
    "labels": [
@@ -1592,7 +1593,8 @@
    ],
    "n": 2,
    "tags": [
-    "hotel"
+    "hotel",
+    "kaisen"
    ],
    "must": [],
    "labels": [
@@ -1702,6 +1704,18 @@
     "hi": 3000,
     "open": false
    },
+   "meals": {
+    "day": {
+     "lo": 1800,
+     "hi": 1800,
+     "open": true
+    },
+    "night": {
+     "lo": 5000,
+     "hi": 5000,
+     "open": true
+    }
+   },
    "access": null,
    "hours": "11:00~15:30·17:00~23:00",
    "closed": null,
@@ -1790,7 +1804,7 @@
    ],
    "n": 1,
    "tags": [
-    "sonota"
+    "okonomiyaki"
    ],
    "must": [],
    "labels": [],
@@ -1817,7 +1831,7 @@
      "mean": "저녁"
     }
    ],
-   "read": null,
+   "read": "미즈노",
    "again": true,
    "id": "28d9dff1"
   },
@@ -1963,7 +1977,7 @@
      "mean": "밥, 국, 반찬이 딸린 한 상"
     }
    ],
-   "read": null,
+   "read": "일본노 다이도코로 오오사카 로만테이",
    "again": true,
    "id": "e74653c3"
   },
@@ -2023,6 +2037,10 @@
    ],
    "word": {
     "booking": "予約必須"
+   },
+   "told": 1,
+   "by": {
+    "booking": 1
    },
    "labels": [
     "kokyu"
@@ -2220,7 +2238,8 @@
    ],
    "n": 1,
    "tags": [
-    "italian"
+    "italian",
+    "izakaya"
    ],
    "must": [],
    "labels": [
@@ -2351,7 +2370,7 @@
     }
    ],
    "gloss": [],
-   "read": null,
+   "read": "규카츠 토미타",
    "again": true,
    "id": "eb424256"
   },
@@ -2446,7 +2465,7 @@
      "mean": "이 집이나 이 고장의 이름난 음식"
     }
    ],
-   "read": null,
+   "read": "톤소쿠노 카도야",
    "again": false,
    "id": "602f8bdf"
   },
@@ -2497,7 +2516,7 @@
      "mean": "달걀로 덮은 볶음밥"
     }
    ],
-   "read": null,
+   "read": "요쇼쿠 주테이",
    "again": true,
    "id": "9187c046"
   },
@@ -2700,7 +2719,7 @@
     }
    ],
    "gloss": [],
-   "read": null,
+   "read": "요리집 코로안",
    "again": false,
    "id": "9fe8ac94"
   },
@@ -2755,7 +2774,6 @@
    ],
    "n": 1,
    "tags": [
-    "kaisen",
     "izakaya"
    ],
    "must": [],
@@ -2778,7 +2796,7 @@
      "mean": "술과 안주를 파는 집"
     }
    ],
-   "read": null,
+   "read": "타츠타야",
    "again": false,
    "id": "c3d122ae"
   },
@@ -2821,7 +2839,7 @@
      "mean": "오래된 집"
     }
    ],
-   "read": null,
+   "read": "마사키야 NAMBA 난난점",
    "again": false,
    "id": "ef46e8ca"
   },
@@ -2871,7 +2889,7 @@
    "closed": null,
    "quotes": [],
    "gloss": [],
-   "read": null,
+   "read": "난반테이",
    "again": false,
    "id": "3411db40"
   }

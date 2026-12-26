@@ -50,6 +50,9 @@
   const light = (msg) => { if (led) led.textContent = msg; };
   const dataOf = (el) => { try { return JSON.parse(el.dataset.t); } catch { return null; } };
   const current = (tray) => $('.ticket.is-out', tray) || $('.ticket', tray);
+  // 빼고 뽑기: 남성 전용, 예약 필수 같은 집을 미리 뺀다. 고른 것은 다른 동네에서도 그대로다
+  let out = new Set(read().sift || []);
+  const fits = (t) => !(t.dataset.no || '').split(' ').some((k) => k && out.has(k));
 
   /** 식권 한 장을 내준다. 쟁반에는 늘 한 장만 놓인다 */
   function issue(panel, { quiet = false } = {}) {
@@ -78,7 +81,8 @@
     const key = $(`.key[data-button="${CSS.escape(id)}"]`, panel); if (!key) return false;
     $$('.key[aria-pressed], .key[data-any]', panel).forEach((k) => k.setAttribute('aria-pressed', String(k === key)));
     panel._key = id; // 그 음식이 주력인 집 먼저, 곁들이로 하는 집은 뒤에
-    const has = $$('.ticket', panel).filter((t) => t.dataset.tags.split(' ').includes(id)), main = (t) => t.dataset.tags.split(' ')[0] === id;
+    const has = $$('.ticket', panel).filter((t) => t.dataset.tags.split(' ').includes(id) && (fits(t) || t.id === `t-${ticket}`)), main = (t) => t.dataset.tags.split(' ')[0] === id;
+    if (!has.length) return false;
     panel._list = [...has.filter(main), ...has.filter((t) => !main(t))];
     panel._at = Math.max(0, panel._list.findIndex((t) => t.id === `t-${ticket}`));
     issue(panel, { quiet });
@@ -86,20 +90,37 @@
     return true;
   }
   function anything(panel) {
-    const all = $$('.ticket', panel), told = all.filter((t) => !t.hasAttribute('data-bare')), list = told.length ? told : all; // 이름만 나온 집은 뺀다
+    const all = $$('.ticket', panel).filter(fits), told = all.filter((t) => !t.hasAttribute('data-bare')), list = told.length ? told : all; // 이름만 나온 집은 뺀다
+    if (!list.length) return;
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
     $$('.key[aria-pressed], .key[data-any]', panel).forEach((k) => k.setAttribute('aria-pressed', String(k.hasAttribute('data-any'))));
     panel._list = list; panel._at = 0; panel._key = null;
     issue(panel); fold($('.tray', panel), false); light('오늘은 여기 어때요?');
   }
+  /** 뺀 집을 버튼의 수에서도 뺀다. 남은 집이 없는 버튼은 눌리지 않는다 */
+  function sift(panel) {
+    $$('[data-sift]', machine).forEach((b) => { const on = out.has(b.dataset.sift); b.setAttribute('aria-pressed', String(on)); });
+    const left = $$('.ticket', panel).filter(fits);
+    $$('.key[data-button]', panel).forEach((k) => { const n = left.filter((t) => t.dataset.tags.split(' ').includes(k.dataset.button)).length; $('.key-n', k).textContent = `${n}${WORDS.panel[k.dataset.button][3]}`; k.disabled = !n; });
+    $('[data-any] .key-n', panel).textContent = `${left.length}${WORDS.panel[$('.key[data-button]', panel).dataset.button][3]}`;
+  }
   if (machine) {
     // 주소는 #버튼/식권. 보낸 식권을 열면 그 식권이 펼쳐진 채로 나온다
     const panel = $('.panel', machine), [bid, tid] = decodeURIComponent(location.hash.slice(1)).split('/');
-    if (!(bid && press(panel, bid, { quiet: true, ticket: tid }))) press(panel, panel.dataset.first, { quiet: true });
+    const start = () => press(panel, panel.dataset.first, { quiet: true }) || $$('.key[data-button]', panel).some((k) => press(panel, k.dataset.button, { quiet: true }));
+    if (out.size) sift(panel);
+    if (!(bid && press(panel, bid, { quiet: true, ticket: tid }))) start();
     fold($('.tray', panel), true); // 처음에는 버튼이 보이게 식권을 아래에 펼쳐 두고, 버튼을 누르면 접혀서 화면 아래로 나온다
     if (tid && !wide()) setTimeout(() => goTo($('.tray', panel)), 60);
     addEventListener('hashchange', () => { const [b, t] = decodeURIComponent(location.hash.slice(1)).split('/'); if (b) press(panel, b, { quiet: true, ticket: t }); });
     machine.addEventListener('click', (e) => {
+      const cut = e.target.closest('[data-sift]');
+      if (cut) {
+        const k = cut.dataset.sift, on = !out.has(k); on ? out.add(k) : out.delete(k);
+        const s = read(); s.sift = [...out]; write(s); sift(panel);
+        if (!(panel._key && press(panel, panel._key, { quiet: true }))) start();
+        light(`${cut.dataset.ko} ${cut.dataset.count}${WORDS.panel[panel.dataset.first][3]} ${on ? '뺐어요' : '다시 넣었어요'}`); return;
+      }
       if (!e.target.closest('.panel')) return;
       const key = e.target.closest('.key[data-button]'); if (key) { press(panel, key.dataset.button); return; }
       if (e.target.closest('[data-any]')) { anything(panel); return; }
@@ -120,7 +141,7 @@
     } else { const s = read(); s.prev = { slug: machine.dataset.region, ko: machine.dataset.rko }; try { localStorage.setItem(STORE, JSON.stringify(s)); } catch { /* 저장이 막혀 있어도 자판기는 쓴다 */ } }
   }
   $$('.one .tray').forEach(dress);
-  if (demo === 'api') { const n = $('[data-api-notice]'); if (n) n.hidden = false; }
+  if (demo === 'api' && !$('[data-api-notice]')) $('.foot').insertAdjacentHTML('afterbegin', `<p class="notice" data-api-notice>${WORDS.stale}</p>`);
   dayNotice();
 
   // ── 전등판: 이름을 고르면 그 이름이 나온 답에 불이 들어온다 ──
@@ -135,11 +156,16 @@
     });
   });
 
-  // ── 지도: 점이 작아 손끝으로 누르기 어렵다. 22px 안에서 가장 가까운 점을 연다 ──
+  // ── 지도: 점이 작아 손끝으로 누르기 어렵다. 가까운 점이 하나면 바로 열고, 여럿이 몰려 있으면 지도 아래에 이름을 늘어놓아 고르게 한다 ──
+  const thumb = matchMedia('(pointer: coarse)').matches;
   $$('svg.map').forEach((map) => map.addEventListener('click', (e) => {
-    if (e.target.closest('a')) return;
-    const near1 = $$('a', map).map((a) => { const r = $('circle', a).getBoundingClientRect(); return { a, d: Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY) }; }).sort((x, y) => x.d - y.d)[0];
-    if (near1 && near1.d <= 22) location.href = near1.a.getAttribute('href');
+    if (e.target.closest('a') && !thumb) return;
+    const close = $$('a', map).map((a) => { const r = $('circle', a).getBoundingClientRect(); return { a, d: Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY) }; }).filter((x) => x.d <= 24).sort((x, y) => x.d - y.d);
+    if (!close.length) return;
+    e.preventDefault();
+    if (close.length === 1) { location.href = close[0].a.getAttribute('href'); return; }
+    let box = map.nextElementSibling; if (!box?.matches('.map-pick')) { box = document.createElement('p'); box.className = 'map-pick'; box.setAttribute('role', 'status'); map.after(box); }
+    box.innerHTML = `<span>누른 곳 가까이</span>${close.slice(0, 10).map(({ a }) => `<a class="chip" href="${esc(a.getAttribute('href'))}">${esc(a.getAttribute('aria-label').split(',')[0])}</a>`).join('')}`;
   }));
 
   // ── 식권으로 하는 일 ──
@@ -195,8 +221,8 @@
     dlg = document.createElement('dialog');
     dlg.className = 'show'; dlg.setAttribute('aria-label', '점원에게 보여주는 말');
     dlg.innerHTML = `<div class="show-bar"><button class="btn" type="button" data-x>닫기</button><button class="btn" type="button" data-flip aria-pressed="false">점원 쪽으로 돌리기</button><button class="btn" type="button" data-say>소리로 말하기</button></div>
-<div class="show-face"><p class="show-ja" lang="ja"></p><p class="show-shop" lang="ja" hidden></p><div class="show-me"><p class="show-say"></p><p class="show-ko"></p></div></div>
-<div class="show-pick"><div class="show-opts" data-opts></div><div class="show-row" data-lines></div><div class="show-scenes" data-scenes></div><p class="show-hint" data-hint></p></div>`;
+<div class="show-face"><p class="show-ja" lang="ja"></p><p class="show-shop" lang="ja" hidden></p></div>
+<div class="show-pick"><div class="show-me"><p class="show-ko"></p><p class="show-say"></p></div><div class="show-opts" data-opts></div><div class="show-row" data-lines></div><div class="show-scenes" data-scenes></div><p class="show-hint" data-hint></p></div>`;
     document.body.append(dlg);
     dlg.addEventListener('click', (e) => {
       const on = (sel) => e.target.closest(sel);
@@ -228,7 +254,7 @@
   let tiltHint = TILT;
   function paint() {
     const p = phrase(); scene = p.sc.scene; lineId = p.l.id;
-    $('.show-ja', dlg).innerHTML = esc(p.ja).replaceAll('|', '<wbr>'); $('.show-ko', dlg).textContent = p.ko; $('.show-say', dlg).textContent = p.say; $('.show-say', dlg).hidden = !p.say;
+    $('.show-ja', dlg).innerHTML = esc(p.ja).replaceAll('|', '<wbr>'); $('.show-ko', dlg).textContent = p.ko; $('.show-say', dlg).textContent = p.say ? `읽는 소리 ${p.say}` : ''; $('.show-say', dlg).hidden = !p.say;
     $('[data-hint]', dlg).textContent = p.l.needs === 'avoid' ? '알레르기가 심하면 이 문장만 믿지 말고, 가게에 꼭 한 번 더 확인하세요.' : tiltHint;
     const shop = $('.show-shop', dlg); shop.hidden = !(p.l.shop && cur.name); shop.textContent = cur.name;
     const chip = (attr, val, label, on, ja) => `<button class="chip" type="button" data-${attr}="${esc(val)}" aria-pressed="${on}"${ja ? ' lang="ja"' : ''}>${esc(label)}</button>`;
@@ -245,7 +271,10 @@
     if (voices.length && !voice) return toast('이 기기에 일본어 목소리가 없어요. 글자를 보여 주세요.');
     const p = phrase(), u = new SpeechSynthesisUtterance(p.ja.replaceAll('|', '') + (p.l.shop ? ` ${cur.name}` : ''));
     u.lang = 'ja-JP'; if (voice) u.voice = voice; u.rate = 0.88;
-    u.onerror = (ev) => { if (!/interrupted|canceled/.test(ev.error)) toast('소리를 내지 못했어요. 글자를 보여 주세요.'); };
+    const btn = $('[data-say]', dlg), quiet = () => { btn.setAttribute('aria-pressed', 'false'); btn.textContent = '소리로 말하기'; };
+    if (btn.getAttribute('aria-pressed') === 'true') { synth.cancel(); return quiet(); } // 말하는 중에 다시 누르면 멈춘다
+    u.onstart = () => { btn.setAttribute('aria-pressed', 'true'); btn.textContent = '말하는 중'; }; u.onend = quiet;
+    u.onerror = (ev) => { quiet(); if (!/interrupted|canceled/.test(ev.error)) toast('소리를 내지 못했어요. 글자를 보여 주세요.'); };
     synth.cancel(); synth.speak(u);
   }
   async function openShow(d, opt = {}) {
@@ -292,36 +321,54 @@
     const iso = (d) => d.toISOString().slice(0, 10), now = Date.now() + 9 * 3600e3;
     const today = iso(new Date(now)), tomorrow = iso(new Date(now + 864e5)), md = today.slice(5);
     const name = (d) => (cal.days[d] ? cal.ko[cal.days[d]] || cal.days[d] : '');
+    const soon = md >= '12-15' && md < cal.yearend.from;
     const msg = demo === 'day' || md >= cal.yearend.from || md <= cal.yearend.to ? '지금 일본은 연말연시(12월 29일~1월 3일)라 쉬는 가게가 많아요. 가기 전에 지도에서 확인하세요.'
+      : soon ? '12월 29일~1월 3일은 일본 연말연시라 쉬는 가게가 많아요. 그때 가신다면 지도에서 먼저 확인하세요.'
       : name(today) ? `오늘은 일본 공휴일(${name(today)})이에요. 붐비거나 쉬는 가게가 있으니 지도에서 확인하세요.`
       : name(tomorrow) ? `내일은 일본 공휴일(${name(tomorrow)})이에요. 예약이 일찍 찰 수 있어요.` : '';
     if (msg) { box.textContent = msg; box.hidden = false; }
   }
 
-  // ── 동네와 가게 찾기 ──
-  const fr = $('[data-find-region]');
-  if (fr) {
-    fr.addEventListener('input', () => {
-      const q = fr.value.trim().toLowerCase(); let shown = 0;
-      $$('[data-area] [data-find]').forEach((a) => { const hit = !q || a.dataset.find.includes(q); a.hidden = !hit; if (hit) shown++; });
-      $$('[data-pref], [data-area]').forEach((el) => { el.hidden = !$$('[data-find]', el).some((a) => !a.hidden); });
-      $('[data-region-empty]').hidden = shown > 0;
-    });
-    const fs = $('[data-find-shop]'), box = $('[data-shop-state]'), hits = $('[data-shop-hits]');
-    const norm = (s) => String(s).normalize('NFKC').toLowerCase().replace(/[\s・･\-‐−–—~〜()（）]/g, '');
-    let index = null, names = null, timer;
-    async function search() {
-      const q = norm(fs.value); hits.innerHTML = '';
-      if (q.length < 2) { box.hidden = true; return; }
-      try { if (!index) { const [a, r] = await Promise.all([load('/data/index.json', box, '가게 이름을'), load('/data/regions.json', null, '')]); index = a; names = Object.fromEntries(r.map((x) => [x.s, x.ko])); } }
-      catch { index = null; $('[data-retry]', box)?.addEventListener('click', search); return; }
-      const found = demo === 'empty' ? [] : index.filter((x) => norm(x[1]).includes(q) || (x[5] && norm(x[5]).includes(q))).slice(0, 40);
-      box.hidden = false; box.dataset.kind = found.length ? 'ok' : 'bad';
-      if (!found.length) { box.innerHTML = `‘${esc(fs.value.trim())}’${josa(fs.value.trim(), '은', '는')} 일본어 답에 나오지 않았어요. 한국에서 유명한 집이 일본어 답에는 없을 때가 많아요. <a href="${base}/facts/#known">자주 찾는 이름 보기</a>`; return; }
-      box.textContent = found.length === 40 ? '먼저 40곳만 보여 드려요. 이름을 더 적으면 좁혀져요.' : `${found.length}곳을 찾았어요.`;
-      hits.innerHTML = found.map(([id, name, slug, tag, own, ko]) => { const [sub, kind] = WORDS.panel[tag]; const href = own ? `/shop/${id}/` : `/r/${slug}/${sub}#${tag}/${id}`; return `<li><a href="${base}${href}"><b>${ko ? esc(ko) : `<span lang="ja">${esc(name)}</span>`}</b>${ko ? ` <span lang="ja">${esc(name)}</span>` : ''}<span>${esc(names[slug] || '')}, ${esc(kind)}</span></a></li>`; }).join('');
+  // ── 찾기 한 칸: 동네, 음식, 가게 이름을 함께 찾는다 ──
+  // 글자를 다듬는 법과 조각 번호는 src/lib/find.mjs 와 같다
+  const tidy = (x) => WORDS.same.reduce((t, [a, b]) => t.replaceAll(a, b), String(x).normalize('NFKC').toLowerCase().replace(/[\s・･·.,'’&\-‐−–—~〜()（）「」『』]/g, ''));
+  const partOf = (two) => { let h = 7; for (const c of two) h = (h * 31 + c.codePointAt(0)) % 65521; return h % WORDS.parts; };
+  const form = $('[data-find-form]');
+  if (form) {
+    const box = $('.find', form), hits = $('[data-hits]'), rest = $('[data-all]'), parts = new Map();
+    const places = $$('[data-find]').map((a) => ({ ko: a.textContent, href: a.getAttribute('href'), hay: a.dataset.find.split('|').map(tidy) }));
+    let towns = null, timer, turn = 0;
+    const done = (ko) => ko && !/[\u3400-\u9fff々]/.test(ko); // 한자가 남은 읽기는 찾는 데만 쓰고 보이지는 않는다
+    const group = (title, inner) => (inner ? `<h2>${title}</h2>${inner}` : '');
+    const chips = (list) => (list.length ? `<p class="hit-chips">${list.map((x) => `<a class="chip" href="${esc(x.href)}">${esc(x.ko)}</a>`).join('')}</p>` : '');
+    async function shops(q, state) {
+      const two = [...q].slice(0, 2).join(''), n = partOf(two);
+      if (!parts.has(n)) parts.set(n, await load(`/data/find/${n}.json`, state, '가게 이름을'));
+      towns ||= await load('/data/regions.json', null, '');
+      return parts.get(n).filter((x) => tidy(x[1]).includes(q) || (x[5] && tidy(x[5]).includes(q)));
     }
-    fs.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(search, 250); });
+    async function find() {
+      const raw = box.value.trim(), q = tidy(raw), mine = ++turn;
+      hits.hidden = !q; rest.hidden = !!q; if (!q) { hits.innerHTML = ''; return; }
+      const words = raw.split(/\s+/).map(tidy).filter(Boolean);
+      // 동네: 이름이 딱 맞는 것, 그 말로 시작하는 것, 현 이름까지 들어 있는 것 순. "오사카 난바"처럼 띄어 친 말은 모두 들어 있어야 한다
+      const rank = (p) => (p.hay.includes(q) ? 0 : p.hay.some((h) => h.startsWith(q)) ? 1 : 2);
+      const at = places.filter((p) => p.hay.join(' ').includes(q) || words.every((w) => p.hay.some((h) => h.includes(w)))).sort((a, b) => rank(a) - rank(b)).slice(0, 24);
+      const dishes = Object.entries(WORDS.panel).filter(([, p]) => p[5] && (p[5].split(' ').some((w) => { const t = tidy(w); return t && (t === q || (q.length > 1 && (t.startsWith(q) || q.startsWith(t) && t.length > 1))); }))).map(([id, p]) => ({ ko: `${p[1]} ${num(p[6])}${p[3]}`, href: `${base}/d/${id}/` }));
+      const known = q.length > 1 ? WORDS.known.find(([ko, ja]) => tidy(ko).includes(q) || tidy(ja).includes(q)) : null;
+      const top = group('동네', chips(at)) + group('음식', chips(dishes)) + (known ? `<p class="fine">${esc(known[0])}${josa(known[0], '은', '는')} 일본어로 물은 식당 답 ${num(WORDS.dining)}편 중 ${known[2]}편에 나와요. <a href="${base}/facts/#known">다른 이름도 보기</a></p>` : '');
+      hits.innerHTML = `${top}<p class="notice" data-shop-state hidden></p><div data-shops></div>`;
+      if ([...q].length < 2) { if (!top) $('[data-shops]', hits).innerHTML = '<p>두 글자부터 가게 이름도 찾아요.</p>'; return; }
+      let found; const state = $('[data-shop-state]', hits);
+      try { found = demo === 'empty' ? [] : await shops(q, state); } catch { if (mine === turn) $('[data-retry]', state)?.addEventListener('click', find); return; }
+      if (mine !== turn) return; // 그사이 글자를 더 쳤다
+      const shown = found.sort((a, b) => b[4] - a[4]).slice(0, 40);
+      $('[data-shops]', hits).innerHTML = shown.length ? group(`가게 ${found.length > 40 ? '40곳만 먼저' : `${found.length}곳`}`, `<ul class="rows">${shown.map(([id, name, i, tag, own, ko]) => { const [sub, kind] = WORDS.panel[tag], t = towns[i]; return `<li><a href="${base}${own ? `/shop/${id}/` : `/r/${t.s}/${sub}#${tag}/${id}`}"><b>${done(ko) ? esc(ko) : `<span lang="ja">${esc(name)}</span>`}</b>${done(ko) ? ` <span lang="ja">${esc(name)}</span>` : ''}<span>${esc(t.ko)}, ${esc(kind)}</span></a></li>`; }).join('')}</ul>`)
+        : at.length || dishes.length ? '' : `<p>‘${esc(raw)}’${josa(raw, '은', '는')} 동네에도 음식에도 가게에도 없어요. 한국에서 유명한 집이 일본어 답에는 안 나올 때가 많아요. 일본어 이름으로도 찾아보세요.</p>`;
+    }
+    box.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(find, 180); });
+    form.addEventListener('submit', async (e) => { e.preventDefault(); clearTimeout(timer); await find(); const first = $('.hit-chips a, .rows a', hits); if (first && box.value.trim()) location.href = first.href; else box.focus(); });
+    const asked = new URLSearchParams(location.search).get('q'); if (asked) { box.value = asked; find(); }
   }
 
   // ── 내 식권 ──
@@ -356,7 +403,7 @@
       try { cal = await (await fetch(`${base}/data/calendar.json`)).json(); draw(); } catch { /* 달력이 없어도 식권은 보인다 */ }
       if (!Object.keys(read().kept).length) return;
       const box = $('[data-book-state]');
-      const check = async () => { try { index = new Set((await load('/data/index.json', box, '새 자료에 그 집이 있는지')).map((x) => x[0])); draw(); } catch { $('[data-retry]', box)?.addEventListener('click', check); } };
+      const check = async () => { try { const heads = [...new Set(Object.keys(read().kept).map((id) => id[0]))]; index = new Set((await Promise.all(heads.map((h) => load(`/data/ids/${h}.json`, box, '새 자료에 그 집이 있는지')))).flat()); draw(); } catch { $('[data-retry]', box)?.addEventListener('click', check); } };
       check();
     })();
   }
