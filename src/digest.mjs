@@ -4,9 +4,10 @@
 import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blockOf, ownPart, clean, norm, linksOf, budgetOf, accessOf, hoursOf, closedOf, menuOf, quoteOf } from './lib/read.mjs';
+import { clean, norm, budgetOf, accessOf, hoursOf, agreeHours, closedOf, menuOf, quoteOf } from './lib/read.mjs';
+import { storiesOf } from './lib/locate.mjs';
 import { BUTTONS, PANELS, buttonsFor, OTHER } from './dict/buttons.mjs';
-import { LABELS, SILENT, SPOKEN, labelsFor } from './dict/labels.mjs';
+import { SILENT, SPOKEN, MUST, labelsFor, mustFor } from './dict/labels.mjs';
 import { glossOf } from './dict/glossary.mjs';
 import { menuKo } from './dict/menu.mjs';
 import { KNOWN } from './dict/known.mjs';
@@ -32,24 +33,23 @@ async function loadEdition(week) {
   return { dir, qs, regions: (await readJson(path.join(dir, '_regions.json')))?.regions || [], models: (await readJson(path.join(dir, '_models.json')))?.models || [], run: await readJson(path.join(dir, '_run.json')) };
 }
 
-/** 한 질문의 답들을 가게별 식권으로 */
-function ticketsOf(x, aiIndex) {
+/** 한 질문의 답들을 가게별 식권으로. place 는 그 동네를 부르는 일본어 이름들 */
+function ticketsOf(x, aiIndex, place = []) {
   const leaf = leafOf(x.question.slug), region = regionOf(x.question.slug);
   const names = [...new Set([...(x.entities || []), ...x.responses.flatMap((r) => r.entities)].map((e) => norm(e.name)))].filter((n) => n.length >= 2);
   const by = new Map();
   for (const r of x.responses) {
     if (r.status !== 'ok') continue;
-    const ai = aiIndex(r.model_id);
-    for (const e of r.entities) {
-      if ((e.role && e.role !== 'answer') || PORTAL.test(e.name)) continue;
-      const raw = blockOf(r.response_text, e.name, names);
+    const ai = aiIndex(r.model_id), named = r.entities.filter((e) => !e.role || e.role === 'answer');
+    const stories = storiesOf(r.response_text, named, place);
+    for (const e of named) {
+      if (PORTAL.test(e.name)) continue;
       let t = by.get(e.id);
-      if (!t) by.set(e.id, (t = { eid: e.id, slug: e.slug, name: e.name, leaf, region, said: [], links: [] }));
+      if (!t) by.set(e.id, (t = { eid: e.id, slug: e.slug, name: e.name, leaf, region, said: [] }));
       if (t.said.some((s) => s.ai === ai)) continue; // 한 답에 같은 가게가 두 번 잡힌 경우
-      // text 는 화면에 보이는 원문 대목, own 은 그 가운데 이 가게 몫, common 은 함께 적힌 가게 모두에게 걸리는 말
-      const part = raw ? ownPart(raw, e.name, names) : null;
-      t.said.push({ ai, rank: e.rank ?? null, text: raw ? clean(raw).slice(0, 420) : '', own: part ? clean(part.own) : '', common: part ? clean(part.common) : '', shared: part?.shared || 0, lead: part?.lead || '' });
-      if (raw) for (const l of linksOf(part.shared ? part.own : raw)) if (!t.links.some((k) => k.url === l.url) && t.links.length < 3) t.links.push(l);
+      // text 는 원문 대목, own 은 그 가운데 이 가게 몫, common 은 함께 적힌 가게 모두에게 걸리는 말, as 는 답에 적힌 이름
+      const p = stories.get(e.id);
+      t.said.push({ ai, rank: e.rank ?? null, as: p?.name || '', text: p ? clean(p.raw).slice(0, 600) : '', own: p ? clean(p.own) : '', common: p ? clean(p.common) : '', shared: p?.shared || 0, lead: p?.lead || '' });
     }
   }
   const out = [];
@@ -60,16 +60,18 @@ function ticketsOf(x, aiIndex) {
     t.n = t.ai.length;
     t.best = Math.min(...t.said.map((s) => s.rank ?? 99));
     t.tags = buttonsFor(leaf, t.name, t.said);
-    t.labels = labelsFor(all);
+    t.must = mustFor(all); // 가기 전에 알 것
+    t.labels = labelsFor(all).filter((l) => !(l === 'yoyaku' && t.must.includes('booking')));
     // 풀리지 않은 「○○珈琲」「○○鮨」는 메뉴가 아니라 가게 이름일 때가 많아 뺀다
     t.menu = leaf === 'places-bathhouses' ? [] : menuOf(all, t.name, names).map((ja) => ({ ja, ko: menuKo(ja) })).filter((m) => m.ko || !/珈琲|コーヒー|鮨|寿司|すし|屋/.test(m.ja));
     t.budget = budgetOf(all);
     t.access = accessOf(all, t.name);
-    t.hours = hoursOf(all);
-    t.closed = closedOf(all);
+    const hours = agreeHours(t.said.map((s) => hoursOf(s.own)));
+    t.hours = hours.text; if (hours.differ) t.differ = hours.differ; // AI 마다 다르게 적었으면 하나를 고르지 않고 모두 보인다
+    t.closed = t.said.map((s) => closedOf(s.own)).find(Boolean) || null;
     // 화면에 따올 문장. 답마다 하나까지, 같은 문장은 한 번만. 답 전체는 싣지 않고 GenRank.com 으로 보낸다
     t.quotes = [];
-    for (const s of [...t.said].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))) { const ja = s.own ? quoteOf(!s.shared ? s.text : s.lead ? clean(s.lead) : s.own, t.name, { phrase: !!s.shared && !!s.lead }) : null; if (ja && !t.quotes.some((q) => q.ja === ja.ja)) t.quotes.push({ ai: s.ai, ...ja }); }
+    for (const s of [...t.said].sort((a, b) => (a.rank ?? 99) - (b.rank ?? 99))) { const ja = s.own ? quoteOf(!s.shared ? s.text : s.lead ? clean(s.lead) : s.own, t.name, { phrase: !!s.shared && !!s.lead, as: s.as }) : null; if (ja && !t.quotes.some((q) => q.ja === ja.ja)) t.quotes.push({ ai: s.ai, ...ja }); }
     t.quotes = t.quotes.sort((a, b) => b.point - a.point).map(({ ai, ja }) => ({ ai, ja }));
     t.gloss = glossOf(t.quotes.slice(0, 1).map((q) => q.ja).join('\n'), 4);
     out.push(t);
@@ -117,7 +119,7 @@ async function main() {
   const all = [];
   for (const x of cur.qs) {
     const leaf = leafOf(x.question.slug), region = regionOf(x.question.slug);
-    const tickets = ticketsOf(x, aiIndex);
+    const meta = regionMeta.get(region), tickets = ticketsOf(x, aiIndex, [meta?.name_ja, meta?.name_ja?.replace(/[市区町村]$/, '')].filter(Boolean));
     const was = before.get(x.question.slug);
     for (const t of tickets) {
       if (t.access?.station) t.access.ko = yomi.station(t.access.station, region); // 역 이름 읽기. 확실하지 않으면 null
@@ -169,7 +171,7 @@ async function main() {
     const parent = cur.regions.find((r) => r.id === meta.parent_id);
     const rec = { slug, name_ko: meta.name_ko, name_ja: meta.name_ja || meta.name_en, name_en: meta.name_en, level: meta.level, parent: parent?.slug || null, count, standout: stand.slice(0, 3) };
     regionsOut.push(rec);
-    await writeFile(path.join(DATA, 'r', `${slug}.json`), JSON.stringify({ ...rec, week: source.week, questions: R.questions, buttons, shops: R.shops.map(({ links, best, eid, said, ...t }) => ({ ...t, quotes: t.n >= 2 ? t.quotes : t.quotes.slice(0, 1) })) }));
+    await writeFile(path.join(DATA, 'r', `${slug}.json`), JSON.stringify({ ...rec, week: source.week, questions: R.questions, buttons, shops: R.shops.map(({ best, eid, said, ...t }) => ({ ...t, quotes: t.n >= 2 ? t.quotes : t.quotes.slice(0, 1) })) }));
   }
   regionsOut.sort((a, b) => a.slug.localeCompare(b.slug));
 
@@ -186,6 +188,8 @@ async function main() {
     }
     facts.silent[leaf] = row;
   }
+  // 가기 전에 알 것이 적힌 집의 수
+  facts.must = Object.fromEntries(LEAVES.map((leaf) => [leaf, Object.fromEntries(MUST.map((m) => [m.id, all.filter((t) => t.leaf === leaf && t.must.includes(m.id)).length]))]));
   // 2. AI 여럿이 함께 댄 집
   facts.agree = {};
   for (const leaf of LEAVES) {

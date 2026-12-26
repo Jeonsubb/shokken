@@ -1,0 +1,135 @@
+// 답 한 편에서 가게마다 제 이야기가 적힌 줄을 찾는다.
+// GenRank 응답의 가게 이름은 정식 이름이라 답에 적힌 이름과 다를 때가 많다("博多天然温泉 八百治の湯"를 답은 "八百治の湯"로 적는다).
+// 앞 글자만 맞춰 보면 바로 아래 다른 가게의 "…博多天然温泉…" 줄에 붙는 일이 생긴다. 그래서 세 단계로 찾는다.
+//   1. 이름이 통째로 적힌 줄
+//   2. 이름의 고유한 부분이 적힌 줄. 답은 rank 차례로 가게를 말하므로 앞뒤 가게 사이에서만 찾는다
+//   3. 글자가 하나도 안 겹치면(ナンバーファイブカフェ / NUMBERFIVECAFE) 앞뒤 가게 사이에 임자 없는 줄이 꼭 그 수만큼 남았을 때만 차례대로 짝짓는다
+// 셋 다 아니면 못 찾은 것으로 두고 그 답의 문장은 쓰지 않는다.
+import { norm, ownPart } from './read.mjs';
+
+const ITEM = /^\s*([-*•・]|\d+[.)]|#{1,4})\s/, BOLD = /^\s*(?:[-*•・]\s+|\d+[.)]\s+|#{1,4}\s+)?\*\*/;
+// 줄머리가 가게 이름이 아니라 항목 이름인 것
+const LABEL = /^(?:特徴|評価|おすすめ|ポイント|魅力|雰囲気|概要|説明|名物|料理|人気|見どころ|メニュー|詳細|内容|コメント|住所|所在地|場所|アクセス|営業|定休|公式|電話|tel|url|予算|価格|料金|ジャンル|最寄|リンク|地図|口コミ|予約|支払|席数|駐車場|注意|補足|備考|エリア|こんな|目安|時間|男性|女性|※)/i;
+// 어느 가게 이름에나 붙는 말. 이것만 겹쳐서는 같은 가게로 보지 않는다
+const COMMON = /café|cafe|coffee|roasters?|roastery|restaurant|dining|kitchen|bistro|grill|bar|sauna|spa|hotel|the|and|カフェ|コーヒー|珈琲|焙煎所?|喫茶店?|レストラン|ダイニング|キッチン|ビストロ|グリル|バー|バル|食堂|居酒屋|酒場|焼肉|焼き?鳥|寿司|鮨|すし|らーめん|ラーメン|うどん|そば|蕎麦|とんかつ|イタリアン|フレンチ|中華|和食|洋食|日本料理|割烹|料亭|料理|海鮮|天然温泉|温泉|スーパー銭湯|銭湯|サウナ|スパ|健康ランド|の湯|ホテル|旅館|総本店|本店|支店|本館|別館|新館|駅前|駅ビル|駅|ビル|店|東口|西口|南口|北口|中央/gi;
+
+// 이름 뒤 괄호에 적힌 곳("紅玉（横手市）")은 가게 이름이 아니다
+const TOWN = /\s*[（(][^（()）]{1,12}(?:市|区|町|村|郡|県|駅|内)[）)]\s*$/;
+// 출처 링크("([ikkaku.co.jp](https://…))")와 주소는 가게 이름이 아니다
+const plain = (l) => l.replace(/\(?\[[\w.-]+\.[a-z]{2,}[^\]]*\]\([^)]*\)\)?/gi, '').replace(/\]\([^)]*\)/g, ']');
+// 줄머리의 꼴: 들여쓴 칸 수와 표시. 같은 목록에 든 가게는 꼴이 같다
+const shape = (l) => { const m = l.match(/^(\s*)([-*•・]|\d+[.)]|#{1,4})?/); return `${m[1].length}${(m[2] || '').replace(/\d+/, '1')}${/^\s*#{1,4}\s*\d+[.)]/.test(l) ? 'n' : ''}`; };
+
+/** 목록 줄의 제목. "3. **月の湯**（駅前）: 설명" 의 月の湯 */
+const titleOf = (l) => l.replace(/^[\s\-*•・#]*(?:\d+[.)]\s*)?/, '').replace(/\*\*|\[|\]\([^)]*\)/g, '').split(/[：:—–（(\[]|\s-\s/)[0].trim();
+/** 흔한 말과 동네 이름이 차지한 자리는 0, 이 가게만의 글자는 1 */
+function marks(s, place) {
+  const m = new Uint8Array(s.length).fill(1);
+  for (const w of place) for (let p = s.indexOf(w); p >= 0; p = s.indexOf(w, p + 1)) m.fill(0, p, p + w.length);
+  for (const x of s.matchAll(COMMON)) m.fill(0, x.index, x.index + x[0].length);
+  return m;
+}
+const sum = (m, a, b) => { let n = 0; for (let i = a; i < b; i++) n += m[i]; return n; };
+/** 두 글에 함께 있는 토막 가운데 이 가게만의 글자가 가장 많은 것 */
+function overlap(n, nm, f, fm) {
+  let best = null;
+  for (let a = 0; a < n.length - 1; a++) for (let p = 0; p < f.length; p++) {
+    if (n[a] !== f[p] || (a && p && n[a - 1] === f[p - 1])) continue;
+    let len = 0, c = 0; while (a + len < n.length && p + len < f.length && n[a + len] === f[p + len]) { c += nm[a + len] & fm[p + len]; len++; }
+    if (len >= 2 && c && (!best || c > best.core || (c === best.core && len > best.sub.length))) best = { sub: n.slice(a, a + len), p, core: c };
+  }
+  return best;
+}
+
+/**
+ * @param text 답 원문
+ * @param shops [{ id, name, rank }]
+ * @param place 이 질문의 동네 이름들. 이름에 동네만 겹치는 것을 걸러 낸다
+ * @returns { lines, at: Map(id -> { line, name, how }) }  name 은 답에 적힌 이름(norm)
+ */
+export function locate(text, shops, place = []) {
+  const all = text.split('\n'), refs = all.findIndex((l) => /^\s*#{1,4}\s*References\s*$/i.test(l)); // 구글 AI 모드가 뒤에 붙이는 참고 목록은 AI 의 말이 아니다
+  const lines = refs < 0 ? all : all.slice(0, refs), flat = lines.map((l) => norm(plain(l)));
+  const where = place.map(norm).filter((w) => w.length >= 2);
+  const fmarks = flat.map((f) => marks(f, where)), core = (w) => sum(marks(w, where), 0, w.length);
+  const list = shops.map((s) => ({ ...s, n: norm(s.name.replace(TOWN, '')) || norm(s.name) })).filter((s) => s.n.length >= 2).sort((a, b) => (a.rank ?? 999) - (b.rank ?? 999));
+  const weight = (i, p) => (ITEM.test(lines[i]) || BOLD.test(lines[i]) ? 2 : 0) + (p < 12 ? 2 : 0) - (/\|.*\|/.test(lines[i]) ? 2 : 0);
+  const at = new Map();
+  for (const s of list) {
+    let best = null;
+    flat.forEach((f, i) => { const p = f.indexOf(s.n); if (p >= 0) { const w = weight(i, p); if (!best || w > best.w) best = { line: i, name: s.n, w, how: 'full' }; } });
+    if (best) at.set(s.id, best);
+  }
+  /** 앞뒤로 이미 찾은 가게 사이의 줄 */
+  const between = (k) => {
+    let lo = 0, hi = lines.length - 1;
+    for (let j = k - 1; j >= 0; j--) { const f = at.get(list[j].id); if (f && f.w >= 2) { lo = f.line; break; } }
+    for (let j = k + 1; j < list.length; j++) { const f = at.get(list[j].id); if (f && f.w >= 2 && f.line >= lo) { hi = f.line; break; } }
+    return [lo, hi];
+  };
+  list.forEach((s, k) => {
+    const words = s.name.replace(TOWN, '').split(/[\s　（）()「」『』・／/&＆|]+/).map(norm).filter((w) => core(w) >= 2); // "Ikkaku（一鶴）高松店" 의 一鶴
+    const parts = s.name.replace(TOWN, '').split(/[\s　（）()「」『』]+/).map(norm).filter((w) => w.length >= 2 && core(w) >= 1); // 제목과 통째로 같으면 짧아도 받는다(月の湯)
+    const had = at.get(s.id); if (had && had.w >= 2) return; // 목록 줄에서 이름을 통째로 찾았으면 그대로 둔다
+    const [lo, hi] = between(k), nm = marks(s.n, where), whole = sum(nm, 0, nm.length); let best = null;
+    for (let i = lo; i <= hi; i++) {
+      const m = overlap(s.n, nm, flat[i], fmarks[i]), same = ITEM.test(lines[i]) && parts.includes(norm(titleOf(lines[i]))); if (!m || (m.core < 2 && !same) || !(m.core >= 4 || m.core / whole >= 0.5 || same || (weight(i, m.p) >= 4 && words.some((w) => m.sub.includes(w))))) continue;
+      if (list.some((o) => o !== s && o.n.includes(m.sub) && flat[i].includes(o.n))) continue; // 다른 가게 이름 속에 든 글자다
+      if (LABEL.test(lines[i].replace(/^[\s\-*•・#\d.)]+/, ''))) continue;
+      const w = weight(i, m.p), v = w + (m.core / whole) * 3; if (!best || v > best.v) best = { line: i, name: m.sub, w, v, how: 'part' };
+    }
+    if (best && best.w >= 2 && (!had || best.v >= 5)) at.set(s.id, best);
+    else if (!had && best) at.set(s.id, best);
+  });
+  // 남은 가게: 앞뒤 사이에 임자 없는 가게 줄이 남은 가게 수와 꼭 같을 때만
+  const taken = new Set([...at.values()].map((f) => f.line));
+  /** 가장 가까운 이웃 가게가 적힌 줄의 꼴 */
+  const near = (k, step) => { for (let j = k + step; j >= 0 && j < list.length; j += step) { const f = at.get(list[j].id); if (f && f.w >= 2) return shape(lines[f.line]); } return null; };
+  for (let k = 0; k < list.length; k++) {
+    if (at.has(list[k].id)) continue;
+    let e = k; while (e + 1 < list.length && !at.has(list[e + 1].id)) e++;
+    const [lo] = between(k), [, hi] = between(e), need = list.slice(k, e + 1), forms = new Set([near(k, -1), near(e, 1)]);
+    const free = []; for (let i = lo; i <= hi; i++) if (!taken.has(i) && ITEM.test(lines[i]) && forms.has(shape(lines[i]))) {
+      const title = titleOf(lines[i]);
+      if (title.length >= 2 && title.length <= 40 && !LABEL.test(title) && !/[。！？]$/.test(title)) free.push([i, title]);
+    }
+    const latin = (s) => (norm(s).match(/[a-z0-9]/g) || []).length / norm(s).length > 0.6;
+    if (free.length === need.length && need.every((s, i) => latin(s.name) !== latin(free[i][1]))) need.forEach((s, i) => { at.set(s.id, { line: free[i][0], name: norm(free[i][1]), w: 4, how: 'order' }); taken.add(free[i][0]); });
+    k = e;
+  }
+  return { lines, at };
+}
+
+const depth = (l) => l.match(/^\s*/)[0].length;
+/** 그 줄에서 시작하는 가게 이야기의 끝. 다른 가게 줄, 같은 깊이의 다음 항목, 다음 제목에서 멈춘다 */
+function blockFrom(lines, i, stops) {
+  const out = [lines[i]], base = depth(lines[i]), level = lines[i].match(/^\s*(#{1,4})\s/)?.[1].length || 0;
+  const title = !level && !ITEM.test(lines[i]) && BOLD.test(lines[i]) && norm(lines[i]).length < 40; // "**가게 이름**" 만 적은 줄
+  for (let j = i + 1; j < lines.length && out.length < 10; j++) {
+    const l = lines[j]; if (!l.trim()) { if (level || title || depth(lines[j + 1] || '') > base) continue; break; }
+    if (stops.has(j) || /^\s*(?:-{3,}|={3,}|\*{3,})\s*$/.test(l) || /^\s*#{1,4}\s/.test(l)) break;
+    if (level) { out.push(l); continue; }
+    if (depth(l) > base) out.push(l);
+    else if (title && (ITEM.test(l) ? !BOLD.test(l) || LABEL.test(l.replace(/^[\s\-*•・\d.)]+/, '')) : !BOLD.test(l))) out.push(l);
+    else if (!ITEM.test(l) && !BOLD.test(l) && out.length === 1 && l.length > 12) out.push(l);
+    else break;
+  }
+  return out.join('\n');
+}
+
+/**
+ * 답 한 편을 가게마다의 이야기로 나눈다.
+ * @returns Map(id -> { raw, own, common, shared, lead, name })
+ *   raw 원문 대목, own 그 가운데 이 가게 몫, common 함께 적힌 가게 모두에게 걸리는 말, name 답에 적힌 이름(norm)
+ */
+export function storiesOf(text, shops, place = []) {
+  const { lines, at } = locate(text, shops, place), out = new Map();
+  for (const [id, me] of at) {
+    const stops = new Set([...at].filter(([k, f]) => k !== id && f.line !== me.line).map(([, f]) => f.line));
+    const raw = blockFrom(lines, me.line, stops);
+    // 같은 줄에 함께 적힌 다른 가게. 이 답에 적힌 이름과 정식 이름을 다 본다
+    const beside = [...new Set([...at].filter(([k, f]) => k !== id && f.line === me.line).map(([, f]) => f.name).concat(shops.filter((s) => s.id !== id).map((s) => norm(s.name))))];
+    out.set(id, { raw, name: me.name, how: me.how, ...ownPart(raw, me.name, beside) });
+  }
+  return out;
+}

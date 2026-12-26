@@ -1,45 +1,7 @@
-// 답 원문에서 한 가게를 말한 대목을 찾고, 그 대목에서 값, 역과 걷는 시간, 여닫는 시간, 따옴표 속 메뉴 이름, 링크를 읽는다.
-// 모두 정규식 규칙이다. 지어내는 값은 없고, 못 읽으면 비워 둔다.
+// 한 가게를 말한 대목에서 값, 역과 걷는 시간, 여닫는 시간, 쉬는 날, 따옴표 속 메뉴 이름, 따올 문장을 읽는다.
+// 대목을 찾는 일은 locate.mjs 가 한다. 모두 정규식 규칙이다. 지어내는 값은 없고, 못 읽으면 비워 둔다.
 
-export const norm = (s) => s.normalize('NFKC').toLowerCase().replace(/[\s\u3000\\*_`「」『』（）()\[\]【】・･,，、。.:：\-‐−–—~〜／/&＆'’"“”!！?？]/g, '');
-
-const ITEM = /^\s*([-*•・]|\d+[.)]|#{1,4})\s/;
-
-/** 답 원문에서 이 가게를 말한 줄과 그 아래 딸린 줄. 못 찾으면 null. others 는 같은 답에 나온 다른 가게 이름(norm 을 거친 것) */
-export function blockOf(text, name, others = []) {
-  const lines = text.split('\n');
-  const n = norm(name);
-  if (!n) return null;
-  const foreign = others.filter((o) => o.length >= 3 && !o.includes(n) && !n.includes(o));
-  let best = -1, bestScore = -1;
-  for (let i = 0; i < lines.length; i++) {
-    const ln = norm(lines[i]);
-    if (!ln) continue;
-    let pos = ln.indexOf(n), len = n.length;
-    if (pos < 0) {
-      for (let L = n.length - 1; L >= Math.max(3, Math.ceil(n.length * 0.5)); L--) {
-        pos = ln.indexOf(n.slice(0, L));
-        if (pos >= 0) { len = L; break; }
-      }
-    }
-    if (pos < 0) continue;
-    const score = (len / n.length) * 3 + (ITEM.test(lines[i]) ? 2 : 0) + (pos < 12 ? 2 : 0) + (lines[i].includes('|') ? -2 : 0);
-    if (score > bestScore) { bestScore = score; best = i; }
-  }
-  if (best < 0) return null;
-  const indent = (s) => s.match(/^\s*/)[0].length;
-  const base = indent(lines[best]);
-  const out = [lines[best]];
-  for (let j = best + 1; j < lines.length && out.length < 8; j++) {
-    const l = lines[j];
-    if (!l.trim()) { if (lines[j + 1] && indent(lines[j + 1]) > base) continue; break; }
-    if (foreign.length) { const ln = norm(l); if (!ln.includes(n) && foreign.some((o) => { const p = ln.indexOf(o); return p >= 0 && (p < 3 || indent(l) <= base); })) break; } // 다음 줄부터 다른 가게 이야기
-    if (indent(l) > base) out.push(l);
-    else if (!ITEM.test(l) && !/^\s*\*\*/.test(l) && out.length === 1 && l.length > 12 && !/^[-=]{3,}/.test(l)) out.push(l);
-    else break;
-  }
-  return out.join('\n');
-}
+export const norm = (s) => s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').normalize('NFKC').toLowerCase().replace(/[\s\u3000\\*_`「」『』（）()\[\]【】・･,，、。.:：\-‐−–—~〜／/&＆'’"“”!！?？]/g, '');
 
 /** 글자마다 norm 을 거친 글자와 원래 자리를 짝지어, norm 글에서 찾은 자리를 원문 자리로 되돌린다 */
 function mapped(line) {
@@ -92,27 +54,14 @@ export function ownPart(block, name, others = []) {
   return { own: [own, ...rest].join('\n'), common: `${line.slice(0, names[0].s)} ${tail}`, shared: spots.length };
 }
 
-/** 대목 안의 링크 주소 (가게 누리집이나 소개 글) */
-export function linksOf(block) {
-  const out = [];
-  for (const m of block.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)) {
-    try {
-      const u = new URL(m[1]);
-      for (const k of [...u.searchParams.keys()]) if (/^utm_|^srsltid$/.test(k)) u.searchParams.delete(k);
-      const href = u.toString().replace(/\?$/, '');
-      if (!out.some((x) => x.url === href)) out.push({ url: href, host: u.hostname.replace(/^www\./, '') });
-    } catch { /* 잘못된 주소는 버린다 */ }
-  }
-  return out.slice(0, 3);
-}
-
 /** 화면에 보일 글: 마크다운 기호와 링크, 구글 장소 카드의 별점 줄을 걷어 낸다 */
 export function clean(block) {
   return block
+    .replace(/^\s*\|(.*)\|\s*$/gm, (x, row) => row.split('|').map((c) => c.trim()).filter(Boolean).join('\n')) // 표로 적은 답은 칸마다 한 줄
     .replace(/\(\[[^\]]*\]\([^)]*\)\)/g, '')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/\*\*|__|`/g, '')
-    .replace(/\s*\[\d+\]/g, '')
+    .replace(/（(?:\[\d+(?:-\d+)?\][、,\s]*)+）|\s*\[\d+(?:-\d+)?\]/g, '')
     .replace(/\\([()\-.!&])/g, '$1')
     .replace(/\s*—\s*[\d.]+★\s*\([\d,]+\s*reviews?\)/g, '')
     .replace(/評価・予算：[\d.]+\/5（[\d,]+件）、/g, '予算：')
@@ -127,17 +76,27 @@ export function clean(block) {
 
 const num = (s) => Number(s.normalize('NFKC').replace(/[,，]/g, ''));
 
-/** 값: 대목에 적힌 엔 금액의 가장 낮은 값과 높은 값 */
+// 본값에 얹는 돈과 아이 값. "サウナ追加150円", "入湯税150円", "幼児100円" 은 그 집에서 쓰는 값이 아니다
+const EXTRA = /(?:追加|入湯税|別途|[+＋]|プラス|割引|タオル|レンタル|館内着|ロッカー|延長|幼児|小人|子ども|子供|こども|小学生|中学生|高校生|駐車|回数券|ポイント|クーポン|キャンセル)[^\d、。]{0,8}$/;
+const LESS = /^\s?円?\s?(?:増|引|割|オフ|off|追加|お得|以上のお会計)/i;
+/** 값. 값대로 적은 말("— ¥1,000~2,000 —", "予算: ¥2,000〜3,000")이 있으면 그것만, 없으면 낱낱이 적힌 값의 가장 낮은 것과 높은 것 */
 export function budgetOf(text) {
-  const t = text.normalize('NFKC');
-  const vals = [];
-  for (const m of t.matchAll(/[¥￥]\s?([\d,]{3,7})(?:\s?[~〜～\-–]\s?[¥￥]?\s?([\d,]{3,7}))?|([\d,]{3,7})\s?(?:[~〜～\-–]\s?([\d,]{3,7})\s?)?円/g)) {
+  const t = text.normalize('NFKC').replace(/[〜～]/g, '~');
+  const lows = [], highs = []; let upto = false;
+  for (const m of t.matchAll(/(?:—|予算|価格帯|目安|客単価)[^\d¥\n。]{0,12}¥?\s?([\d,]{1,7})?\s?~\s?¥?\s?([\d,]{3,7})\s?円?/g)) {
+    const lo = m[1] ? num(m[1]) : 0, hi = num(m[2]); if (hi < 100 || hi > 100000) continue;
+    if (lo < 100) upto = true; else lows.push(lo); highs.push(hi);
+  }
+  if (highs.length) return lows.length ? { lo: Math.min(...lows), hi: Math.max(...highs), open: false } : { lo: Math.max(...highs), hi: Math.max(...highs), open: false, upto };
+  const vals = []; let open = false;
+  for (const m of t.matchAll(/¥\s?([\d,]{3,7})(?:\s?[~\-–]\s?¥?\s?([\d,]{3,7}))?|([\d,]{3,7})\s?(?:円\s?)?(?:[~\-–]\s?([\d,]{3,7})\s?)?円/g)) {
+    if (EXTRA.test(t.slice(Math.max(0, m.index - 14), m.index)) || LESS.test(t.slice(m.index + m[0].length, m.index + m[0].length + 8))) continue;
     for (const g of [m[1], m[2], m[3], m[4]]) if (g) { const v = num(g); if (v >= 100 && v <= 100000) vals.push(v); }
+    if (/^\s?(?:以上|~|から|より)/.test(t.slice(m.index + m[0].length))) open = true;
   }
   if (!vals.length) return null;
   const lo = Math.min(...vals), hi = Math.max(...vals);
-  const open = /以上|〜\s*$|~\s*$/.test(t.slice(t.search(/[¥￥]|[\d,]{3,7}\s?円/), t.search(/[¥￥]|[\d,]{3,7}\s?円/) + 24)) && lo === hi;
-  return { lo, hi, open };
+  return { lo, hi, open: open && lo === hi };
 }
 
 // 히라가나가 든 역 이름. 이 밖에는 히라가나를 역 이름의 끝으로 보고 그 뒤만 쓴다("本店は函館駅" -> "函館駅")
@@ -156,9 +115,11 @@ export function stationOf(s) {
 export function accessOf(text, name = '') {
   let t = text.normalize('NFKC').replace(/元町・中華街/g, '元町中華街');
   for (const w of [name.normalize('NFKC'), name.normalize('NFKC').replace(/\s+/g, '')]) if (w.length > 2) t = t.replaceAll(w, ' ');
-  let m = t.match(/([^\s、。,（()「」:：・\/|]{1,16}?駅)[^。\n]{0,14}?徒歩\s?約?\s?(\d{1,2})\s?分/);
+  let m = t.match(/バス停[^。\n]{0,24}?徒歩\s?約?\s?(\d{1,2})\s?分/);
+  if (m && !/駅[^。\n]{0,14}徒歩/.test(m[0])) return { station: null, min: Number(m[1]), bus: true };
+  m = t.match(/([^\s、。,（()「」:：・\/|]{1,16}?駅)[^。\n]{0,14}?徒歩\s?約?\s?(\d{1,2})\s?分/);
   if (m) return { station: stationOf(m[1]), min: Number(m[2]) };
-  m = t.match(/([^\s、。,（()「」:：・\/\[|]{1,20})\[[^\]]{1,8}\]\s?徒歩\s?(\d{1,2})\s?分/); // Yahoo! JAPAN 의 "松戸[東口1]徒歩2分"
+  m = t.match(/([^\s、。,（()「」:：・\/\[|]{1,20})(?:\([^)]{1,12}\))?\[[^\]]{1,20}\]\s?徒歩\s?(\d{1,2})\s?分/) || t.match(/、([^\s、。,（()「」:：・\/\[|]{1,12})(?:\([^)]{1,12}\))?徒歩\s?(\d{1,2})\s?分\)/); // Yahoo! JAPAN 의 "松戸[東口1]徒歩2分", "県庁前(沖縄県)[出口]徒歩2分"
   if (m) return { station: `${m[1].replace(/駅$/, '')}駅`, min: Number(m[2]) };
   m = t.match(/徒歩\s?約?\s?(\d{1,2})\s?分/);
   if (m) return { station: null, min: Number(m[1]) };
@@ -170,38 +131,63 @@ export function accessOf(text, name = '') {
 }
 
 const DAY_KO = { 月: '월', 火: '화', 水: '수', 木: '목', 金: '금', 土: '토', 日: '일', 祝: '공휴일' };
-const daysKo = (s) => s.replace(/平日/g, '평일').replace(/祝前日|祝日前/g, '공휴일 전날').replace(/曜日|曜/g, '')
-  .replace(/[月火水木金土日祝]/g, (d) => DAY_KO[d]).replace(/[〜～]/g, '~').replace(/[・、]/g, '·').replace(/([월화수목금토일])(공휴일)/g, '$1·$2').trim();
+const daysKo = (s) => s.replace(/[:：は]/g, '').replace(/平日/g, '평일').replace(/祝前日|祝日前/g, '공휴일 전날').replace(/祝日/g, '祝').replace(/曜日|曜/g, '')
+  .replace(/[月火水木金土日祝]/g, (d) => DAY_KO[d]).replace(/[〜～]/g, '~').replace(/[・、と]/g, '·').replace(/([월화수목금토일])(공휴일)/g, '$1·$2').trim();
 const TIME = '\\d{1,2}[:時]\\d{0,2}分?', RANGE = `${TIME}\\s?[~〜\\-–]\\s?翌?(?:${TIME})`;
-const DAYS = '(?:平日|[月火水木金土日祝](?![^\\s\\d]*円)[月火水木金土日祝曜前・、〜~平]*)';
-const SEG = new RegExp(`^[\\s、/・と]*(?:のみ)?((?:(?:${DAYS})\\s?[:：]?\\s?)?)(${RANGE}(?:\\s?[・、/]\\s?(?:夜|昼|ディナー|ランチ)?\\s?${RANGE})*)((?:\\s?\\([^)]{1,24}\\))?)`);
-/** 여닫는 시간을 우리말로: "月〜金 11:30〜16:00・17:00〜23:00、土日 11:30〜23:00" -> "월~금 11:30~16:00·17:00~23:00, 토일 11:30~23:00" */
+const DAY = '(?:平日|祝前日|祝日前|祝日|祝|[月火水木金土日](?:曜日?)?)', DAYS = `(?<![料賃税資代貯本当休毎翌定末連])${DAY}(?:[・、〜~と\\-–]?${DAY})*`; // "料金" 의 金 은 금요일이 아니다
+const SPAN = `(?:${RANGE}(?:\\s?[・、/]\\s?(?:夜|昼|ディナー|ランチ)?\\s?${RANGE})*|24時間(?:営業)?)`;
+const SEG = new RegExp(`^[\\s、/・と]*(?:のみ)?((?:(?:${DAYS})\\s?[:：は]?\\s?)?)(${SPAN})((?:\\s?\\([^)]{1,24}\\))?)`);
+// 하루 가운데 한때나 일부 손님에게만 걸리는 시간. 여닫는 시간이 아니다
+const PART = /ランチ|昼|朝食|朝風呂|朝割|モーニング|ディナー|夜|清掃|ティー|プラン|割引?|限定|受付|女性|男性|レディース|メンズ|コース|特典|イベント|ロウリュ|アウフグース|貸切|予約|電話|チェック|シャトル|バス|混雑|時間帯|ハッピー|滞在/;
+/** "朝6時から深夜1時まで" -> "6:00〜翌1:00" */
+const clock = (t) => t.replace(/(?:朝|午前)?(\d{1,2})時(?:(\d{1,2})分)?から(深夜|翌日?|夜|午後)?(\d{1,2})時(?:(\d{1,2})分)?(?:まで)?/g, (x, h, m, w, H, M) => { const e = Number(H); return `${h}:${m || '00'}〜${/深夜|翌/.test(w || '') && e < 12 ? '翌' : ''}${/夜|午後/.test(w || '') && !/深夜/.test(w) && e < 12 ? e + 12 : e}:${M || '00'}`; });
+/** 여닫는 시간을 우리말로: "月〜金 11:30〜16:00・17:00〜23:00、土日 11:30〜23:00" -> "월~금 11:30~16:00·17:00~23:00, 토일 11:30~23:00". 여는 시간이라고 분명히 적힌 것만 읽는다 */
 export function hoursOf(text) {
-  const t = text.normalize('NFKC').replace(/[～]/g, '〜');
-  if (/営業時間[^\d\n]{0,8}24時間|24時間(営業|オープン)/.test(t)) return '24시간';
-  const at = t.search(new RegExp(`(?:${DAYS}\\s?[:：]?\\s?)?${RANGE}`)); if (at < 0) return null;
-  const word = t.slice(Math.max(0, at - 10), at);
-  if (/ランチ|昼|朝食|モーニング|ディナー|清掃|ティー/.test(word) && !/営業/.test(word)) return null; // 점심 시간만 적힌 것은 여닫는 시간이 아니다
+  const t = clock(text.normalize('NFKC').replace(/[～]/g, '〜'));
+  let at = -1, good = 0;
+  for (const m of t.matchAll(new RegExp(`(?:${DAYS}\\s?[:：は]?\\s?)?${SPAN}`, 'g'))) {
+    const head = t.slice(Math.max(0, m.index - 24), m.index).split(/[。\n]/).pop(), tail = t.slice(m.index + m[0].length, m.index + m[0].length + 10);
+    const label = head.match(/(?:営業時間|利用時間|開館時間|入浴時間|営業)(?:・[^\s:：]{1,6})?\s*(\([^)]*\))?\s*[:：はが]?\s*(?:通常は?|基本|目安|毎日|連日)?\s*$/) || head.match(/(?:毎日|連日)\s*$/);
+    const said = (label && !PART.test(label[1] || '')) || /^\s?(?:で|に|まで|の)?(?:営業|オープン)/.test(tail) || /24時間営業/.test(m[0]) || /^24時間/.test(m[0]) && /^(?:年中無休|オープン)/.test(tail);
+    const loose = !/^24時間/.test(m[0]) && /(?:^|[。、,・／/]|円|お風呂は|大浴場は|浴場は|入浴は|通常は?|サウナは|公式(?:案内|サイト)?では)\s*$/.test(head) && !PART.test(head.slice(-12));
+    if (said && (label || /24時間/.test(m[0]) || !PART.test(head.slice(-8)))) { at = m.index; good = 2; break; }
+    if (loose && !good) { at = m.index; good = 1; }
+  }
+  if (at < 0) return null;
   let rest = t.slice(at); const out = [];
   while (out.length < 4) {
     const m = rest.match(SEG); if (!m) break;
-    const lo = m[3].match(/L\.?O\.?\s?(\d{1,2}:\d{2})/i);
-    const time = m[2].replace(/時(\d{2})分?/g, ':$1').replace(/時/g, ':00').replace(/\s/g, '').replace(/[〜\-–]/g, '~').replace(/[・、/]/g, '·').replace(/(夜|昼|ディナー|ランチ)/g, '').replace(/翌/g, '다음 날 ');
-    out.push(`${m[1] ? `${daysKo(m[1].replace(/[:：]/g, ''))} ` : ''}${time}${lo ? `(주문은 ${lo[1]}까지)` : ''}`);
+    const lo = m[3].match(/L\.?O\.?\s?(\d{1,2}:\d{2})/i), till = m[3].match(new RegExp(`\\((${DAYS})は?\\s?[〜~](\\d{1,2}:\\d{2})(?:まで)?\\)`)); // "(金・土は〜22:00)"
+    const time = m[2].replace(/24時間(?:営業)?/, '24시간').replace(/時(\d{2})分?/g, ':$1').replace(/時/g, ':00').replace(/\s/g, '').replace(/[〜\-–]/g, '~').replace(/[・、/]/g, '·').replace(/(夜|昼|ディナー|ランチ)/g, '').replace(/翌/g, '다음 날 ').replace(/~(2[4-9]|3\d):(\d\d)/g, (x, h, mm) => (h === '24' && mm === '00' ? x : `~다음 날 ${h - 24}:${mm}`)).replace(/^0:00~24:00$/, '24시간');
+    out.push(`${m[1] && !/^월~일$/.test(daysKo(m[1])) ? `${daysKo(m[1])} ` : ''}${time}${lo ? `(주문은 ${lo[1]}까지)` : till ? `(${daysKo(till[1])} ${till[2]}까지)` : ''}`);
     rest = rest.slice(m[0].length);
   }
-  if (out.length === 1 && /^\s*(は|の(?!間)|に|ランチ|限定|ティー)/.test(rest)) return null; // "11:30〜14:30はランチも" 는 점심 이야기다
-  return out.length ? out.join(', ') : null;
+  if (!out.length || /^\s?(?:PM|AM)/i.test(rest)) return null;
+  if (out.length === 1 && !/24시간/.test(out[0]) && /^\s*(?:は|の(?!間)|に(?!営業)|ランチ|限定|ティー)/.test(rest)) return null; // "11:30〜14:30はランチも" 는 점심 이야기다
+  return out.join(', ');
+}
+/** 여러 AI 가 적은 여는 시간을 견준다. 적는 방식만 다르면(平日 / 月〜金) 같은 것으로 보고 자세한 쪽을 쓴다. 정말 다르면 differ 에 모두 담는다 */
+export function agreeHours(list) {
+  const key = (h) => h.replace(/월~금/g, '평일').replace(/·공휴일(?= )/g, '').replace(/토·일/g, '토일').replace(/, (?=\d)/g, '·');
+  const by = new Map(); for (const h of list.filter(Boolean)) if (!by.has(key(h)) || by.get(key(h)).length < h.length) by.set(key(h), h);
+  const all = [...by.values()];
+  return all.length > 1 ? { text: null, differ: all } : { text: all[0] || null, differ: null };
 }
 const ORDINAL = { 1: '첫째', 2: '둘째', 3: '셋째', 4: '넷째', 5: '다섯째' };
-/** 쉬는 날을 적은 말: "火曜定休" -> "화요일". 답이 좀처럼 적지 않아서 있으면 따로 찍는다 */
+const REST = '(?:定休|休み|休業|休館|店休)', DAY1 = '(?:第[\\d・]+)?(?:[月火水木金土日](?:曜日?)?|祝日?)', DAYLIST = `((?<![平休定毎翌前当本末連]|\\d)${DAY1}(?:[・、/と]${DAY1})*)`;
+/** 쉬는 날을 적은 말: "火曜定休" -> "화요일", "日・月曜と祝日休み" -> "일·월요일과 공휴일". 답이 좀처럼 적지 않아서 있으면 따로 찍는다 */
 export function closedOf(text) {
   const t = text.normalize('NFKC');
-  const D = '(?:第[\\d・]+)?[月火水木金土日](?:曜日?)?', L = `(${D}(?:[・、/と]${D})*)`;
-  const m = t.match(new RegExp(`${L}(?:が|は)?(?:定休|休み|休業|休館|店休)`)) || t.match(new RegExp(`(?:定休日|休業日|休館日)[はが:：\\s(]*${L}(?!本)`));
-  if (m && !/^日$/.test(m[1])) return m[1].replace(/第([\d・]+)/g, (x, n) => ` ${n.split('・').map((k) => ORDINAL[k] || `${k}째`).join('·')} 주 `).replace(/曜日?/g, '').replace(/[月火水木金土日]/g, (d) => DAY_KO[d]).replace(/[・、/と]/g, '·').replace(/·\s+/g, ', ').trim() + '요일';
+  for (const re of [new RegExp(`${DAYLIST}(?:が|は)?${REST}`, 'g'), new RegExp(`(?:定休日|休業日|休館日)[はが:：\\s(]*${DAYLIST}(?!本)`, 'g')]) for (const m of t.matchAll(re)) {
+    const days = [], nth = []; let holiday = false;
+    for (const x of m[1].matchAll(/(?:第([\d・]+))?(?:([月火水木金土日])(?:曜日?)?|祝日?)/g)) {
+      if (!x[2]) holiday = true; else if (x[1]) nth.push(`${x[1].split('・').map((k) => ORDINAL[k] || `${k}째`).join('·')} 주 ${DAY_KO[x[2]]}요일`); else days.push(DAY_KO[x[2]]);
+    }
+    const list = [days.length ? `${days.join('·')}요일` : '', ...nth].filter(Boolean).join(', ');
+    if (list) return holiday ? `${list}과 공휴일` : list;
+  }
   if (/不定休/.test(t)) return '정해진 요일 없음';
-  if (/年中無休|無休/.test(t)) return '쉬는 날 없음';
+  if (/(?<!シーズン[はも]?|期間中?[はも]?|時期[はも]?)(?:年中)?無休/.test(t)) return '쉬는 날 없음';
   return null;
 }
 
@@ -242,8 +228,8 @@ const ENDS = /(?:[。！!]|です|ます|ました|ません|でした|評判|�
  * 식권에 따올 한 문장. 답 원문에서 그 가게가 어떤 집인지 말한 문장 하나만 고른다(길어도 90자).
  * 주소, 시간, 값만 적힌 토막은 고르지 않는다. 마땅한 문장이 없으면 null. 전체 답은 GenRank.com 링크로 보낸다.
  */
-export function quoteOf(text, name, { phrase = false } = {}) { // phrase: 이름 앞에 붙은 꾸밈말. 문장이 아니라 “…が楽しめる蕎麦店” 꼴이다
-  const n = norm(name), shop = name.normalize('NFKC');
+export function quoteOf(text, name, { phrase = false, as = '' } = {}) { // phrase: 이름 앞에 붙은 꾸밈말. 문장이 아니라 “…が楽しめる蕎麦店” 꼴이다
+  const n = as || norm(name), shop = name.normalize('NFKC'); // as: 이 답에 적힌 이름
   const flat = text.normalize('NFKC').replace(/\s*—\s*[￥¥][\d,~～〜\-– ]+(?:以上)?/g, '');
   let best = null, top = -99;
   for (const line of flat.split('\n')) {
