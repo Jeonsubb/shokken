@@ -84,7 +84,7 @@ export function ticket(t, c, { all = false, heading = 'h3' } = {}) {
   const rest = !t.closed ? '' : /(?:요일|공휴일)$/.test(t.closed) ? `${t.closed}에 쉼` : t.closed === '정해진 요일 없음' ? '쉬는 날은 그때그때 다름' : t.closed;
   // 답이 「」로 묶어 적은 메뉴가 먼저, 그다음은 답에 나온 음식 이름(목욕은 시설 이름). 같은 음식을 두 번 적지 않는다
   const dish = (t.dish || []).map(([id]) => BUTTON[id]).filter((d) => !t.menu.some((m) => d.re.test(m.ja))).slice(0, 6), bath = t.leaf === 'places-bathhouses';
-  const menu = t.menu.map((m) => (m.ko ? `<span class="mn">${esc(m.ko)} <small lang="ja">${esc(m.ja)}</small></span>` : `<span class="mn" lang="ja">${esc(m.ja)}</span>`)).join('') + (dish.length ? `<span class="mn">${dish.map((d) => `<a href="${c.base}/d/${d.id}/">${esc(d.ko)}</a> <small lang="ja">${esc(d.ja)}</small>`).join(', ')}</span>` : '');
+  const menu = t.menu.map((m) => (m.ko ? `<span class="mn">${esc(m.ko)} <small lang="ja">${esc(m.ja)}</small></span>` : `<span class="mn" lang="ja">${esc(m.ja)}</span>`)).join('') + (dish.length ? `<span class="mn">${dish.map((d, i) => `<a href="${c.base}/d/${d.id}/">${esc(d.ko)}</a> <small lang="ja">${esc(d.ja)}${i < dish.length - 1 ? ',' : ''}</small>`).join(' ')}</span>` : '');
   const time = (t.differ ? `답마다 달라요${[...t.differ, rest].filter(Boolean).map((h) => `<span class="alt">${esc(h)}</span>`).join('')}` : esc([t.hours, rest].filter(Boolean).join(', '))) + (t.pause ? `<span class="alt">청소 시간 ${esc(t.pause)}</span>` : '');
   const told = [
     t.meals ? `<div><dt>값</dt><dd><span class="alt">점심 ${yenHtml(t.meals.day, c.fx.rate)}</span><span class="alt">저녁 ${yenHtml(t.meals.night, c.fx.rate)}</span></dd></div>` : b ? `<div><dt>값</dt><dd>${yenHtml(t.budget, c.fx.rate)}</dd></div>` : '',
