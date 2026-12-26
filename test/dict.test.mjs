@@ -165,3 +165,10 @@ test('버튼: 다른 가게나 주인 이야기, 낱말 속 낱말에 걸리지 
   assert.equal(one('鮨とラーメン うおがしや', '鮨とラーメン うおがしや。ラーメンも人気。')[0] === 'ramen', false, '이름에 적힌 순서');
   assert.deepEqual(one('タイかぶれ食堂', 'タイかぶれ食堂: タイ料理の店です。'), ['kakkoku', 'teishoku'], '이름의 食堂');
 });
+
+test('버튼: 가타카나로 적은 스시, 홑으로 적은 소바도 알아본다', () => {
+  const D = 'places-dining', one = (name, own) => buttonsFor(D, name, [{ own, common: '', as: name, shared: 0 }]);
+  assert.deepEqual(one('スシとおでんほたる', 'スシとおでんほたる: 寿司とおでんを組み合わせた店です。'), ['sushi', 'nabe']);
+  assert.equal(one('寿徳庵', '「寿徳庵」はそば、天ぷら、うなぎを出す店です。')[0], 'soba');
+  assert.ok(!one('花の家', '花の家: 駅のすぐそば、公園の近くにある焼肉店です。').includes('soba'), '가깝다는 뜻의 そば');
+});

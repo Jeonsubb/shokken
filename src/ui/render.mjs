@@ -156,7 +156,7 @@ export function machine(R, leaf, c, { home = false } = {}) {
   const big = list.filter(([id]) => id === stand), many = list.filter(([id, n]) => id !== stand && n > 1), once = list.filter(([id, n]) => id !== stand && n === 1);
   const told = shops.filter((t) => !nameOnly(t)).length || shops.length; // 아무거나 버튼은 이름만 나온 집을 빼고 뽑는다(app.js 의 anything 과 같은 셈)
   const cells = big.length * 2 + many.length, fill = (k) => (cells % k ? k - (cells % k) : k); // 아무거나 버튼이 마지막 줄의 빈칸을 채운다
-  const any = `<button class="key is-any" type="button" data-any style="--c2:${fill(2)};--c3:${fill(3)};--c4:${fill(4)}" title="무엇이 나올지는 자판기 마음. 이름만 나온 집은 빼요"><span class="key-ko">아무거나</span><span class="key-ja" lang="ja">おまかせ</span><span class="key-n">${told}${unit(leaf)}</span></button>`;
+  const any = `<button class="key is-any" type="button" data-any style="${[2, 3, 4].map((k) => `--c${k}:${fill(k)}${fill(k) === k ? `;--h${k}:52px` : ''}`).join(';')}" title="무엇이 나올지는 자판기 마음. 이름만 나온 집은 빼요"><span class="key-ko">아무거나</span><span class="key-ja" lang="ja">おまかせ</span><span class="key-n">${told}${unit(leaf)}</span></button>`;
   // 이 동네 답에 한 번도 나오지 않은 것. 누르면 그것이 많이 나온 동네로 간다. 카페는 옆 자판기에 따로 있다
   const none = BUTTONS.filter((b) => b.leaf === leaf && b.re && order[b.id] && !(b.id === 'cafe' && R.count['places-cafes']) && !list.some((x) => x[0] === b.id)).sort((a, b) => order[b.id] - order[a.id]).slice(0, 4);
   const sold = none.length ? `<p class="sold"><span lang="ja">売切</span> 이 동네 답에 없는 것 ${none.map((b) => `<a href="${c.base}/d/${b.id}/">${esc(b.ko)}</a>`).join(' ')}</p>` : '';
