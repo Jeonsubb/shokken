@@ -91,7 +91,7 @@ for (const r of regions) { const R = await readJson(`${FROM}/r/${r.slug}.json`);
 const dishShops = new Map(DISHES.map((d) => [d.id, []]));
 for (const t of shopsAll) for (const [id] of t.dish || []) dishShops.get(id).push(t);
 const dishes = DISHES.map((d) => ({ d, list: dishShops.get(d.id) })).filter((x) => x.list.length), foods = dishes.filter((x) => x.d.leaf !== BATH);
-c.dishes = dishes.length;
+c.dishes = foods.length;
 
 // ── 지도: 동네마다 유난히 자주 나온 음식 ──
 const standOf = (r) => r.standout.find((s) => s.leaf === 'places-dining') || null;
@@ -236,7 +236,7 @@ const originRows = (max) => origins.slice(0, max).map((o) => `<li><a href="${BAS
   const kindOf = (b) => (b.leaf === BATH ? 'yu' : b.leaf !== DINING ? 'cha' : b.paper === 'yu' ? 'sake' : b.paper);
   const chip = (id, ko, n) => `<a class="chip" href="${BASE}/d/${id}/">${esc(ko)} ${num(n)}</a>`;
   const total = (b) => inJapan(b.leaf, b.id), groups = kinds.map(([ko, paper]) => [ko, paper, BUTTONS.filter((b) => b.re && kindOf(b) === paper && total(b)).sort((a, b) => total(b) - total(a)), dishes.filter((x) => kindOf(x.d) === paper).sort((a, b) => b.list.length - a.list.length)]).filter((g) => g[2].length + g[3].length);
-  const title = `일본 음식 이름 ${dishes.length}가지로 맛집 찾기 | 식권 자판기`;
+  const title = `일본 음식 이름 ${foods.length}가지로 맛집 찾기 | 식권 자판기`;
   const desc = `도미밥, 규카츠, 명란, 수프 카레처럼 먹고 싶은 음식 이름으로 찾아요. 일본어로 물은 AI의 답에 그 음식이 나온 식당, 카페, 사우나를 모았어요. 출처 GenRank.com, ${edText}`;
   const body = `<section class="sec sec-first"><h1>무엇이 드시고 싶으세요?</h1><p>AI가 일본어로 가게를 소개한 글에서 음식 이름 ${foods.length}가지와 목욕 시설 이름 ${dishes.length - foods.length}가지를 찾아 모았어요. 숫자는 그 말이 나온 식권의 수예요.</p></section>
 ${origins.length ? `<section class="sec"><h2>한 고장에 몰린 음식</h2><p>묻는 말에는 음식 이름이 없어요. 그런데도 답에 나온 음식은 제 고장을 찾아가 있었어요.</p><ul class="rows rows-2">${originRows(16)}</ul>${from(DINING, 'places-cafes')}</section>` : ''}
@@ -260,7 +260,7 @@ ${groups.map(([ko, paper, bs, ds]) => `<section class="sec"><h2 class="kind"><i 
   const desc = `후쿠오카, 오사카, 도쿄, 교토, 삿포로, 나하까지 일본 동네 ${regions.length}곳. 동네나 가게 이름으로 찾으면 일본어로 물었을 때 AI가 추천한 식당, 카페, 사우나가 나와요. 출처 GenRank.com`;
   const body = `<section class="sec sec-first"><h1>어느 동네에서 드세요?</h1>
 <form class="finds" role="search" action="${BASE}/regions/" data-find-form><label for="q">동네, 음식, 가게 이름</label><input class="find" id="q" name="q" type="search" placeholder="난바, 라멘, 이치란" autocomplete="off" enterkeyhint="go"><button class="btn btn-red" type="submit">찾기</button><button class="btn" type="button" data-near>내 주변</button></form>
-<p class="fine" data-tip>‘후쿠오카 모츠나베’처럼 함께 넣어도 돼요. <a href="${BASE}/d/">음식 이름 ${dishes.length}가지에서 고르기</a></p>
+<p class="fine" data-tip>‘후쿠오카 모츠나베’처럼 함께 넣어도 돼요. <a href="${BASE}/d/">음식 이름 ${foods.length}가지에서 고르기</a></p>
 <div data-hits aria-live="polite" hidden></div></section>
 <div class="two two-map sec" data-all><div>${blocks}</div><div class="map-side">${standMap('map-regions')}${mapKey}${from(DINING)}</div></div>`;
   await put('regions', page({ title, desc, url: url('/regions/'), image: og('regions'), c }, body), 0.7);

@@ -174,7 +174,7 @@ export function makeYomi(regions = [], read = null) {
       });
       return `${m[1]}${text}${m[3]}`;
     });
-    const text = words.join(' ').replace(/\s+/g, ' ').replace(/([「『（(【〈]) /g, '$1').replace(/ ([」』）)】〉])/g, '$1').trim()
+    const text = words.join(' ').replace(/\s+/g, ' ').replace(/([「『（(【〈]) /g, '$1').replace(/ ([」』）)】〉])/g, '$1').replace(/(\d) (?=초메)/g, '$1').trim()
       .replace(/ ?찬(?=야?(?:$|[\s)」』]))/g, (x) => (/ちゃん/.test(name) ? '짱' : x)); // 산짱, 킨짱야
     // 땅 이름과 지점 이름만 읽혔으면 가게 이름을 읽은 것이 아니다. 다만 이름 전체가 그것뿐이면(但馬屋, 銀座湯) 다 읽은 것이다
     if (!/[가-힣]/.test(text) || (!core && !latin && (unread || words.every((w) => BRANCH.test(w))))) return null;
