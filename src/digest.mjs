@@ -79,7 +79,7 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
     t.must = mustFor(t.said.map((s) => s.own), t.name); // 가기 전에 알 것
     if (t.must.length) t.word = Object.fromEntries(t.must.map((id) => [id, wordFor(id, t.said.map((s) => s.own))])); // 답에 적힌 그 낱말
     if (t.must.length) { const told = t.said.map((s) => s.own).filter(Boolean); t.told = told.length; t.by = Object.fromEntries(t.must.map((id) => [id, saidBy(id, told)])); } // 이 가게를 말한 답 가운데 몇 편이 그렇게 말했나
-    t.labels = labelsFor(all).filter((l) => !(l === 'yoyaku' && t.must.includes('booking')));
+    t.labels = labelsFor(all, leaf).filter((l) => !(l === 'yoyaku' && t.must.includes('booking')));
     // 풀리지 않은 「○○珈琲」「○○鮨」는 메뉴가 아니라 가게 이름일 때가 많아 뺀다
     t.menu = leaf === 'places-bathhouses' ? [] : menuOf(all, t.name, names).map((ja) => ({ ja, ko: menuKo(ja) })).filter((m) => m.ko || !/珈琲|コーヒー|鮨|寿司|すし|屋/.test(m.ja));
     t.dish = dishesOf(leaf, t.name, t.said); // 답에서 이 집을 말한 대목에 나온 음식(목욕은 시설) 이름과 그렇게 말한 답의 수

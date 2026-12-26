@@ -1483,7 +1483,6 @@
    ],
    "must": [],
    "labels": [
-    "gyoretsu",
     "nagame"
    ],
    "menu": [],
@@ -2556,7 +2555,9 @@
     "sonota"
    ],
    "must": [],
-   "labels": [],
+   "labels": [
+    "nagame"
+   ],
    "menu": [],
    "dish": [],
    "budget": null,
@@ -2589,6 +2590,7 @@
    ],
    "must": [],
    "labels": [
+    "kinenbi",
     "kokyu",
     "nagame"
    ],

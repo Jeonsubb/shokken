@@ -1059,9 +1059,7 @@
     "kashikiri"
    ],
    "must": [],
-   "labels": [
-    "koshitsu"
-   ],
+   "labels": [],
    "menu": [],
    "dish": [
     [
@@ -3054,7 +3052,7 @@
    "must": [],
    "labels": [
     "ekichika",
-    "kokyu",
+    "kinenbi",
     "hodai"
    ],
    "menu": [],
@@ -3168,6 +3166,7 @@
    "labels": [
     "shinise",
     "koshitsu",
+    "kinenbi",
     "kokyu"
    ],
    "menu": [],
@@ -3253,7 +3252,6 @@
    ],
    "must": [],
    "labels": [
-    "kanko",
     "yasui"
    ],
    "menu": [],
@@ -3580,7 +3578,7 @@
    ],
    "must": [],
    "labels": [
-    "kokyu"
+    "kinenbi"
    ],
    "menu": [],
    "dish": [],
@@ -3630,7 +3628,7 @@
    ],
    "must": [],
    "labels": [
-    "kokyu"
+    "kinenbi"
    ],
    "menu": [],
    "dish": [],
@@ -3927,7 +3925,8 @@
    ],
    "must": [],
    "labels": [
-    "ekichika"
+    "ekichika",
+    "kokyu"
    ],
    "menu": [],
    "dish": [],

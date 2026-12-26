@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { ownPart, quoteOf, budgetOf, mealsOf, pauseOf, accessOf, hoursOf, agreeHours, closedOf, norm } from '../src/lib/read.mjs';
 import { locate, storiesOf } from '../src/lib/locate.mjs';
-import { mustFor, saidBy, whoOf } from '../src/dict/labels.mjs';
+import { mustFor, saidBy, whoOf, labelsFor, sayOf, wordFor } from '../src/dict/labels.mjs';
 import { shareMust } from '../src/digest.mjs';
 
 const own = (line, name, all) => ownPart(line, name, all.map(norm));
@@ -134,6 +134,19 @@ test('누가 들어가는지는 답 한 편씩 따진다', () => {
   assert.deepEqual(mustFor('パブリックは男性専用、個室は男女利用可です。'), ['menpublic']);
   assert.deepEqual(mustFor('日本初の「トラムサウナ(※男性専用)」が見どころです。'), [], '그 방 하나 이야기다');
   assert.deepEqual(mustFor(['女性専用のスパ施設です。', '男性側は3種類のサウナがあります。'], '月のレディス'), ['women'], '이름이 여성용이면 그쪽을 따른다');
+});
+test('이런 집 표시: 다른 뜻으로 쓰인 낱말로는 찍지 않는다', () => {
+  const has = (id, text) => labelsFor(text).includes(id);
+  for (const [id, text] of [['kozure', '名古屋コーチンの親子丼が名物です。'], ['kozure', '親子4代にわたり受け継がれる味です。'], ['kozure', '子連れ不可です。'], ['koshitsu', '半個室もあります。'], ['koshitsu', '個室風の席です。'], ['hodai', 'パン食べ放題が人気です。'], ['shinise', '老舗で修業を積んだ店主の店です。'], ['shinise', '築100年の古民家です。'], ['shinise', '創業370年の「山すし」の系列店です。'], ['gyoretsu', '電車の待ち時間にも便利です。'], ['kanko', '観光客でも入りやすいです。'], ['tattoo', 'タトゥーのある方は利用不可なのでご注意を。'], ['hyakumeiten', 'ミシュラン星付き店などで修業したシェフの店です。']]) assert.equal(has(id, text), false, id + ' ' + text);
+  for (const [id, text] of [['kozure', '親子で利用できるカフェです。'], ['koshitsu', '別料金の個室風呂もあります。'], ['hankoshitsu', '半個室もあります。'], ['hodai', '焼き鳥を食べ飲み放題で楽しめます。'], ['pan', '焼きたてのパンを食べ放題で楽しめます。'], ['shinise', '1956年創業の喫茶店です。'], ['gyoretsu', '行列が絶えない人気店です。'], ['kanko', '観光客でにぎわう店です。'], ['tattoo', 'タトゥーのある方も利用可能です。'], ['hyakumeiten', 'ミシュラン一つ星のフレンチです。']]) assert.equal(has(id, text), true, id + ' ' + text);
+  assert.deepEqual(labelsFor('ミシュランガイドで3つ星を獲得した温泉です。', 'places-bathhouses'), [], '목욕 쪽 미쉐린은 관광지를 고르는 책이다');
+});
+test('나이 제한: 들어갈 수 없다는 말만 찍고, 값 이야기는 찍지 않는다', () => {
+  const say = (text) => (mustFor(text).includes('age') ? sayOf('age', wordFor('age', [text])) : '');
+  assert.equal(say('16歳以上の施設です。'), '16세 이상만 들어간다고 해요');
+  assert.equal(say('10歳未満は利用できません。'), '10세 미만은 못 들어간다고 해요');
+  assert.equal(say('未就学児は入店できないのでご注意を。'), '초등학교에 들어가기 전 아이는 못 들어간다고 해요');
+  for (const text of ['12歳以上は大人料金です。', '3歳以下は無料です。', '60歳以上の会員向け割引があります。']) assert.equal(say(text), '', text);
 });
 test('예약: 저녁만, 도시락만처럼 일부에만 걸리는 말은 문 앞 조건이 아니다', () => {
   assert.deepEqual(mustFor('完全予約制・現金のみです。'), ['booking', 'cash']);

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ALSO, BUTTON, BUTTONS, PANELS, WHAT, shopNoun, wordsOf } from './dict/buttons.mjs';
 import { DISHES } from './dict/dishes.mjs';
-import { SILENT, SPOKEN, MUST } from './dict/labels.mjs';
+import { SILENT, SPOKEN, MUST, sayOf } from './dict/labels.mjs';
 import { SCENES, PEOPLE, AVOID } from './dict/phrases.mjs';
 import { AREAS, PREF, prefOf } from './dict/pref.mjs';
 import { KNOWN } from './dict/known.mjs';
@@ -163,7 +163,7 @@ for (const t of shopPages) {
   named.add((t.read || t.name) + tail);
   const title = `${t.read || t.name}${tail} | 식권 자판기`;
   const price = priceText(t, fx.rate);
-  const must = MUST.filter((m) => t.must.includes(m.id)).map((m) => `${m.say}.`).join(' ');
+  const must = MUST.filter((m) => t.must.includes(m.id)).map((m) => `${sayOf(m.id, t.word?.[m.id])}.`).join(' ');
   const bits = [price ? `값 ${price}` : '', t.access?.ko ? `${t.access.ko}${t.access.min != null ? `에서 걸어서 ${t.access.min}분` : ' 근처'}` : '', t.hours ? `여는 때 ${t.hours}` : ''].filter(Boolean).join(', ');
   const desc = `${r.name_ko}에서 일본어로 물었을 때 AI ${t.n}곳이 추천한 ${what} ${t.name}.${must ? ` ${must}` : ''}${bits ? ` ${bits}.` : ''} 추천한 AI: ${t.ai.map(aiName).join(', ')}. 출처 GenRank.com, ${edText}`;
   const same = full.get(t.region).shops.filter((x) => x.leaf === t.leaf && x.id !== t.id && x.tags.includes(t.tags[0])).slice(0, 6);
@@ -222,7 +222,7 @@ for (const x of dishes) {
 ${long ? `<section class="sec"><h2>여러 AI가 함께 추천한 집</h2><ul class="rows rows-2">${[...list].sort((a, b) => b.n - a.n).slice(0, 30).map((t) => row(t, true)).join('')}</ul>${from(...leaves)}</section>` : ''}
 <section class="sec"><h2>비슷한 것</h2><p class="hit-chips">${near.map((o) => `<a class="chip" href="${BASE}/d/${o.d.id}/">${esc(o.d.ko)} ${o.list.length}</a>`).join('')}<a class="chip" href="${BASE}/d/">모두 보기</a></p>
 <p class="fine">답의 글에 있는 말로 골랐어요. 가게의 차림표를 본 것이 아니라서 지금은 팔지 않을 수도 있어요. 맛의 순위가 아니에요.</p></section>`;
-  await put(`d/${d.id}`, page({ title, desc, url: url(`/d/${d.id}/`), image: og(`d/${d.id}`), c, noindex: n < 3 }, body), n < 3 ? 0 : 0.5);
+  await put(`d/${d.id}`, page({ title, desc, url: url(`/d/${d.id}/`), image: og(`d/${d.id}`), c }, body), n < 3 ? 0 : 0.5); // 세 집이 안 되는 음식 쪽은 내용이 적어 사이트맵에서만 뺀다
   ogJobs.push({ out: `d/${d.id}`, kind: 'dish', title: d.ko, ja: d.ja, sub: `답에 나온 집 ${num(n)}곳`, foot: groups.slice(0, 3).map((g) => `${g.r.name_ko} ${g.ts.length}${u}`).join('  '), paper: d.paper });
 }
 /** 한 고장에 몰린 음식의 표. 음식, 답에 나온 식권 수, 그 가운데 그 고장의 식권 수 */
@@ -351,8 +351,8 @@ ${says('teikyu') ? `<h3>드물게 쉬는 날을 알려 준 답</h3><ul class="sa
 <div data-book-empty hidden><p>아직 담은 식권이 없어요. 자판기에서 식권을 뽑고 ‘담기’를 눌러 보세요.</p><p><a class="btn btn-red" href="${BASE}/">자판기로</a></p></div></section>
 <section class="sec"><h2>다녀온 곳</h2><p>‘다녀왔어요’를 누르면 식권이 반으로 찢겨 여기에 남아요.</p><div class="book" data-stubs></div>
 <noscript><p>내 식권은 자바스크립트를 켜야 볼 수 있어요. 자판기와 식권은 꺼져 있어도 볼 수 있어요.</p></noscript></section>`;
-  await put('wallet', page({ title: '내 식권 | 식권 자판기', desc: '식권 자판기에서 담은 식권을 모아 봐요. 갈 날을 정하면 일본 공휴일인지 알려 주고, 새 자료에도 그 집이 나오는지 알려 줘요.', url: url('/wallet/'), image: og('home'), c, noindex: true }, body), 0);
-  await writeFile(path.join(OUT, '404.html'), page({ title: '없는 쪽이에요 | 식권 자판기', desc: '찾는 쪽이 없어요.', url: url('/404.html'), image: og('home'), c, noindex: true }, `<section class="sec sec-first"><h1>품절이에요 ${ja('売切')}</h1><p>주소가 틀렸거나, 새 자료에서 그 가게가 빠졌어요.</p><p><a class="btn btn-red" href="${BASE}/">자판기로</a> <a class="btn" href="${BASE}/regions/">동네 고르기</a></p></section>`));
+  await put('wallet', page({ title: '내 식권 | 식권 자판기', desc: '식권 자판기에서 담은 식권을 모아 봐요. 갈 날을 정하면 일본 공휴일인지 알려 주고, 새 자료에도 그 집이 나오는지 알려 줘요.', url: url('/wallet/'), image: og('home'), c }, body), 0);
+  await writeFile(path.join(OUT, '404.html'), page({ title: '없는 쪽이에요 | 식권 자판기', desc: '찾는 쪽이 없어요.', url: url('/404.html'), image: og('home'), c }, `<section class="sec sec-first"><h1>품절이에요 ${ja('売切')}</h1><p>주소가 틀렸거나, 새 자료에서 그 가게가 빠졌어요.</p><p><a class="btn btn-red" href="${BASE}/">자판기로</a> <a class="btn" href="${BASE}/regions/">동네 고르기</a></p></section>`));
 }
 
 // ── 화면이 받아 쓰는 자료 ──

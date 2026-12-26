@@ -1,6 +1,6 @@
 // 화면 조각. build.mjs 가 자료를 넣어 HTML 로 만든다. 본문은 모두 첫 HTML 에 들어 있고, app.js 는 누르는 동작만 맡는다.
 import { BUTTON, BUTTONS, PANELS, WHAT } from '../dict/buttons.mjs';
-import { LABELS, MUST, SEX, WHO } from '../dict/labels.mjs';
+import { LABELS, MUST, SEX, WHO, sayOf } from '../dict/labels.mjs';
 import { prefOf } from '../dict/pref.mjs';
 import { canOrder } from '../dict/dishes.mjs';
 
@@ -59,13 +59,13 @@ export const ticketPath = (t) => (t.n >= 2 ? `/shop/${t.id}/` : `${machinePath(t
 const FIRM = { Google: '구글' };
 /** 추천한 AI 가 모두 한 회사 것이면 그렇다고 적는다. 구글 것이 셋이라 'AI 3곳'이 세 회사라는 뜻은 아니다 */
 const sameFirm = (t, c) => { const f = [...new Set(t.ai.map((i) => c.ed.ais[i].provider))]; return t.n > 1 && f.length === 1 ? ` (모두 ${FIRM[f[0]] || f[0]} AI예요)` : ''; };
-const mustOf = (t) => (t.must || []).map((id) => MUSTS[id].say);
+const mustOf = (t) => (t.must || []).map((id) => sayOf(id, t.word?.[id]));
 /** 띠에 적는 근거의 크기: 이 가게를 말한 답 몇 편 가운데 몇 편이 그렇게 적었나. 다른 동네 답에서 옮겨 적은 것은 어느 동네 답인지 적는다 */
 const toldBy = (t, id, c) => { const kin = t.kin?.find((k) => k.id === id); if (kin) return `${c.region(kin.region)?.name_ko || ''} 답`; const n = t.by?.[id]; return !n ? '' : t.told === 1 ? '답 한 편' : n === t.told ? `답 ${n}편 모두` : `답 ${t.told}편 중 ${n}편`; };
 /** 빼고 뽑기: 모르고 가면 돌아서는 집을 미리 빼는 단추. 한 번 고르면 다른 동네에서도 그대로다 */
-export const SIFT = [['men', '남성 전용', ['men', 'mensister']], ['days', '여성 요일제', ['ladiesday', 'byday']], ['women', '여성 전용', ['women']], ['booking', '예약 필수', ['booking']], ['cash', '현금만', ['cash']]];
+export const SIFT = [['men', '남성 전용', ['men', 'mensister']], ['days', '여성 요일제', ['ladiesday', 'byday']], ['women', '여성 전용', ['women']], ['age', '나이 제한', ['age']], ['booking', '예약 필수', ['booking']], ['cash', '현금만', ['cash']]];
 const siftOf = (t) => SIFT.filter(([, , ids]) => ids.some((id) => t.must?.includes(id))).map(([k]) => k);
-const top = (t, c) => { const main = kindText(t)[0]; return `<p class="tk-top paper-${main?.paper || 'meshi'}"><span lang="ja">食券</span><b>${esc(main?.ko || '')}</b><span class="tk-where">${esc(c.region(t.region).name_ko)}</span></p>${t.must?.length ? `<p class="tk-must">${t.must.map((id) => `<span>${esc(MUSTS[id].say)} <i lang="ja">${esc(t.word?.[id] || MUSTS[id].ja)}</i>${toldBy(t, id, c) ? ` <small>${esc(toldBy(t, id, c))}</small>` : ''}</span>`).join(' ')}</p>` : ''}`; };
+const top = (t, c) => { const main = kindText(t)[0]; return `<p class="tk-top paper-${main?.paper || 'meshi'}"><span lang="ja">食券</span><b>${esc(main?.ko || '')}</b><span class="tk-where">${esc(c.region(t.region).name_ko)}</span></p>${t.must?.length ? `<p class="tk-must">${t.must.map((id) => `<span>${esc(sayOf(id, t.word?.[id]))} <i lang="ja">${esc(t.word?.[id] || MUSTS[id].ja)}</i>${toldBy(t, id, c) ? ` <small>${esc(toldBy(t, id, c))}</small>` : ''}</span>`).join(' ')}</p>` : ''}`; };
 /** 따온 문장에서 문 앞 조건을 말한 낱말에 표시를 한다. 일본어를 몰라도 어느 말이 근거인지 보인다 */
 const marked = (q, t) => { for (const id of t.must || []) { const m = MUSTS[id].re.exec(q); if (m) return `${esc(q.slice(0, m.index))}<mark>${esc(m[0])}</mark>${esc(q.slice(m.index + m[0].length))}`; } return esc(q); };
 const nameHtml = (t) => (t.read ? `${esc(t.read)}<small><span lang="ja">${esc(t.name)}</span>${t.guess ? ' <i>읽기는 짐작이에요</i>' : ''}</small>` : `<span lang="ja">${esc(t.name)}</span>`);
@@ -196,7 +196,7 @@ export function mapSvg(c, dots, labels = [], { id = 'map', title = '일본 지�
   return `<svg class="map" id="${id}" viewBox="0 0 ${W} ${H}" role="group" aria-label="${esc(title)}"><path class="map-land" d="${rings}"/><path class="map-box" d="M4 4H112V72H4Z"/>${texts}${marks}</svg>`;
 }
 
-export function head({ title, desc, url, image, c, type = 'website', jsonld = null, noindex = false }) {
+export function head({ title, desc, url, image, c, type = 'website', jsonld = null }) {
   return `<!doctype html>
 <html lang="ko">
 <head>
@@ -204,7 +204,7 @@ export function head({ title, desc, url, image, c, type = 'website', jsonld = nu
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="canonical" href="${esc(url)}">
+<link rel="canonical" href="${esc(url)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="식권 자판기">
 <meta property="og:locale" content="ko_KR">

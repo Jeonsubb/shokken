@@ -276,6 +276,7 @@ export function quoteOf(text, name, { phrase = false, as = '', want = [] } = {})
       if (/→|【|^\d+[.)]|\d位|\d\.\d{2}(?!\d)/.test(s) || !(phrase ? TELLS.test(s) : ENDS.test(s))) continue;
       const said = s.split(shop).join(''); // 가게 이름에 든 음식 낱말(吉塚うなぎ屋)은 설명으로 치지 않는다
       if (LISTED.test(s) && !TELLS.test(said) && !DISH.test(said) && !/百名店|ミシュラン|受賞|選べる/.test(said)) continue;
+      if (/\p{Extended_Pictographic}/u.test(s)) continue; // 그림 글자가 든 문장은 따오지 않는다. 떼어 내면 원문과 달라진다
       if (META.test(s) || s.length < 12 || norm(s).length < n.length + 6 && norm(s).includes(n.slice(0, 4))) continue;
       if (!/[ぁ-ん]/.test(s) || /https?:|\d{2,4}-\d{2,4}-\d{3,4}|〒/.test(s)) continue;
       if (s.length > 90) { const cut = s.slice(0, 88); const at = Math.max(cut.lastIndexOf('、'), cut.lastIndexOf('。')); s = `${whole(`${cut.slice(0, at > 40 ? at : 86)}`) || cut.slice(0, 86)}…`; }

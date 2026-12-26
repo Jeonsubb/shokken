@@ -1670,7 +1670,7 @@
    "labels": [
     "asa",
     "yasui",
-    "kokyu",
+    "kinenbi",
     "nagame",
     "hodai"
    ],
@@ -1716,7 +1716,7 @@
    "labels": [
     "asa",
     "yasui",
-    "kokyu",
+    "kinenbi",
     "nagame",
     "hodai"
    ],
@@ -1817,8 +1817,8 @@
    ],
    "must": [],
    "labels": [
-    "koshitsu",
-    "kokyu",
+    "hankoshitsu",
+    "kinenbi",
     "nagame"
    ],
    "menu": [],
@@ -2076,7 +2076,7 @@
    "must": [],
    "labels": [
     "shinise",
-    "koshitsu"
+    "hankoshitsu"
    ],
    "menu": [],
    "dish": [
@@ -2192,7 +2192,7 @@
     "booking": 1
    },
    "labels": [
-    "kokyu"
+    "kinenbi"
    ],
    "menu": [],
    "dish": [
@@ -2579,7 +2579,9 @@
     "yoshoku"
    ],
    "must": [],
-   "labels": [],
+   "labels": [
+    "shinise"
+   ],
    "menu": [
     {
      "ja": "名物カレー",
@@ -2876,7 +2878,8 @@
    ],
    "must": [],
    "labels": [
-    "hodai"
+    "pan",
+    "nomi"
    ],
    "menu": [],
    "dish": [
