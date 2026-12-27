@@ -26,7 +26,7 @@ export const BUTTONS = [
   { id: 'tempura', leaf: D, paper: 'umi', ko: '텐푸라', ja: '天ぷら', gloss: '튀김, 튀김 덮밥(텐동)', re: /天ぷら|天麩羅|てんぷら|天婦羅|天丼|かき揚げ/, name: /tempura/i },
   { id: 'yakiniku', leaf: D, paper: 'niku', ko: '야키니쿠', ja: '焼肉', gloss: '고기 구이, 호르몬(곱창)', re: /焼肉|焼き肉|ホルモン|カルビ/, name: /yakiniku/i },
   { id: 'gyutan', leaf: D, paper: 'niku', ko: '규탄', ja: '牛タン', gloss: '소 혀 구이', re: /牛タン|牛たん/ },
-  { id: 'steak', leaf: D, paper: 'niku', ko: '스테이크·함바그', ja: 'ステーキ', gloss: '철판 구이, 고베규', re: /ステーキ|ハンバーグ|鉄板焼(?!そば)|ローストビーフ|神戸牛|神戸ビーフ/, name: /steak|teppan/i },
+  { id: 'steak', leaf: D, paper: 'niku', ko: '스테이크·함바그', ja: 'ステーキ', gloss: '철판 구이, 고베규', re: /ステーキ|ハンバーグ|鉄板焼(?!そば)|ローストビーフ|神戸牛|神戸ビーフ/, name: /steak|teppan|鉄板/i },
   { id: 'yakitori', leaf: D, paper: 'niku', ko: '야키토리', ja: '焼き鳥', gloss: '닭꼬치, 닭 요리, 테바사키', re: /焼き鳥|焼鳥|やきとり|串焼|鶏料理|鳥料理|地鶏|手羽先|とり皮|鶏皮|チキン南蛮|とり天/, name: /yakitori/i },
   { id: 'tonkatsu', leaf: D, paper: 'niku', ko: '돈카츠', ja: 'とんかつ', gloss: '돈카츠, 규카츠, 미소카츠', re: /とんかつ|トンカツ|豚カツ|カツ丼|かつ丼|牛かつ|牛カツ|味噌カツ|みそかつ|カツレツ|ヒレカツ|ロースカツ/ },
   { id: 'kushikatsu', leaf: D, paper: 'niku', ko: '쿠시카츠', ja: '串カツ', gloss: '꼬치 튀김', re: /串カツ|串かつ|串揚げ/ },
@@ -48,7 +48,7 @@ export const BUTTONS = [
   { id: 'okinawa', leaf: D, paper: 'meshi', ko: '오키나와 요리', ja: '沖縄料理', gloss: '오키나와 소바, 고야 참푸루, 타코라이스', re: /沖縄そば|沖縄料理|ゴーヤ|タコライス|ソーキ|琉球料理|あぐー|アグー/ },
   { id: 'italian', shop: '이탈리안 식당', leaf: D, paper: 'yo', ko: '이탈리안', ja: 'イタリアン', gloss: '파스타, 피자', re: /イタリアン|イタリア(?:料理|食堂|家庭料理)|パスタ|ピザ|ピッツァ|ピッツェ|トラットリア|リストランテ|オステリア|スパゲッ/, name: /italian|trattoria|ristorante|osteria|pizz|cucina|pasta/i },
   { id: 'french', shop: '프렌치 식당', leaf: D, paper: 'yo', ko: '프렌치', ja: 'フレンチ', gloss: '프랑스 요리, 비스트로', re: /フレンチ(?!トースト|フライ|プレス|ドレ|ブル)|フランス(?:料理|郷土料理|家庭料理)|(?<!アジアン)ビストロ|ワイン食堂|ガストロノミー/, name: /bistro|brasserie|french/i },
-  { id: 'kakkoku', leaf: D, paper: 'yo', ko: '다른 나라 요리', ja: '各国料理', gloss: '태국, 인도, 스페인, 멕시코, 한국 요리', re: /韓国料理|タイ料理|インド料理|南インド|ビリヤニ|アジア料理|アジアン料理|アジアンビストロ|ベトナム料理|ベトナムカフェ|メキシコ|メキシカン|スペイン料理|エスニック|ネパール|トルコ料理|ロシア料理|ハワイアン|(?<!「)アメリカン|ハンバーガー/ },
+  { id: 'kakkoku', leaf: D, paper: 'yo', ko: '다른 나라 요리', ja: '各国料理', gloss: '태국, 인도, 스페인, 멕시코, 한국 요리', re: /韓国料理|タイ料理|インド料理|南インド|ビリヤニ|アジア料理|アジアン料理|アジアンビストロ|ベトナム料理|ベトナムカフェ|メキシコ|メキシカン|スペイン(?:料理|バル)|パエリ[アヤ]|エスニック|ネパール|トルコ料理|ロシア料理|ハワイアン|(?<!「)アメリカン|ハンバーガー/ },
   { id: 'hotel', shop: '호텔 식당·뷔페', leaf: D, paper: 'yo', ko: '호텔·뷔페', ja: 'ビュッフェ', gloss: '호텔 식당, 뷔페, 전망 레스토랑', re: /ビュッフェ|ブッフェ|バイキング|ホテル(?!のよう|ライク|出身|クオリティ)|スカイレストラン|展望レストラン/, name: /hotel|buffet/i },
   { id: 'cafe', shop: '카페 겸 식당', leaf: D, paper: 'cha', ko: '카페·디저트', ja: 'カフェ', gloss: '카페에서 먹는 밥과 디저트', re: /カフェ|喫茶|パンケーキ|パフェ|ベーカリー/, soft: /スイーツ/, name: /cafe|café|coffee/i },
   { id: 'gai', shop: '식당가·시장', leaf: D, paper: 'yu', ko: '식당가·시장', ja: 'レストラン街・市場', gloss: '여러 집이 한 건물이나 골목에 모인 곳. 일행끼리 입맛이 다를 때', re: /(?!)/ },
@@ -125,6 +125,11 @@ const nameIn = (text, raw) => { if (!raw) return [-1, -1]; const i = text.indexO
 /** 이름을 줄줄이 댄 글에서 앞 가게의 괄호 속 말: "「○○」（イタリアン）、天厨菜館（北京料理）" 의 イタリアン */
 const theirs = (b, text, raw) => { const [n] = nameIn(text, raw); return n > 0 && /[)）][、,・と\s「『]*$/.test(text.slice(0, n)) && !b.re.test(text.slice(n)); };
 
+/** 괄호 안에 여러 집을 늘어놓은 자리인가: "ホテルのレストラン各店（鉄板焼 桜、スーツァン・レストラン陳 など）". 뒤에 오는 설명은 그 집들 모두의 이야기다 */
+const inList = (text, raw) => { const [n, to] = nameIn(text, raw); if (n < 0) return false; const open = Math.max(text.lastIndexOf('（', n), text.lastIndexOf('(', n)); if (open < 0 || /[）)]/.test(text.slice(open, n))) return false; const rest = text.slice(to).split(/[）)]/)[0]; return rest.length < 60 && /、|など/.test(text.slice(open, n) + rest); };
+/** "寿司なら、炭焼 うな富士（うなぎ）も" 처럼 머리말이 이름과 다른 음식을 말하면 머리말을 버린다. 이름이 말하는 음식을 믿는다 */
+const notMine = (text, raw, bold, mine) => { if (!bold.length) return text; const [n] = nameIn(text, raw), m = n > 0 && /^[\s・*-]*([^、。\n]{1,14})(?:なら|では|は)[、,\s「『]*$/.exec(text.slice(0, n)); if (!m) return text; const said = mine.filter((b) => b.re.test(m[1])).map((b) => b.id); return said.length && !said.some((id) => bold.includes(id)) ? text.slice(n) : text; };
+
 export function buttonsFor(leaf, name, said) {
   const mine = BUTTONS.filter((b) => b.leaf === leaf && b.re), known = leaf === 'places-dining' && brandOf(name);
   const point = new Map(), sure = new Set(), first = new Map(); // sure: 약한 낱말 말고 굳은 낱말에 걸린 버튼, first: 그 말이 처음 나온 자리
@@ -134,11 +139,11 @@ export function buttonsFor(leaf, name, said) {
   if (known) add(known, 3);
   // '○○食堂'은 밥집 말고도 흔히 쓰는 이름이라 정식 버튼의 근거로는 약하게 본다. 이름을 뺀 글에서 다시 찾는다
   const canteen = (b) => b.id === 'teishoku' && /食堂/.test(name) && !b.re.test(name.replace(/食堂/g, ''));
-  for (const b of mine) if (b.re.test(name)) { add(b.id, canteen(b) ? 1 : 3); if (!canteen(b)) first.set(b.id, name.search(b.re) - 1000); } else if (b.name?.test(name)) add(b.id, 1); // 이름에 적힌 음식이 여럿이면 적힌 순서대로(鮨とラーメン)
+  for (const b of mine) if (b.re.test(name)) { add(b.id, canteen(b) ? 1 : 3); if (!canteen(b)) first.set(b.id, name.search(b.re) - 1000); } else if (b.name?.test(name)) { add(b.id, 1); first.set(b.id, -500); } // 이름에 적힌 음식이 여럿이면 적힌 순서대로(鮨とラーメン)
   const bold = mine.filter((b) => !BROAD.has(b.id) && b.re.test(name)).map((b) => b.id); // 이름이 음식을 말하는 집(鉄板焼 桜)
   for (const s of said) for (const text0 of [s.own, s.common]) {
-    const text = (text0 || '').replace(CAREER, '');
-    const has = (b) => b.re.test(canteen(b) ? text.replaceAll(name, '').replaceAll(s.as || name, '') : text) && !theirs(b, text, s.as) && !(s.shared > 1 && bold.length && !bold.includes(b.id) && !BROAD.has(b.id));
+    const text = notMine((text0 || '').replace(CAREER, ''), s.as, bold, mine), group = s.shared > 1 || inList(text, s.as);
+    const has = (b) => b.re.test(canteen(b) ? text.replaceAll(name, '').replaceAll(s.as || name, '') : text) && !theirs(b, text, s.as) && !(group && bold.length && !bold.includes(b.id) && !BROAD.has(b.id));
     const firm = mine.filter(has), hit = firm.length ? firm : mine.filter((b) => b.soft?.test(text || ''));
     for (const b of hit) { add(b.id, firm.length ? 1 : 0.5, !!firm.length); seen(b, text, s.as); }
     if (hit.length) break; // 이 가게 몫에 단서가 있으면 함께 걸리는 말은 보지 않는다

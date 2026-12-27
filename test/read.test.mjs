@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { ownPart, quoteOf, budgetOf, mealsOf, pauseOf, accessOf, hoursOf, agreeHours, closedOf, norm } from '../src/lib/read.mjs';
 import { locate, storiesOf } from '../src/lib/locate.mjs';
 import { mustFor, saidBy, whoOf, labelsFor, sayOf, wordFor } from '../src/dict/labels.mjs';
-import { shareMust } from '../src/digest.mjs';
+import { readFile } from 'node:fs/promises';
+import { shareMust, sameSpot, fillFrom } from '../src/digest.mjs';
 
 const own = (line, name, all) => ownPart(line, name, all.map(norm));
 
@@ -234,4 +235,20 @@ test('한 글자 이름은 따로 떼어 적힌 곳에서만, 지점을 묶어 �
 });
 test('"○○は平日13:00〜"처럼 이름 뒤에 바로 이어지는 여는 때도 읽는다', () => {
   assert.equal(hoursOf('月の庭は平日13:00〜23:00／土日祝10:00〜23:00。'), '평일 13:00~23:00, 토일·공휴일 10:00~23:00');
+});
+
+test('이름만 같은 다른 집의 답은 옮기지 않는다', async () => {
+  const geo = JSON.parse(await readFile(new URL('../data/geo/regions.json', import.meta.url), 'utf8'));
+  assert.equal(sameSpot('jp-tokyo-shimbashi', 'jp-tokyo-shinagawa', '金春湯', geo), false, '긴자와 오사키에 같은 이름의 목욕탕이 있다');
+  assert.equal(sameSpot('jp-tokyo-shinagawa', 'jp-tokyo', '品川サウナ', geo), true, '도쿄 전체를 물은 답');
+  assert.equal(sameSpot('jp-tokyo-tokyo-station', 'jp-tokyo-kinshicho', '両国湯屋江戸遊', geo), true, '긴 이름은 겹치지 않는다');
+  assert.equal(sameSpot('jp-saitama-kawaguchi', 'jp-saitama-omiya', 'BLOOMY’S', geo), false, '지점이 여럿인 가게');
+});
+test('이번 답에 없는 칸만 채우고 어디서 왔는지 남긴다', () => {
+  const now = { leaf: 'places-cafes', tags: ['cafe'], menu: [], dish: [], labels: ['asa'], must: [], quotes: [{ ai: 0, ja: '朝からにぎわう店です。' }], budget: { lo: 500, hi: 900 } };
+  const old = { leaf: 'places-cafes', tags: ['cafe'], menu: [{ ja: 'プリン', ko: '푸딩' }], dish: [], labels: ['yasui'], must: [], quotes: [{ by: 'X', ja: 'プリンが人気です。' }], budget: { lo: 300, hi: 400 }, access: { station: '京都駅', min: 8 } };
+  fillFrom(now, old, 'past');
+  assert.deepEqual(now.budget, { lo: 500, hi: 900 }, '이번 답에 있는 값은 바꾸지 않는다'); assert.deepEqual(now.labels, ['asa']);
+  assert.deepEqual(now.access, { station: '京都駅', min: 8 }); assert.equal(now.menu.length, 0, '세는 칸에는 넣지 않는다'); assert.equal(now.menu0[0].ko, '푸딩');
+  assert.deepEqual(now.from, { access: 'past', menu: 'past' });
 });

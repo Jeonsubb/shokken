@@ -126,9 +126,9 @@
    "samesex": 0,
    "guest": 0,
    "member": 0,
-   "age": 2,
-   "booking": 69,
-   "cash": 7,
+   "age": 3,
+   "booking": 87,
+   "cash": 8,
    "nocash": 3,
    "swimsuit": 0,
    "notattoo": 0
@@ -146,16 +146,16 @@
    "samesex": 0,
    "guest": 0,
    "member": 0,
-   "age": 4,
-   "booking": 15,
-   "cash": 12,
-   "nocash": 2,
+   "age": 5,
+   "booking": 16,
+   "cash": 19,
+   "nocash": 3,
    "swimsuit": 0,
    "notattoo": 0
   },
   "places-bathhouses": {
    "closed": 2,
-   "men": 63,
+   "men": 64,
    "mensister": 2,
    "ladiesday": 15,
    "byday": 5,
@@ -163,15 +163,15 @@
    "mixed": 2,
    "women": 9,
    "mixedw": 2,
-   "samesex": 4,
+   "samesex": 5,
    "guest": 4,
-   "member": 5,
+   "member": 6,
    "age": 8,
-   "booking": 57,
+   "booking": 70,
    "cash": 2,
    "nocash": 6,
-   "swimsuit": 10,
-   "notattoo": 1
+   "swimsuit": 15,
+   "notattoo": 2
   }
  },
  "hush": {
@@ -263,59 +263,59 @@
    "buttons": [
     [
      "italian",
-     842
+     850
     ],
     [
      "french",
-     535
+     546
     ],
     [
      "washoku",
-     490
+     499
     ],
     [
      "izakaya",
-     460
+     463
     ],
     [
      "teishoku",
-     429
+     435
     ],
     [
      "steak",
-     419
-    ],
-    [
-     "sonota",
-     417
-    ],
-    [
-     "kaisen",
-     376
+     432
     ],
     [
      "yoshoku",
-     376
+     386
+    ],
+    [
+     "kaisen",
+     375
+    ],
+    [
+     "sonota",
+     340
     ],
     [
      "cafe",
-     256
+     261
     ],
     [
      "ramen",
-     253
+     255
     ],
     [
      "sushi",
-     249
+     245
     ],
     [
      "yakiniku",
-     242
+     245
     ],
     [
      "hotel",
-     233
+     237
     ],
     [
      "chuka",
@@ -323,11 +323,11 @@
     ],
     [
      "kyodo",
-     205
+     216
     ],
     [
      "kakkoku",
-     148
+     159
     ],
     [
      "curry",
@@ -335,31 +335,31 @@
     ],
     [
      "yakitori",
-     133
+     136
     ],
     [
      "tonkatsu",
-     112
+     114
     ],
     [
      "tempura",
-     101
-    ],
-    [
-     "unagi",
-     100
+     103
     ],
     [
      "soba",
-     99
+     102
+    ],
+    [
+     "unagi",
+     101
     ],
     [
      "nabe",
-     97
+     101
     ],
     [
      "udon",
-     86
+     88
     ],
     [
      "gyoza",
@@ -387,11 +387,11 @@
     ],
     [
      "jingisukan",
-     15
+     16
     ],
     [
      "kushikatsu",
-     13
+     14
     ],
     [
      "okinawa",
@@ -403,7 +403,7 @@
     ],
     [
      "champon",
-     5
+     6
     ],
     [
      "takoyaki",
@@ -416,67 +416,67 @@
    "buttons": [
     [
      "parfait",
-     1402
+     1472
     ],
     [
      "cafemeshi",
-     817
-    ],
-    [
-     "sonota-c",
-     607
+     851
     ],
     [
      "coffee",
-     514
+     540
     ],
     [
      "kissa",
-     444
+     456
     ],
     [
      "terrace",
-     428
+     452
+    ],
+    [
+     "sonota-c",
+     443
     ],
     [
      "bakery",
-     288
-    ],
-    [
-     "pancake",
-     257
+     307
     ],
     [
      "morning",
-     256
+     266
+    ],
+    [
+     "pancake",
+     264
     ],
     [
      "matcha",
-     220
+     227
     ],
     [
      "kominka",
-     217
-    ],
-    [
-     "tea",
-     171
+     221
     ],
     [
      "yoru",
-     171
+     182
+    ],
+    [
+     "tea",
+     172
     ],
     [
      "dengen",
-     152
+     161
     ],
     [
      "chain",
-     141
+     139
     ],
     [
      "hon",
-     103
+     108
     ]
    ]
   },
@@ -485,23 +485,23 @@
    "buttons": [
     [
      "sauna",
-     766
+     776
     ],
     [
      "onsen",
-     360
+     361
     ],
     [
      "super",
-     250
+     254
     ],
     [
      "kashikiri",
-     177
+     179
     ],
     [
      "roten",
-     173
+     174
     ],
     [
      "shinya",
@@ -509,7 +509,7 @@
     ],
     [
      "sento",
-     88
+     90
     ],
     [
      "higaeri",
@@ -517,7 +517,7 @@
     ],
     [
      "sonota-b",
-     32
+     21
     ]
    ]
   }

@@ -22,7 +22,7 @@
     "leaf": "places-cafes",
     "id": "bakery",
     "shops": 5,
-    "lift": 2.87
+    "lift": 2.69
    }
   ]
  },
@@ -63,19 +63,19 @@
     "leaf": "places-cafes",
     "id": "dengen",
     "shops": 4,
-    "lift": 3.45
-   },
-   {
-    "leaf": "places-dining",
-    "id": "chuka",
-    "shops": 4,
     "lift": 3.26
    },
    {
     "leaf": "places-bathhouses",
     "id": "sento",
     "shops": 4,
-    "lift": 3.08
+    "lift": 3.01
+   },
+   {
+    "leaf": "places-dining",
+    "id": "kakkoku",
+    "shops": 3,
+    "lift": 3.41
    }
   ]
  }

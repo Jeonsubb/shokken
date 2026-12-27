@@ -157,6 +157,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 .tk-rows > div { display: grid; grid-template-columns: 62px 1fr; align-items: baseline; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
 .tk-rows dt { font-size: 14px; color: var(--dim); }
 .tk-rows .won { display: inline-block; color: var(--dim); }
+.tk-from { margin-top: 6px; font-size: 14px; color: var(--dim); }
 .mn, .alt { display: block; }
 .mn small { display: inline-block; font-size: 14px; color: var(--dim); }
 .tk-say { margin-top: 12px; }
@@ -165,7 +166,7 @@ button:disabled { cursor: default; opacity: 0.45; }
 .tk-say blockquote::after { content: "”"; }
 .tk-say mark { padding: 1px 2px; background: var(--men); color: inherit; font-weight: 700; }
 .tk-say figcaption { font-size: 14px; color: var(--dim); }
-.tk-say figcaption .link, .tk-say figcaption a { display: inline-flex; align-items: center; min-height: 44px; margin-left: 4px; color: var(--ink); font-weight: 700; }
+.tk-say figcaption .link, .tk-say figcaption a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 4px; color: var(--ink); font-weight: 700; }
 .tk-ko { line-height: 1.6; }
 .tk-gloss { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--dim); }
 .tk-gloss > span { display: inline-block; margin-right: 10px; }
@@ -381,7 +382,7 @@ code { font: 0.94em ui-monospace, Menlo, Consolas, monospace; }
   .js .machine .tray:not(.is-open) .ticket { padding-bottom: 4px; -webkit-mask: none; mask: none; cursor: pointer; }
   .js .machine .tray:not(.is-open) .tk-body { padding-top: 7px; }
   .js .machine .tray:not(.is-open) .tk-must { padding: 4px 14px; }
-  .js .machine .tray:not(.is-open) :is(.tk-ai, .tk-again, .tk-rows, .tk-bare, .tk-say, .tk-gloss, .tk-foot) { display: none; }
+  .js .machine .tray:not(.is-open) :is(.tk-ai, .tk-again, .tk-rows, .tk-from, .tk-bare, .tk-say, .tk-gloss, .tk-foot) { display: none; }
   .js .machine .tray:not(.is-open) .tk-name { font-size: 20px; }
   .js .machine .tray:not(.is-open) .tk-name small { font-size: 14px; }
   .js .machine .tray:not(.is-open) :is(.tk-name, .tk-name small, .tk-brief) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

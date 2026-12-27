@@ -523,7 +523,7 @@
   "747b7e65b",
   "Ledian Spa EBISU",
   "jp-tokyo-shibuya",
-  "sauna",
+  "super",
   0,
   0
  ],
@@ -763,7 +763,7 @@
   "794f9679c",
   "BROOKLYN ROASTING COMPANY なんばEKIKAN店",
   "jp-osaka-namba",
-  "sonota-c",
+  "cafemeshi",
   0,
   "BROOKLYN ROASTING COMPANY 난바 EKIKAN점"
  ],
@@ -771,7 +771,7 @@
   "7e0aeb51c",
   "エルマーズグリーンカフェ インザパーク",
   "jp-osaka-namba",
-  "sonota-c",
+  "parfait",
   0,
   "엘마즈 그린 카페 인자 파크"
  ],
@@ -1377,11 +1377,11 @@
  ],
  [
   "d221b302",
-  "株式会社オペレーションファクトリー 心斎橋 ライム",
+  "心斎橋 ライム",
   "jp-osaka-namba",
   "italian",
   0,
-  "주식회사 오퍼레이션 팩토리 신사이바시 라임"
+  "신사이바시 라임"
  ],
  [
   "b0ca7165",
@@ -1491,7 +1491,7 @@
   "3f1e1aa1",
   "XIRINGUITO Escribà",
   "jp-tokyo-shibuya",
-  "kaisen",
+  "kakkoku",
   0,
   0
  ],
@@ -1667,7 +1667,7 @@
   "65715fc1",
   "宮崎料理 万作 渋谷ヒカリエ店",
   "jp-tokyo-shibuya",
-  "sonota",
+  "yakitori",
   0,
   "미야자키 요리 만사쿠 시부야 히카리에점"
  ],

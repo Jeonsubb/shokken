@@ -43,9 +43,9 @@
   "answers": 41,
   "shops": 210,
   "by_leaf": {
-   "places-bathhouses": 33,
+   "places-dining": 100,
    "places-cafes": 77,
-   "places-dining": 100
+   "places-bathhouses": 33
   }
  },
  "sample": true

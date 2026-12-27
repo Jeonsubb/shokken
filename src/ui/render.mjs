@@ -62,7 +62,7 @@ const FIRM = { Google: '구글' };
 const sameFirm = (t, c) => { const f = [...new Set(t.ai.map((i) => c.ed.ais[i].provider))]; return t.n > 1 && f.length === 1 ? ` (모두 ${FIRM[f[0]] || f[0]} AI예요)` : ''; };
 const mustOf = (t) => (t.must || []).map((id) => sayOf(id, t.word?.[id]));
 /** 띠에 적는 근거의 크기: 이 가게를 말한 답 몇 편 가운데 몇 편이 그렇게 적었나. 다른 동네 답에서 옮겨 적은 것은 어느 동네 답인지 적는다 */
-const toldBy = (t, id, c) => { const kin = t.kin?.find((k) => k.id === id); if (kin) return `${c.region(kin.region)?.name_ko || ''} 답`; const n = t.by?.[id]; return !n ? '' : t.told === 1 ? '답 한 편' : n === t.told ? `답 ${n}편 모두` : `답 ${t.told}편 중 ${n}편`; };
+const toldBy = (t, id, c) => { const kin = t.kin?.find((k) => k.id === id); if (kin) return kin.past ? `${c.lastDay} 답` : `${c.region(kin.region)?.name_ko || ''} 답`; const n = t.by?.[id]; return !n ? '' : t.told === 1 ? '답 한 편' : n === t.told ? `답 ${n}편 모두` : `답 ${t.told}편 중 ${n}편`; };
 /** 빼고 뽑기: 모르고 가면 돌아서는 집을 미리 빼는 단추. 한 번 고르면 다른 동네에서도 그대로다. 첫 단추(her)는 거꾸로 여성도 들어간다고 적힌 곳만 남긴다 */
 export const SIFT = [['her', '여성도 되는 곳만', null], ['men', '남성 전용', ['men', 'mensister']], ['days', '여성 요일제', ['ladiesday', 'byday']], ['women', '여성 전용', ['women']], ['age', '나이 제한', ['age']], ['booking', '예약 필수', ['booking']], ['cash', '현금만', ['cash']]];
 const forHer = (t) => !!t.who || !!t.must?.some((id) => id === 'women' || id === 'mixedw');
@@ -78,7 +78,7 @@ const yenHtml = (b, rate) => { const x = budgetText(b, rate); return `${x.yen} <
 export const priceText = (t, rate) => (t.meals ? `점심 ${budgetText(t.meals.day, rate).yen}, 저녁 ${budgetText(t.meals.night, rate).yen}` : t.budget ? budgetText(t.budget, rate).yen : '');
 
 /** 답에 이름만 나온 집. 가게 이름에만 음식 이름이 있는 집도 여기에 든다 */
-const nameOnly = (t) => !t.quotes.length && !t.kin?.length && !t.must?.length && !(t.dish || []).some((d) => d[1]) && !(t.budget || t.meals || accessText(t.access) || t.hours || t.differ || t.closed || t.pause || t.menu.length || t.labels.some((id) => LABEL[id]));
+const nameOnly = (t) => !t.quotes.length && !t.quote0 && !t.menu0 && !t.kin?.length && !t.must?.length && !(t.dish || []).some((d) => d[1]) && !(t.budget || t.meals || accessText(t.access) || t.hours || t.differ || t.closed || t.pause || t.menu.length || t.labels.some((id) => LABEL[id]));
 /** 식권 한 장. all 이면 AI 마다 한 문장씩 모두 보인다(가게 쪽) */
 export function ticket(t, c, { all = false, heading = 'h3' } = {}) {
   const region = c.region(t.region), main = kindText(t)[0];
@@ -87,8 +87,8 @@ export function ticket(t, c, { all = false, heading = 'h3' } = {}) {
   const ais = t.ai.map((i) => c.ed.ais[i].name).join(', ');
   const rest = !t.closed ? '' : /(?:요일|공휴일)$/.test(t.closed) ? `${t.closed}에 쉼` : t.closed === '정해진 요일 없음' ? '쉬는 날은 그때그때 다름' : t.closed;
   // 답이 「」로 묶어 적은 메뉴가 먼저, 그다음은 답에 나온 음식 이름(목욕은 시설 이름). 같은 음식을 두 번 적지 않는다
-  const dish = (t.dish || []).map(([id]) => BUTTON[id]).filter((d) => !t.menu.some((m) => d.re.test(m.ja))).slice(0, 6), bath = t.leaf === 'places-bathhouses';
-  const menu = t.menu.map((m) => (m.ko ? `<span class="mn">${esc(m.ko)} <small lang="ja">${esc(m.ja)}</small></span>` : `<span class="mn" lang="ja">${esc(m.ja)}</span>`)).join('') + (dish.length ? `<span class="mn">${dish.map((d, i) => `<a href="${c.base}/d/${d.id}/">${esc(d.ko)}</a> <small lang="ja">${esc(d.ja)}${i < dish.length - 1 ? ',' : ''}</small>`).join(' ')}</span>` : '');
+  const menus = t.menu0 || t.menu, dish = [...new Set([...(t.dish0 || []), ...(t.dish || []).map(([id]) => id)])].map((id) => BUTTON[id]).filter((d) => d && !menus.some((m) => d.re.test(m.ja))).slice(0, 6), bath = t.leaf === 'places-bathhouses';
+  const menu = menus.map((m) => (m.ko ? `<span class="mn">${esc(m.ko)} <small lang="ja">${esc(m.ja)}</small></span>` : `<span class="mn" lang="ja">${esc(m.ja)}</span>`)).join('') + (dish.length ? `<span class="mn">${dish.map((d, i) => `${c.hasDish(d.id) ? `<a href="${c.base}/d/${d.id}/">${esc(d.ko)}</a>` : esc(d.ko)} <small lang="ja">${esc(d.ja)}${i < dish.length - 1 ? ',' : ''}</small>`).join(' ')}</span>` : '');
   const time = (t.differ ? `답마다 달라요${[...t.differ, rest].filter(Boolean).map((h) => `<span class="alt">${tie(h)}</span>`).join('')}` : tie([t.hours, rest].filter(Boolean).join(', '))) + (t.pause ? `<span class="alt">청소 시간 ${esc(t.pause)}</span>` : '');
   const told = [
     t.meals ? `<div><dt>값</dt><dd><span class="alt">점심 ${yenHtml(t.meals.day, c.fx.rate)}</span><span class="alt">저녁 ${yenHtml(t.meals.night, c.fx.rate)}</span></dd></div>` : b ? `<div><dt>값</dt><dd>${yenHtml(t.budget, c.fx.rate)}</dd></div>` : '',
@@ -97,15 +97,21 @@ export function ticket(t, c, { all = false, heading = 'h3' } = {}) {
     menu ? `<div><dt>${bath ? '있는 것' : '메뉴'}</dt><dd>${menu}</dd></div>` : '',
     labels.length ? `<div><dt>이런 집</dt><dd>${esc(labels.join(', '))}</dd></div>` : '',
   ].join('');
-  const quotes = (all ? t.quotes : t.quotes.slice(0, 1)).map((q) => `<figure class="tk-say"><blockquote lang="ja">${marked(q.ja, t)}</blockquote><figcaption>${esc(c.ed.ais[q.ai].name)}의 답에서 <button type="button" class="link" data-tr>우리말로 보기</button></figcaption></figure>`).join('') + (t.kin || []).map((q) => { const at = c.region(q.region)?.name_ko || ''; return `<figure class="tk-say"><blockquote lang="ja">${marked(q.ja, t)}</blockquote><figcaption>${esc(at)}${josa(at, '을', '를')} 물었을 때 ${esc(c.ed.ais[q.ai].name)}의 답에서 <button type="button" class="link" data-tr>우리말로 보기</button></figcaption></figure>`; }).join('');
-  const words = t.gloss.filter((g) => !(g.mean === g.ko && kindText(t).some((k) => k.ko === g.ko)) && ![...t.menu, ...dish].some((m) => m.ko && m.ja === g.ja)); // 버튼 이름과 같은 낱말(サウナ 사우나), 바로 위 메뉴에 우리말로 적은 낱말은 풀지 않는다
-  const gloss = words.length && t.quotes.length ? `<p class="tk-gloss">${words.map((g) => `<span>${ja(g.ja)} ${esc(g.ko)}${g.mean === g.ko ? '' : `, ${esc(g.mean)}`}</span>`).join(' ')}</p>` : '';
+  const say = (q, whose) => `<figure class="tk-say"><blockquote lang="ja">${marked(q.ja, t)}</blockquote><figcaption>${whose} ${esc(q.by || c.ed.ais[q.ai].name)}의 답에서 <button type="button" class="link" data-tr>우리말로 보기</button></figcaption></figure>`.replace('<figcaption> ', '<figcaption>');
+  const asked = (region) => { const at = region ? c.region(region)?.name_ko || '' : ''; return region ? `${esc(at)}${josa(at, '을', '를')} 물었을 때` : `${c.lastDay}에 물었을 때`; };
+  const quotes = (all ? t.quotes : t.quotes.slice(0, 1)).map((q) => say(q, '')).join('') + (t.quote0 ? say(t.quote0, asked(t.from.quote === 'past' ? null : t.from.quote)) : '') + (t.kin || []).filter((q, i, l) => l.findIndex((x) => x.ja === q.ja) === i).map((q) => say(q, asked(q.past ? null : q.region))).join('');
+  const words = t.gloss.filter((g) => !(g.mean === g.ko && kindText(t).some((k) => k.ko === g.ko)) && ![...menus, ...dish].some((m) => m.ko && m.ja === g.ja)); // 버튼 이름과 같은 낱말(サウナ 사우나), 바로 위 메뉴에 우리말로 적은 낱말은 풀지 않는다
+  const gloss = words.length && (t.quotes.length || t.quote0) ? `<p class="tk-gloss">${words.map((g) => `<span>${ja(g.ja)} ${esc(g.ko)}${g.mean === g.ko ? '' : `, ${esc(g.mean)}`}</span>`).join(' ')}</p>` : '';
   const bare = nameOnly(t);
   // 목욕 쪽은 누가 들어가는지를 늘 적는다. 답에 말이 없으면 없다고 적어야 남성 전용인 줄 모르고 가지 않는다.
   // 동네 목욕탕(銭湯)은 식권을 세어 보니 남성 전용이 거의 없어서 남성 전용 이야기를 꺼내지 않는다
   const who = t.leaf === 'places-bathhouses' && !bare && !t.must?.some((m) => SEX.includes(m) || m === 'samesex') ? `<div><dt>남녀</dt><dd>${WHO[t.who]?.ko || `답에 없어요. ${t.tags.includes('sento') ? '' : '남성 전용일 수도 있으니 '}지도에서 먼저 확인하세요`}</dd></div>` : '';
+  // 이번 답에 없어 이웃 동네나 지난 측정의 답에서 가져온 칸은 어느 답인지 표 아래에 적는다
+  const cells = { who: who && '남녀', price: '값', access: '가는 길', hours: '여는 때', menu: bath ? '있는 것' : '메뉴', labels: '이런 집' }, srcs = {};
+  for (const [k, cell] of Object.entries(cells)) if (cell && t.from?.[k]) (srcs[t.from[k]] ||= []).push(cell);
+  const taken = Object.entries(srcs).map(([s, l]) => { const at = s === 'past' ? '' : c.region(s)?.name_ko || ''; return `${l.join(', ')}${josa(l.at(-1), '은', '는')} ${at ? `${esc(at)}${josa(at, '을', '를')} 물은 답` : `${c.lastDay} 답`}에서 가져왔어요.`; }).join(' ');
   const rows = who + told, no = siftOf(t);
-  const data = { id: t.id, name: t.name, read: t.read || '', leaf: t.leaf, region: t.region, rko: region.name_ko, rja: region.name_ja, kind: main?.ko || '', menu: [...t.menu, ...dish.filter((d) => canOrder(d.id)).map(({ ko, ja: name }) => ({ ja: name, ko }))], ...(t.must?.length ? { must: mustOf(t), ask: t.must.includes('booking') ? 'walkin' : '' } : {}), url: ticketPath(t) };
+  const data = { id: t.id, name: t.name, read: t.read || '', leaf: t.leaf, region: t.region, rko: region.name_ko, rja: region.name_ja, kind: main?.ko || '', menu: [...menus, ...dish.filter((d) => canOrder(d.id)).map(({ ko, ja: name }) => ({ ja: name, ko }))], ...(t.must?.length ? { must: mustOf(t), ask: t.must.includes('booking') ? 'walkin' : '' } : {}), url: ticketPath(t) };
   // 휴대폰에서 접혀 있을 때만 보이는 한 줄. 넘겨 보며 고를 때 쓴다
   const brief = [`AI ${t.n}곳 추천`, t.meals ? `점심 ${budgetText(t.meals.day, c.fx.rate).yen}` : b?.yen, t.access?.min != null ? `${t.access.ko || '역'} ${t.access.min}분` : ''].filter(Boolean).join(', ');
   return `<li class="ticket" id="t-${t.id}" data-tags="${t.tags.join(' ')}"${no.length ? ` data-no="${no.join(' ')}"` : ''}${bare ? ' data-bare' : t.thin ? ' data-thin' : ''}${t.same ? ` data-same="${t.same}"` : ''} data-t='${esc(JSON.stringify(data))}'>
@@ -115,7 +121,7 @@ ${top(t, c)}
 <p class="tk-brief" aria-hidden="true">${esc(brief)}</p>
 <p class="tk-ai"><b>AI ${t.n}곳이 추천</b> ${esc(ais)}${sameFirm(t, c)}</p>
 ${t.again && c.lastDay ? `<p class="tk-again">${c.lastDay} 측정의 답에도 나온 집이에요</p>` : ''}
-${rows ? `<dl class="tk-rows">${rows}</dl>` : ''}${bare ? `<p class="tk-bare">${t.lost ? '답에서 이 집 이야기를 찾아내지 못했어요. GenRank.com에서 답을 먼저 보세요.' : '답에 이름만 나온 집이에요. 지도에서 사진과 후기를 먼저 보세요.'}</p>` : ''}
+${rows ? `<dl class="tk-rows">${rows}</dl>` : ''}${taken ? `<p class="tk-from">${taken}</p>` : ''}${bare ? `<p class="tk-bare">${t.lost ? '답에서 이 집 이야기를 찾아내지 못했어요. GenRank.com에서 답을 먼저 보세요.' : '답에 이름만 나온 집이에요. 지도에서 사진과 후기를 먼저 보세요.'}</p>` : ''}
 ${quotes}${gloss}
 <p class="tk-foot"><a href="${esc(mapUrl(t.name, region))}" rel="noopener">지도에서 찾기</a> <a href="${esc(grEntity(t.slug))}" rel="noopener">GenRank.com에서 보기</a> <span>${esc(c.weekText)}</span></p>
 </div>

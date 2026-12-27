@@ -15,19 +15,19 @@
    "leaf": "places-cafes",
    "id": "dengen",
    "shops": 4,
-   "lift": 3.45
-  },
-  {
-   "leaf": "places-dining",
-   "id": "chuka",
-   "shops": 4,
    "lift": 3.26
   },
   {
    "leaf": "places-bathhouses",
    "id": "sento",
    "shops": 4,
-   "lift": 3.08
+   "lift": 3.01
+  },
+  {
+   "leaf": "places-dining",
+   "id": "kakkoku",
+   "shops": 3,
+   "lift": 3.41
   }
  ],
  "week": "2026-11-29",
@@ -263,62 +263,67 @@
    [
     "izakaya",
     5,
-    1.97
+    1.95
    ],
    [
     "french",
     5,
-    1.69
+    1.66
    ],
    [
     "italian",
     5,
-    1.07
-   ],
-   [
-    "chuka",
-    4,
-    3.26
+    1.06
    ],
    [
     "washoku",
     4,
-    1.48
+    1.45
+   ],
+   [
+    "kakkoku",
+    3,
+    3.41
+   ],
+   [
+    "chuka",
+    3,
+    2.45
    ],
    [
     "hotel",
     3,
-    2.33
-   ],
-   [
-    "kaisen",
-    3,
-    1.44
+    2.29
    ],
    [
     "steak",
     3,
-    1.3
-   ],
-   [
-    "kakkoku",
-    2,
-    2.45
+    1.26
    ],
    [
     "yakiniku",
     2,
-    1.5
+    1.48
    ],
    [
     "cafe",
     2,
-    1.41
+    1.39
+   ],
+   [
+    "kaisen",
+    2,
+    0.97
    ],
    [
     "teishoku",
     2,
-    0.84
+    0.83
+   ],
+   [
+    "yakitori",
+    1,
+    1.33
    ],
    [
     "curry",
@@ -326,103 +331,103 @@
     1.27
    ],
    [
-    "yoshoku",
+    "kyodo",
     1,
-    0.48
+    0.84
    ],
    [
-    "sonota",
+    "yoshoku",
     1,
-    0.43
+    0.47
    ]
   ],
   "places-cafes": [
    [
     "parfait",
     14,
-    1.31
+    1.25
    ],
    [
     "terrace",
     5,
-    1.53
+    1.45
    ],
    [
     "dengen",
     4,
-    3.45
+    3.26
    ],
    [
     "tea",
     4,
-    3.07
+    3.05
    ],
    [
     "kissa",
     4,
-    1.18
+    1.15
    ],
    [
     "coffee",
     4,
-    1.02
+    0.97
    ],
    [
     "yoru",
     3,
-    2.3
+    2.16
    ],
    [
     "bakery",
     3,
-    1.37
+    1.28
    ],
    [
     "chain",
     2,
-    1.86
+    1.89
    ],
    [
     "pancake",
     2,
-    1.02
+    0.99
    ],
    [
     "cafemeshi",
     2,
-    0.32
+    0.31
    ],
    [
     "hon",
     1,
-    1.27
+    1.21
    ],
    [
     "matcha",
     1,
-    0.6
+    0.58
    ]
   ],
   "places-bathhouses": [
    [
     "sauna",
     12,
-    1.06
+    1.05
    ],
    [
     "sento",
     4,
-    3.08
+    3.01
    ],
    [
     "super",
     4,
-    1.08
+    1.07
    ],
    [
     "kashikiri",
     3,
-    1.15
+    1.13
    ],
    [
     "onsen",
@@ -437,2010 +442,11 @@
    [
     "sonota-b",
     1,
-    2.12
+    3.22
    ]
   ]
  },
  "shops": [
-  {
-   "slug": "渋谷saunas-jp-tokyo-shibuya",
-   "name": "渋谷SAUNAS",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    1,
-    2,
-    3,
-    4
-   ],
-   "n": 4,
-   "tags": [
-    "sauna",
-    "super"
-   ],
-   "must": [],
-   "labels": [
-    "gyoretsu"
-   ],
-   "menu": [],
-   "dish": [
-    [
-     "mizuburo",
-     3
-    ],
-    [
-     "gaikiyoku",
-     2
-    ],
-    [
-     "manga",
-     2
-    ],
-    [
-     "aufguss",
-     1
-    ]
-   ],
-   "budget": {
-    "lo": 3200,
-    "hi": 3900,
-    "open": false
-   },
-   "access": {
-    "station": "渋谷駅",
-    "min": 3,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "who": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "漫画『サ道』の著者・タナカカツキ氏が総合プロデュースを手掛けた、サウナ好きの聖地とも言える大型施設。"
-    },
-    {
-     "ai": 1,
-     "ja": "漫画『サ道』のタナカカツキ氏プロデュース。"
-    },
-    {
-     "ai": 2,
-     "ja": "平日3,200円、土日祝・特定日3,900円で、男女で使うエリアが日替わりです。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "サウナ",
-     "ko": "사우나",
-     "mean": "사우나"
-    }
-   ],
-   "read": "시부야 SAUNAS",
-   "again": true,
-   "id": "3643bb9cb"
-  },
-  {
-   "slug": "改良湯-jp-tokyo-shibuya",
-   "name": "改良湯",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    1,
-    2,
-    3,
-    4
-   ],
-   "n": 4,
-   "tags": [
-    "sento",
-    "sauna"
-   ],
-   "must": [],
-   "labels": [
-    "jimoto",
-    "shinise"
-   ],
-   "menu": [],
-   "dish": [
-    [
-     "tansan",
-     2
-    ],
-    [
-     "loyly",
-     1
-    ],
-    [
-     "mizuburo",
-     1
-    ]
-   ],
-   "budget": {
-    "lo": 600,
-    "hi": 600,
-    "open": false
-   },
-   "access": {
-    "station": "渋谷駅",
-    "min": 10,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": "토요일",
-   "who": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "創業1916年の老舗でありながら、モダンでアーティスティックに生まれ変わった大人気の“デザイナーズ銭湯”。"
-    },
-    {
-     "ai": 1,
-     "ja": "軟水を使ったお風呂や炭酸泉、オートロウリュ付きサウナを楽しめる、おしゃれにリニューアルされた老舗の街の銭湯。"
-    },
-    {
-     "ai": 4,
-     "ja": "サウナ道場と並び、地元で人気の施設です。"
-    },
-    {
-     "ai": 2,
-     "ja": "入浴料600円+サウナ550円で、炭酸泉などのお風呂もあります。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "老舗",
-     "ko": "시니세",
-     "mean": "오래된 집"
-    },
-    {
-     "ja": "銭湯",
-     "ko": "센토",
-     "mean": "동네 목욕탕"
-    }
-   ],
-   "read": "카이료유",
-   "again": true,
-   "id": "3826343fb"
-  },
-  {
-   "slug": "渋谷笹塚温泉-栄湯-jp-tokyo-shibuya",
-   "name": "渋谷笹塚温泉 栄湯",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    2,
-    4
-   ],
-   "n": 2,
-   "tags": [
-    "onsen",
-    "sento",
-    "super"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": {
-    "lo": 1100,
-    "hi": 1100,
-    "open": false
-   },
-   "access": {
-    "station": "笹塚駅",
-    "min": 4,
-    "ko": "사사즈카역"
-   },
-   "hours": null,
-   "closed": "수·목요일",
-   "who": null,
-   "quotes": [
-    {
-     "ai": 2,
-     "ja": "渋谷駅前からは少し離れますが、「温浴」も重視したい人向きです。"
-    }
-   ],
-   "gloss": [],
-   "read": "시부야 사사즈카 온천 사카에유",
-   "again": true,
-   "id": "9e343106b"
-  },
-  {
-   "slug": "てっぺんサウナ道場-jp-tokyo-shibuya",
-   "name": "てっぺんサウナ道場",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    2,
-    4
-   ],
-   "n": 2,
-   "tags": [
-    "sauna",
-    "shinya",
-    "onsen"
-   ],
-   "must": [
-    "men"
-   ],
-   "word": {
-    "men": "男性専用"
-   },
-   "told": 2,
-   "by": {
-    "men": 2
-   },
-   "labels": [
-    "shinya",
-    "ekichika"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": {
-    "lo": 1200,
-    "hi": 1200,
-    "open": true
-   },
-   "access": {
-    "station": "渋谷駅",
-    "min": 5,
-    "ko": "시부야역"
-   },
-   "hours": "24시간",
-   "closed": null,
-   "pause": "9:00~12:00",
-   "quotes": [
-    {
-     "ai": 2,
-     "ja": "24時間営業ですが、男性専用です。"
-    }
-   ],
-   "gloss": [],
-   "read": "텟펜 사우나 도조",
-   "again": true,
-   "id": "c1ddbc8ab"
-  },
-  {
-   "slug": "天空のアジト-マルシンスパ-jp-tokyo-shibuya",
-   "name": "天空のアジト マルシンスパ",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3,
-    4
-   ],
-   "n": 2,
-   "tags": [
-    "shinya",
-    "sauna"
-   ],
-   "must": [
-    "men"
-   ],
-   "word": {
-    "men": "男性専用"
-   },
-   "told": 2,
-   "by": {
-    "men": 2
-   },
-   "labels": [
-    "shinya",
-    "nagame"
-   ],
-   "menu": [],
-   "dish": [
-    [
-     "loyly",
-     1
-    ],
-    [
-     "mizuburo",
-     1
-    ],
-    [
-     "gaikiyoku",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": null,
-   "hours": "24시간",
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "ビルの最上階にあり、男性専用のコンパクトながらこだわりが詰まった空間。"
-    },
-    {
-     "ai": 4,
-     "ja": "24時間営業で、宿泊も可能な男性専用施設です。"
-    }
-   ],
-   "gloss": [],
-   "read": "텐쿠노 아지토 마루신스파",
-   "again": true,
-   "id": "228a97ebb"
-  },
-  {
-   "slug": "オールドルーキーサウナ渋谷忠犬ハチ公口店-jp-tokyo-shibuya",
-   "name": "オールドルーキーサウナ渋谷忠犬ハチ公口店",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "sauna"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 3,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "who": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "2025年3月にリニューアルしたばかりの新しいサウナ施設で、「限界ぎりぎり」まで水温を下げられるチラー(冷却装置)が特徴です。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "サウナ",
-     "ko": "사우나",
-     "mean": "사우나"
-    }
-   ],
-   "read": "올드 루키 사우나 시부야 추켄 하치 코구치점",
-   "again": true,
-   "id": "0829548bb"
-  },
-  {
-   "slug": "dogen-sauna-stay-jp-tokyo-shibuya",
-   "name": "Dogen Sauna & Stay",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    1
-   ],
-   "n": 1,
-   "tags": [
-    "sento",
-    "kashikiri",
-    "sauna"
-   ],
-   "must": [
-    "men"
-   ],
-   "word": {
-    "men": "男性専用"
-   },
-   "told": 1,
-   "by": {
-    "men": 1
-   },
-   "labels": [
-    "koshitsu"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 3,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 1,
-     "ja": "道玄坂にある「銭湯以上、個室サウナ未満」をコンセプトにした本格男性専用サウナ&カプセルホテル。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "銭湯",
-     "ko": "센토",
-     "mean": "동네 목욕탕"
-    },
-    {
-     "ja": "個室",
-     "ko": "고시츠",
-     "mean": "방"
-    },
-    {
-     "ja": "サウナ",
-     "ko": "사우나",
-     "mean": "사우나"
-    }
-   ],
-   "read": null,
-   "again": true,
-   "id": "7afa7d11b"
-  },
-  {
-   "slug": "サウナ道場-jp-tokyo-shibuya",
-   "name": "サウナ道場",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "sauna"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "loyly",
-     1
-    ],
-    [
-     "aufguss",
-     1
-    ],
-    [
-     "mizuburo",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "who": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "独自のオートロウリュや熱波サービスがあり、短時間で一気に「ととのう」ことができます。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "ロウリュ",
-     "ko": "로우류",
-     "mean": "달군 돌에 물을 부어 김을 내는 것"
-    },
-    {
-     "ja": "ととのう",
-     "ko": "토토노우",
-     "mean": "사우나와 냉탕을 오간 뒤 몸이 풀리는 느낌"
-    }
-   ],
-   "read": "사우나 도조",
-   "again": true,
-   "id": "0b0ab066b"
-  },
-  {
-   "slug": "ledian-spa-ebisu-jp-tokyo-shibuya",
-   "name": "Ledian Spa EBISU",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    1
-   ],
-   "n": 1,
-   "tags": [
-    "sauna",
-    "super"
-   ],
-   "must": [
-    "swimsuit"
-   ],
-   "word": {
-    "swimsuit": "水着着用"
-   },
-   "told": 1,
-   "by": {
-    "swimsuit": 1
-   },
-   "labels": [
-    "ekichika"
-   ],
-   "menu": [],
-   "dish": [
-    [
-     "mizuburo",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": {
-    "station": "恵比寿駅",
-    "min": null,
-    "near": "近く",
-    "ko": "에비스역"
-   },
-   "hours": null,
-   "closed": null,
-   "who": null,
-   "quotes": [
-    {
-     "ai": 1,
-     "ja": "恵比寿駅近くにある、80°C〜110°Cの選べるサウナ室やシングル水風呂を備えた水着着用のハイエンドスパ。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "サウナ",
-     "ko": "사우나",
-     "mean": "사우나"
-    },
-    {
-     "ja": "水風呂",
-     "ko": "미즈부로",
-     "mean": "냉탕"
-    }
-   ],
-   "read": null,
-   "again": true,
-   "id": "747b7e65b"
-  },
-  {
-   "slug": "saunatherapy-jp-tokyo-shibuya",
-   "name": "SaunaTherapy",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "sauna",
-    "kashikiri"
-   ],
-   "must": [
-    "women"
-   ],
-   "word": {
-    "women": "女性専用"
-   },
-   "told": 1,
-   "by": {
-    "women": 1
-   },
-   "labels": [
-    "koshitsu"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": {
-    "station": "表参道駅",
-    "min": 5,
-    "ko": "오모테산도역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "アロマとサウナで心身を整える完全個室の女性専用施設で、表参道駅から徒歩5分ほどです。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "サウナ",
-     "ko": "사우나",
-     "mean": "사우나"
-    },
-    {
-     "ja": "個室",
-     "ko": "고시츠",
-     "mean": "방"
-    }
-   ],
-   "read": null,
-   "again": true,
-   "id": "5a3fe81ab"
-  },
-  {
-   "slug": "sauna-passion-jp-tokyo-shibuya",
-   "name": "SAUNA PASSION",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "sonota-b"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 1,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "who": "both",
-   "quotes": [],
-   "gloss": [],
-   "read": null,
-   "again": true,
-   "id": "19fc8305b"
-  },
-  {
-   "slug": "文化浴泉-jp-tokyo-shibuya",
-   "name": "文化浴泉",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "sento",
-    "sauna"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "mizuburo",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "who": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "リニューアルされた浴室は暗めの落ち着いた照明で、音楽が流れる洗練された雰囲気。"
-    }
-   ],
-   "gloss": [],
-   "read": "분카요쿠센",
-   "again": false,
-   "id": "2c5b9b61b"
-  },
-  {
-   "slug": "ひとりサウナプラス-jp-tokyo-shibuya",
-   "name": "ひとりサウナプラス",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "sauna",
-    "kashikiri"
-   ],
-   "must": [],
-   "labels": [
-    "koshitsu"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "who": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "完全個室のプライベートサウナで、他の利用者を気にせず「ととのう」ことができます。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [
-    {
-     "ja": "個室",
-     "ko": "고시츠",
-     "mean": "방"
-    },
-    {
-     "ja": "サウナ",
-     "ko": "사우나",
-     "mean": "사우나"
-    },
-    {
-     "ja": "ととのう",
-     "ko": "토토노우",
-     "mean": "사우나와 냉탕을 오간 뒤 몸이 풀리는 느낌"
-    }
-   ],
-   "read": "히토리 사우나 플러스",
-   "again": true,
-   "id": "0ebf701ab"
-  },
-  {
-   "slug": "ドーミーインpremium渋谷神宮前-jp-tokyo-shibuya",
-   "name": "ドーミーインPREMIUM渋谷神宮前",
-   "leaf": "places-bathhouses",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "sauna",
-    "super",
-    "onsen"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "who": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "サウナ付きの温泉、日帰り温泉、スーパー銭湯の中でも特に人気がある施設の一つです。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [
-    {
-     "ja": "サウナ",
-     "ko": "사우나",
-     "mean": "사우나"
-    },
-    {
-     "ja": "温泉",
-     "ko": "온센",
-     "mean": "온천"
-    },
-    {
-     "ja": "日帰り",
-     "ko": "히가에리",
-     "mean": "당일치기"
-    },
-    {
-     "ja": "スーパー銭湯",
-     "ko": "슈퍼 센토",
-     "mean": "탕이 여럿이고 식당이 딸린 큰 목욕탕"
-    }
-   ],
-   "read": "도미인 PREMIUM 시부야 진구우마에",
-   "again": true,
-   "id": "d11d3b4fb"
-  },
-  {
-   "slug": "人間関係-cafe-de-copain-jp-tokyo-shibuya",
-   "name": "人間関係 cafe de copain",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3,
-    4,
-    5
-   ],
-   "n": 3,
-   "tags": [
-    "tea",
-    "yoru"
-   ],
-   "must": [],
-   "labels": [
-    "shinise",
-    "yasui"
-   ],
-   "menu": [],
-   "dish": [
-    [
-     "scone",
-     2
-    ]
-   ],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 2,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "名物の日替わりスコーンがリーズナブルな価格で常時10種類以上並び、レトロで気取らない雰囲気が魅力です。"
-    },
-    {
-     "ai": 5,
-     "ja": "暗めの落ち着いた空間が好評で、イベント待ちや2次会にも使いやすいという声もありました。"
-    },
-    {
-     "ai": 4,
-     "ja": "長く愛されている店です。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "名物",
-     "ko": "메이부츠",
-     "mean": "이 집이나 이 고장의 이름난 음식"
-    }
-   ],
-   "read": "닌겐칸케이 cafe de copain",
-   "again": true,
-   "id": "4d8240a4c"
-  },
-  {
-   "slug": "white-glass-coffee-東京店-jp-tokyo-shibuya",
-   "name": "WHITE GLASS COFFEE 東京店",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    1,
-    3,
-    5
-   ],
-   "n": 3,
-   "tags": [
-    "coffee",
-    "parfait",
-    "bakery"
-   ],
-   "must": [],
-   "labels": [
-    "asa"
-   ],
-   "menu": [],
-   "dish": [
-    [
-     "donut",
-     1
-    ],
-    [
-     "latteart",
-     1
-    ]
-   ],
-   "budget": {
-    "lo": 1000,
-    "hi": 2000,
-    "open": false
-   },
-   "access": {
-    "station": "渋谷駅",
-    "min": 8,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "こだわり抜いた自家焙煎のコーヒーと、店内で焼き上げる美味しいスイーツやパンが味わえます。"
-    },
-    {
-     "ai": 1,
-     "ja": "こだわりのシングルオリジンコーヒーや手作りドーナツ・四角いティラミスが人気です。"
-    },
-    {
-     "ai": 5,
-     "ja": "板チョコ入りティラミスが評判で、サンドイッチやサラダ、焼き菓子も充実。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "自家焙煎",
-     "ko": "지카바이센",
-     "mean": "직접 볶은 원두"
-    }
-   ],
-   "read": "WHITE GLASS COFFEE 도쿄점",
-   "again": true,
-   "id": "d78f0b17c"
-  },
-  {
-   "slug": "喫茶サテラ-jp-tokyo-shibuya",
-   "name": "喫茶サテラ",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    2,
-    4
-   ],
-   "n": 2,
-   "tags": [
-    "kissa",
-    "parfait"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "purin",
-     2
-    ]
-   ],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 6,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": "정해진 요일 없음",
-   "quotes": [
-    {
-     "ai": 2,
-     "ja": "レトロな雰囲気で、看板スイーツのプリンが人気です。"
-    },
-    {
-     "ai": 4,
-     "ja": "レトロな空間で濃厚プリンと本格コーヒーを味わえる「喫茶サテラ」も候補になります。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "プリン",
-     "ko": "푸린",
-     "mean": "푸딩"
-    }
-   ],
-   "read": "킷사 사테라",
-   "again": true,
-   "id": "58a2c61dc"
-  },
-  {
-   "slug": "jinnan-cafe-jp-tokyo-shibuya",
-   "name": "Jinnan Cafe",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3,
-    5
-   ],
-   "n": 2,
-   "tags": [
-    "pancake",
-    "hon",
-    "cafemeshi"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "souffle",
-     2
-    ]
-   ],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 4,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "広々とした店内はおしゃれなアートやインテリアで飾られており、ランチやディナー、名物のスフレパンケーキなどが楽しめます。"
-    },
-    {
-     "ai": 5,
-     "ja": "名物のスフレパンケーキがふわふわで、レビューでも好評。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "ランチ",
-     "ko": "란치",
-     "mean": "점심"
-    },
-    {
-     "ja": "ディナー",
-     "ko": "디나",
-     "mean": "저녁"
-    },
-    {
-     "ja": "名物",
-     "ko": "메이부츠",
-     "mean": "이 집이나 이 고장의 이름난 음식"
-    },
-    {
-     "ja": "パンケーキ",
-     "ko": "판케키",
-     "mean": "팬케이크"
-    }
-   ],
-   "read": null,
-   "again": true,
-   "id": "34202d2dc"
-  },
-  {
-   "slug": "茶亭-羽還要-ちゃてい-はとう-jp-tokyo-shibuya",
-   "name": "茶亭 羽還要（ちゃてい はとう）",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "kissa",
-    "parfait"
-   ],
-   "must": [],
-   "labels": [
-    "shinise"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": null,
-    "near": "すぐ",
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "こだわり抜かれたカップで提供される絶品コーヒーと、手作りのシフォンケーキが人気です。"
-    }
-   ],
-   "gloss": [],
-   "read": "차테이 하토",
-   "again": false,
-   "id": "179e8abcc"
-  },
-  {
-   "slug": "茶亭-羽當-jp-tokyo-shibuya",
-   "name": "茶亭 羽當",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    2
-   ],
-   "n": 1,
-   "tags": [
-    "kissa"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 3,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 2,
-     "ja": "落ち着いた空間で、コーヒーをゆっくり楽しみたいときに。"
-    }
-   ],
-   "gloss": [],
-   "read": "차테이 하토",
-   "again": true,
-   "id": "11747376c"
-  },
-  {
-   "slug": "5-crossties-coffee-渋谷スクランブルスクエア店-jp-tokyo-shibuya",
-   "name": "5 CROSSTIES COFFEE 渋谷スクランブルスクエア店",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    1
-   ],
-   "n": 1,
-   "tags": [
-    "terrace"
-   ],
-   "must": [],
-   "labels": [
-    "yasui",
-    "nagame"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": {
-    "lo": 1000,
-    "hi": 1000,
-    "open": false,
-    "upto": true
-   },
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 1,
-     "ja": "大きな窓からスクランブル交差点や東京の景色を一望できるのに、ドリンクも手頃な価格で穴場です。"
-    }
-   ],
-   "gloss": [],
-   "read": "5 CROSSTIES COFFEE 시부야 스크램블 스퀘어점",
-   "again": true,
-   "id": "305840ebc"
-  },
-  {
-   "slug": "ガーデンラウンジ-坐忘-セルリアンタワー-jp-tokyo-shibuya",
-   "name": "ガーデンラウンジ 坐忘（セルリアンタワー）",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "terrace",
-    "tea"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "afternoontea",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "ホテルのロビーフロアにあり、大きな窓から美しい日本庭園を眺められる優雅なラウンジ。"
-    }
-   ],
-   "gloss": [],
-   "read": "가든 라운지 자보 (세룰리안 타워)",
-   "again": true,
-   "id": "a07a0c97c"
-  },
-  {
-   "slug": "宇田川カフェ-suite-jp-tokyo-shibuya",
-   "name": "宇田川カフェ suite",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "parfait"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "cheesecake",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "チーズケーキが名物の隠れ家的カフェ「宇田川カフェ suite」も人気です。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "チーズケーキ",
-     "ko": "치즈케키",
-     "mean": "치즈케이크"
-    },
-    {
-     "ja": "名物",
-     "ko": "메이부츠",
-     "mean": "이 집이나 이 고장의 이름난 음식"
-    },
-    {
-     "ja": "隠れ家",
-     "ko": "카쿠레가",
-     "mean": "숨은 집"
-    }
-   ],
-   "same": 1,
-   "read": "우다가와 카페 suite",
-   "again": false,
-   "id": "74d62362c"
-  },
-  {
-   "slug": "ivorish-アイボリッシュ-渋谷-jp-tokyo-shibuya",
-   "name": "Ivorish（アイボリッシュ）渋谷",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    1
-   ],
-   "n": 1,
-   "tags": [
-    "bakery"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "frenchtoast",
-     1
-    ]
-   ],
-   "budget": {
-    "lo": 2000,
-    "hi": 3000,
-    "open": false
-   },
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 1,
-     "ja": "外はカリッと中はもっちりの絶品フレンチトーストから、甘くないお食事系(エッグベネディクト等)まで揃っています。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "フレンチトースト",
-     "ko": "후렌치 토스토",
-     "mean": "프렌치토스트"
-    }
-   ],
-   "read": "아이보리시 시부야",
-   "again": true,
-   "id": "8b50fb0cc"
-  },
-  {
-   "slug": "pepper-parlor-東急プラザ渋谷-jp-tokyo-shibuya",
-   "name": "Pepper PARLOR 東急プラザ渋谷",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "tea"
-   ],
-   "must": [],
-   "labels": [
-    "ekichika"
-   ],
-   "menu": [],
-   "dish": [
-    [
-     "afternoontea",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "苺づくしのアフタヌーンティーが楽しめる「Pepper PARLOR 東急プラザ渋谷」があります。"
-    }
-   ],
-   "gloss": [],
-   "read": "Pepper PARLOR 도큐 플라자 시부야",
-   "again": false,
-   "id": "a69043a9c"
-  },
-  {
-   "slug": "ミヤシタカフェ-ソフトクリーム-jp-tokyo-shibuya",
-   "name": "ミヤシタカフェ＋ソフトクリーム",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    5
-   ],
-   "n": 1,
-   "tags": [
-    "parfait",
-    "coffee",
-    "dengen"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "softcream",
-     1
-    ],
-    [
-     "castella",
-     1
-    ],
-    [
-     "siphon",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 5,
-     "ja": "Daimyoソフトクリームとサイフォン抽出のスペシャルティーコーヒーが楽しめる店。"
-    }
-   ],
-   "gloss": [],
-   "read": "미야시타 카페 + 소프트아이스크림",
-   "again": true,
-   "id": "649388e3c"
-  },
-  {
-   "slug": "松涛カフェ-渋谷本店-jp-tokyo-shibuya",
-   "name": "松涛カフェ 渋谷本店",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    1
-   ],
-   "n": 1,
-   "tags": [
-    "bakery",
-    "parfait"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [
-    {
-     "ja": "バタートーストシフォンケーキ",
-     "ko": "버터 토스트 시폰케이크"
-    }
-   ],
-   "dish": [],
-   "budget": {
-    "lo": 1000,
-    "hi": 2000,
-    "open": false
-   },
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 1,
-     "ja": "看板メニューの「バタートーストシフォンケーキ」や、たっぷりのホイップクリームがたまりません。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "看板メニュー",
-     "ko": "간반 메뉴",
-     "mean": "대표 메뉴"
-    }
-   ],
-   "read": "쇼토 카페 시부야 본점",
-   "again": true,
-   "id": "e236aa50c"
-  },
-  {
-   "slug": "347cafe-lounge-jp-tokyo-shibuya",
-   "name": "347CAFE&LOUNGE",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "terrace",
-    "parfait",
-    "cafemeshi"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "pasta",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "開放的な空間で、パスタやスイーツなどを楽しむことができ、女子会やデートに大人気です。"
-    }
-   ],
-   "gloss": [],
-   "read": null,
-   "again": true,
-   "id": "12a5d205c"
-  },
-  {
-   "slug": "note-jp-tokyo-shibuya",
-   "name": "note",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    1
-   ],
-   "n": 1,
-   "tags": [
-    "parfait"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "cheesecake",
-     1
-    ]
-   ],
-   "budget": {
-    "lo": 1000,
-    "hi": 2000,
-    "open": false
-   },
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 1,
-     "ja": "濃厚なバスクチーズケーキやこだわりのラテが評判です。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "チーズケーキ",
-     "ko": "치즈케키",
-     "mean": "치즈케이크"
-    }
-   ],
-   "read": null,
-   "again": false,
-   "id": "593dafbbc"
-  },
-  {
-   "slug": "uplight-cafe-jp-tokyo-shibuya",
-   "name": "UPLIGHT CAFE",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    5
-   ],
-   "n": 1,
-   "tags": [
-    "dengen",
-    "parfait",
-    "coffee"
-   ],
-   "must": [],
-   "labels": [
-    "ekichika"
-   ],
-   "menu": [],
-   "dish": [
-    [
-     "latteart",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 1,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 5,
-     "ja": "地下で見つかる静かな空間にはWiFiやコンセントもあり、作業やひと休みにも使いやすいと評判です。"
-    }
-   ],
-   "gloss": [],
-   "read": null,
-   "again": true,
-   "id": "3239b52fc"
-  },
-  {
-   "slug": "カフェ-モノクローム-jp-tokyo-shibuya",
-   "name": "カフェ:モノクローム",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    5
-   ],
-   "n": 1,
-   "tags": [
-    "parfait"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [
-    [
-     "purin",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": {
-    "station": "渋谷駅",
-    "min": 5,
-    "ko": "시부야역"
-   },
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 5,
-     "ja": "モノトーンの空間が印象的で、チョコのプリンやセサミのプリンが人気。"
-    }
-   ],
-   "gloss": [
-    {
-     "ja": "プリン",
-     "ko": "푸린",
-     "mean": "푸딩"
-    }
-   ],
-   "read": "카페 : 모노크롬",
-   "again": true,
-   "id": "706907edc"
-  },
-  {
-   "slug": "紅茶の店-kenyan-ケニヤン-jp-tokyo-shibuya",
-   "name": "紅茶の店 Kenyan（ケニヤン）",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "tea"
-   ],
-   "must": [],
-   "labels": [
-    "shinise"
-   ],
-   "menu": [],
-   "dish": [
-    [
-     "kocha",
-     1
-    ]
-   ],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "gloss": [],
-   "read": "케냔",
-   "again": true,
-   "id": "cd6b4863c"
-  },
-  {
-   "slug": "茶寮-渋谷スクランブルスクエア店-jp-tokyo-shibuya",
-   "name": "茶寮 渋谷スクランブルスクエア店",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4,
-    5
-   ],
-   "n": 2,
-   "tags": [
-    "matcha",
-    "terrace",
-    "parfait"
-   ],
-   "must": [],
-   "labels": [
-    "nagame"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 5,
-     "ja": "窓際は見晴らしがよいと評判で、パフェやランチも好評。"
-    },
-    {
-     "ai": 4,
-     "ja": "景色と和スイーツが楽しめる店として紹介されています。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [
-    {
-     "ja": "パフェ",
-     "ko": "파페",
-     "mean": "파르페"
-    },
-    {
-     "ja": "ランチ",
-     "ko": "란치",
-     "mean": "점심"
-    }
-   ],
-   "read": "사료 시부야 스크램블 스퀘어점",
-   "again": true,
-   "id": "2a328703c"
-  },
-  {
-   "slug": "スズカフェ-神南-jp-tokyo-shibuya",
-   "name": "スズカフェ 神南",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "parfait"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "濃厚なスイーツと落ち着いた大人の空間が特徴として複数の記事で挙がっています。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [],
-   "read": "스즈 카페 진난",
-   "again": true,
-   "id": "a37b9134c"
-  },
-  {
-   "slug": "fuglen-tokyo-jp-tokyo-shibuya",
-   "name": "FUGLEN TOKYO",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    2
-   ],
-   "n": 1,
-   "tags": [
-    "yoru"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 2,
-     "ja": "北欧デザインの空間で、昼はコーヒー、夜はカクテルも楽しめます。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [],
-   "read": null,
-   "again": false,
-   "id": "ac51f69fc"
-  },
-  {
-   "slug": "paul-bassett-jp-tokyo-shibuya",
-   "name": "Paul Bassett",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    2
-   ],
-   "n": 1,
-   "tags": [
-    "parfait"
-   ],
-   "must": [],
-   "labels": [
-    "ekichika"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 2,
-     "ja": "渋谷ヒカリエB2にあり、コーヒーやケーキ、フードがそろっています。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [],
-   "read": null,
-   "again": false,
-   "id": "dd8e8554c"
-  },
-  {
-   "slug": "果実園リーベル-渋谷ヒカリエ店-jp-tokyo-shibuya",
-   "name": "果実園リーベル 渋谷ヒカリエ店",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "parfait"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "旬の果実を使ったパフェが評判です。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [
-    {
-     "ja": "パフェ",
-     "ko": "파페",
-     "mean": "파르페"
-    }
-   ],
-   "read": "카지츠엔 리베르 시부야 히카리에점",
-   "again": false,
-   "id": "38ddc2ffc"
-  },
-  {
-   "slug": "blue-bottle-coffee-渋谷北谷公園-jp-tokyo-shibuya",
-   "name": "Blue Bottle Coffee（渋谷北谷公園）",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "coffee",
-    "terrace"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "公園の緑を感じながら、美味しいスペシャルティコーヒーで一息つけます。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [],
-   "read": "Blue Bottle Coffee (시부야 키타야 공원)",
-   "again": false,
-   "id": "1fa0aee3c"
-  },
-  {
-   "slug": "エクセルシオールカフェ-渋谷マークシティ店-jp-tokyo-shibuya",
-   "name": "エクセルシオールカフェ 渋谷マークシティ店",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "chain",
-    "dengen"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "広いコンセント席がある「エクセルシオールカフェ 渋谷マークシティ店」も便利です。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [],
-   "read": "엑셀시오르 카페 시부야 마크 시티점",
-   "again": true,
-   "id": "b1e1bf53c"
-  },
-  {
-   "slug": "宇田川カフェ-jp-tokyo-shibuya",
-   "name": "宇田川カフェ",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    3
-   ],
-   "n": 1,
-   "tags": [
-    "yoru"
-   ],
-   "must": [],
-   "labels": [
-    "shinya"
-   ],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 3,
-     "ja": "アンティーク家具に囲まれた独特の薄暗い店内で、深夜までしっかりお食事やコーヒー、お酒が楽しめます。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [],
-   "same": 1,
-   "read": "우다가와 카페",
-   "again": true,
-   "id": "170f9b7ec"
-  },
-  {
-   "slug": "moja-in-the-house-jp-tokyo-shibuya",
-   "name": "MOJA in the HOUSE",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "pancake"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [
-    {
-     "ai": 4,
-     "ja": "チキンとワッフルが名物です。"
-    }
-   ],
-   "thin": 1,
-   "gloss": [
-    {
-     "ja": "名物",
-     "ko": "메이부츠",
-     "mean": "이 집이나 이 고장의 이름난 음식"
-    }
-   ],
-   "read": null,
-   "again": false,
-   "id": "578e1327c"
-  },
-  {
-   "slug": "トウキョウ-サロナード-カフェ-ダブ-jp-tokyo-shibuya",
-   "name": "トウキョウ サロナード カフェ ダブ",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "kissa"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "thin": 1,
-   "gloss": [],
-   "read": "도쿄 사로나드 카페 다부",
-   "again": true,
-   "id": "17ce1a3fc"
-  },
-  {
-   "slug": "スターバックスコーヒー-渋谷公園通り店-jp-tokyo-shibuya",
-   "name": "スターバックスコーヒー 渋谷公園通り店",
-   "leaf": "places-cafes",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "chain",
-    "dengen"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "thin": 1,
-   "gloss": [],
-   "read": "스타벅스 커피 시부야 코엔도리점",
-   "again": true,
-   "id": "ec54025dc"
-  },
   {
    "slug": "the-rigoletto-渋谷-jp-tokyo-shibuya",
    "name": "THE RIGOLETTO 渋谷",
@@ -2455,7 +461,9 @@
     "italian"
    ],
    "must": [],
-   "labels": [],
+   "labels": [
+    "ekichika"
+   ],
    "menu": [],
    "dish": [
     [
@@ -2488,7 +496,10 @@
    "gloss": [],
    "read": "THE RIGOLETTO 시부야",
    "again": true,
-   "id": "6ac3fd3c"
+   "id": "6ac3fd3c",
+   "from": {
+    "labels": "past"
+   }
   },
   {
    "slug": "de-salita-渋谷-jp-tokyo-shibuya",
@@ -2532,7 +543,14 @@
    "gloss": [],
    "read": "DE SALITA 시부야",
    "again": true,
-   "id": "02cb278e"
+   "id": "02cb278e",
+   "menu0": [],
+   "dish0": [
+    "pizza"
+   ],
+   "from": {
+    "menu": "past"
+   }
   },
   {
    "slug": "ビストロ-ア-ビエント-jp-tokyo-shibuya",
@@ -2593,7 +611,7 @@
    ],
    "n": 1,
    "tags": [
-    "kaisen"
+    "kakkoku"
    ],
    "must": [],
    "labels": [],
@@ -2725,7 +743,12 @@
     "hi": 2000,
     "open": false
    },
-   "access": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": null,
+    "near": "すぐ",
+    "ko": "시부야역"
+   },
    "hours": null,
    "closed": null,
    "quotes": [
@@ -2748,7 +771,10 @@
    ],
    "read": "야마모토노 함바그 시부야 쇼쿠도",
    "again": true,
-   "id": "2ed57bc6"
+   "id": "2ed57bc6",
+   "from": {
+    "access": "past"
+   }
   },
   {
    "slug": "食幹-渋谷-jp-tokyo-shibuya",
@@ -2832,6 +858,54 @@
    "read": "나키자카나 시부야",
    "again": false,
    "id": "f0235223"
+  },
+  {
+   "slug": "近江うし焼肉-にくtatsu-渋谷店-jp-tokyo-shibuya",
+   "name": "近江うし焼肉 にくTATSU 渋谷店",
+   "leaf": "places-dining",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "yakiniku"
+   ],
+   "must": [],
+   "labels": [
+    "koshitsu",
+    "hankoshitsu"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [
+    {
+     "ja": "焼肉",
+     "ko": "야키니쿠",
+     "mean": "고기 구이"
+    }
+   ],
+   "read": "오미 우시 야키니쿠 니쿠 TATSU 시부야점",
+   "again": true,
+   "id": "4f1f4a90",
+   "menu0": [],
+   "dish0": [
+    "omigyu"
+   ],
+   "quote0": {
+    "ja": "近江牛を味わえる焼肉店です。",
+    "by": "Claude Haiku 5.5"
+   },
+   "from": {
+    "menu": "past",
+    "labels": "past",
+    "quote": "past"
+   }
   },
   {
    "slug": "併呑-渋谷店-jp-tokyo-shibuya",
@@ -2980,6 +1054,61 @@
    "read": "도겐자카 이사리",
    "again": true,
    "id": "7a8e8559"
+  },
+  {
+   "slug": "宮崎料理-万作-渋谷ヒカリエ店-jp-tokyo-shibuya",
+   "name": "宮崎料理 万作 渋谷ヒカリエ店",
+   "leaf": "places-dining",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "yakitori",
+    "kyodo"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [
+    {
+     "ja": "地鶏",
+     "ko": "지도리",
+     "mean": "토종닭"
+    },
+    {
+     "ja": "郷土料理",
+     "ko": "교도료리",
+     "mean": "향토 요리"
+    },
+    {
+     "ja": "居酒屋",
+     "ko": "이자카야",
+     "mean": "술과 안주를 파는 집"
+    }
+   ],
+   "read": "미야자키 요리 만사쿠 시부야 히카리에점",
+   "again": true,
+   "id": "65715fc1",
+   "menu0": [],
+   "dish0": [
+    "jidori"
+   ],
+   "quote0": {
+    "ja": "ヒカリエで宮崎地鶏や郷土料理を楽しめる和食居酒屋です。",
+    "by": "Claude Haiku 5.5"
+   },
+   "from": {
+    "menu": "past",
+    "quote": "past"
+   }
   },
   {
    "slug": "szechwan-restaurant-陳-jp-tokyo-shibuya",
@@ -3208,7 +1337,6 @@
    "n": 1,
    "tags": [
     "steak",
-    "chuka",
     "hotel"
    ],
    "must": [],
@@ -3297,10 +1425,28 @@
    "closed": null,
    "quotes": [],
    "thin": 1,
-   "gloss": [],
+   "gloss": [
+    {
+     "ja": "京料理",
+     "ko": "교료리",
+     "mean": "교토 요리"
+    },
+    {
+     "ja": "老舗",
+     "ko": "시니세",
+     "mean": "오래된 집"
+    }
+   ],
    "read": "텐추 사이칸 시부야점",
    "again": true,
-   "id": "5b001bbf"
+   "id": "5b001bbf",
+   "quote0": {
+    "ja": "北京料理の老舗で、宮廷料理の流れをくむ料理が特徴です。",
+    "by": "Claude Haiku 5.5"
+   },
+   "from": {
+    "quote": "past"
+   }
   },
   {
    "slug": "ビストロ-ロジウラ-bistro-rojiura-jp-tokyo-shibuya",
@@ -3484,60 +1630,6 @@
    "id": "db5bf88c"
   },
   {
-   "slug": "近江うし焼肉-にくtatsu-渋谷店-jp-tokyo-shibuya",
-   "name": "近江うし焼肉 にくTATSU 渋谷店",
-   "leaf": "places-dining",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "yakiniku"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "thin": 1,
-   "gloss": [],
-   "read": "오미 우시 야키니쿠 니쿠 TATSU 시부야점",
-   "again": true,
-   "id": "4f1f4a90"
-  },
-  {
-   "slug": "宮崎料理-万作-渋谷ヒカリエ店-jp-tokyo-shibuya",
-   "name": "宮崎料理 万作 渋谷ヒカリエ店",
-   "leaf": "places-dining",
-   "region": "jp-tokyo-shibuya",
-   "ai": [
-    4
-   ],
-   "n": 1,
-   "tags": [
-    "sonota"
-   ],
-   "must": [],
-   "labels": [],
-   "menu": [],
-   "dish": [],
-   "budget": null,
-   "access": null,
-   "hours": null,
-   "closed": null,
-   "quotes": [],
-   "thin": 1,
-   "gloss": [],
-   "read": "미야자키 요리 만사쿠 시부야 히카리에점",
-   "again": true,
-   "id": "65715fc1"
-  },
-  {
    "slug": "旬彩-jp-tokyo-shibuya",
    "name": "旬彩",
    "leaf": "places-dining",
@@ -3564,6 +1656,2188 @@
    "read": "슌사이",
    "again": false,
    "id": "69f9de0b"
+  },
+  {
+   "slug": "人間関係-cafe-de-copain-jp-tokyo-shibuya",
+   "name": "人間関係 cafe de copain",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3,
+    4,
+    5
+   ],
+   "n": 3,
+   "tags": [
+    "tea",
+    "yoru"
+   ],
+   "must": [],
+   "labels": [
+    "shinise",
+    "yasui"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "scone",
+     2
+    ]
+   ],
+   "budget": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": 2,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "名物の日替わりスコーンがリーズナブルな価格で常時10種類以上並び、レトロで気取らない雰囲気が魅力です。"
+    },
+    {
+     "ai": 5,
+     "ja": "暗めの落ち着いた空間が好評で、イベント待ちや2次会にも使いやすいという声もありました。"
+    },
+    {
+     "ai": 4,
+     "ja": "長く愛されている店です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    }
+   ],
+   "read": "닌겐칸케이 cafe de copain",
+   "again": true,
+   "id": "4d8240a4c"
+  },
+  {
+   "slug": "white-glass-coffee-東京店-jp-tokyo-shibuya",
+   "name": "WHITE GLASS COFFEE 東京店",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    1,
+    3,
+    5
+   ],
+   "n": 3,
+   "tags": [
+    "coffee",
+    "parfait",
+    "bakery"
+   ],
+   "must": [],
+   "labels": [
+    "asa"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "donut",
+     1
+    ],
+    [
+     "latteart",
+     1
+    ]
+   ],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": {
+    "station": "渋谷駅",
+    "min": 8,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "こだわり抜いた自家焙煎のコーヒーと、店内で焼き上げる美味しいスイーツやパンが味わえます。"
+    },
+    {
+     "ai": 1,
+     "ja": "こだわりのシングルオリジンコーヒーや手作りドーナツ・四角いティラミスが人気です。"
+    },
+    {
+     "ai": 5,
+     "ja": "板チョコ入りティラミスが評判で、サンドイッチやサラダ、焼き菓子も充実。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "自家焙煎",
+     "ko": "지카바이센",
+     "mean": "직접 볶은 원두"
+    }
+   ],
+   "read": "WHITE GLASS COFFEE 도쿄점",
+   "again": true,
+   "id": "d78f0b17c"
+  },
+  {
+   "slug": "喫茶サテラ-jp-tokyo-shibuya",
+   "name": "喫茶サテラ",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    2,
+    4
+   ],
+   "n": 2,
+   "tags": [
+    "kissa",
+    "parfait"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "purin",
+     2
+    ]
+   ],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": {
+    "station": "渋谷駅",
+    "min": 6,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": "정해진 요일 없음",
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "レトロな雰囲気で、看板スイーツのプリンが人気です。"
+    },
+    {
+     "ai": 4,
+     "ja": "レトロな空間で濃厚プリンと本格コーヒーを味わえる「喫茶サテラ」も候補になります。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "プリン",
+     "ko": "푸린",
+     "mean": "푸딩"
+    }
+   ],
+   "read": "킷사 사테라",
+   "again": true,
+   "id": "58a2c61dc",
+   "from": {
+    "price": "past"
+   }
+  },
+  {
+   "slug": "jinnan-cafe-jp-tokyo-shibuya",
+   "name": "Jinnan Cafe",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "pancake",
+    "hon",
+    "cafemeshi"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "souffle",
+     2
+    ]
+   ],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": {
+    "station": "渋谷駅",
+    "min": 4,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "広々とした店内はおしゃれなアートやインテリアで飾られており、ランチやディナー、名物のスフレパンケーキなどが楽しめます。"
+    },
+    {
+     "ai": 5,
+     "ja": "名物のスフレパンケーキがふわふわで、レビューでも好評。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ランチ",
+     "ko": "란치",
+     "mean": "점심"
+    },
+    {
+     "ja": "ディナー",
+     "ko": "디나",
+     "mean": "저녁"
+    },
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    },
+    {
+     "ja": "パンケーキ",
+     "ko": "판케키",
+     "mean": "팬케이크"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "34202d2dc",
+   "from": {
+    "price": "past"
+   }
+  },
+  {
+   "slug": "茶亭-羽還要-ちゃてい-はとう-jp-tokyo-shibuya",
+   "name": "茶亭 羽還要（ちゃてい はとう）",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "kissa",
+    "parfait"
+   ],
+   "must": [],
+   "labels": [
+    "shinise"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": null,
+    "near": "すぐ",
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "こだわり抜かれたカップで提供される絶品コーヒーと、手作りのシフォンケーキが人気です。"
+    }
+   ],
+   "gloss": [],
+   "read": "차테이 하토",
+   "again": false,
+   "id": "179e8abcc"
+  },
+  {
+   "slug": "茶亭-羽當-jp-tokyo-shibuya",
+   "name": "茶亭 羽當",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    2
+   ],
+   "n": 1,
+   "tags": [
+    "kissa"
+   ],
+   "must": [],
+   "labels": [
+    "shinise"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": {
+    "station": "渋谷駅",
+    "min": 3,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "落ち着いた空間で、コーヒーをゆっくり楽しみたいときに。"
+    }
+   ],
+   "gloss": [],
+   "read": "차테이 하토",
+   "again": true,
+   "id": "11747376c",
+   "from": {
+    "price": "past",
+    "labels": "past"
+   }
+  },
+  {
+   "slug": "5-crossties-coffee-渋谷スクランブルスクエア店-jp-tokyo-shibuya",
+   "name": "5 CROSSTIES COFFEE 渋谷スクランブルスクエア店",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "terrace"
+   ],
+   "must": [],
+   "labels": [
+    "yasui",
+    "nagame"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 1000,
+    "open": false,
+    "upto": true
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "大きな窓からスクランブル交差点や東京の景色を一望できるのに、ドリンクも手頃な価格で穴場です。"
+    }
+   ],
+   "gloss": [],
+   "read": "5 CROSSTIES COFFEE 시부야 스크램블 스퀘어점",
+   "again": true,
+   "id": "305840ebc"
+  },
+  {
+   "slug": "ガーデンラウンジ-坐忘-セルリアンタワー-jp-tokyo-shibuya",
+   "name": "ガーデンラウンジ 坐忘（セルリアンタワー）",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "terrace",
+    "tea"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "afternoontea",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": 5,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "ホテルのロビーフロアにあり、大きな窓から美しい日本庭園を眺められる優雅なラウンジ。"
+    }
+   ],
+   "gloss": [],
+   "read": "가든 라운지 자보 (세룰리안 타워)",
+   "again": true,
+   "id": "a07a0c97c",
+   "from": {
+    "access": "past"
+   }
+  },
+  {
+   "slug": "宇田川カフェ-suite-jp-tokyo-shibuya",
+   "name": "宇田川カフェ suite",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "parfait"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "cheesecake",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "チーズケーキが名物の隠れ家的カフェ「宇田川カフェ suite」も人気です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "チーズケーキ",
+     "ko": "치즈케키",
+     "mean": "치즈케이크"
+    },
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    },
+    {
+     "ja": "隠れ家",
+     "ko": "카쿠레가",
+     "mean": "숨은 집"
+    }
+   ],
+   "same": 1,
+   "read": "우다가와 카페 suite",
+   "again": false,
+   "id": "74d62362c"
+  },
+  {
+   "slug": "fuglen-tokyo-jp-tokyo-shibuya",
+   "name": "FUGLEN TOKYO",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    2
+   ],
+   "n": 1,
+   "tags": [
+    "yoru"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 1000,
+    "open": false,
+    "upto": true
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "北欧デザインの空間で、昼はコーヒー、夜はカクテルも楽しめます。"
+    }
+   ],
+   "gloss": [],
+   "read": null,
+   "again": false,
+   "id": "ac51f69fc",
+   "from": {
+    "price": "jp-tokyo"
+   }
+  },
+  {
+   "slug": "ivorish-アイボリッシュ-渋谷-jp-tokyo-shibuya",
+   "name": "Ivorish（アイボリッシュ）渋谷",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "bakery"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "frenchtoast",
+     1
+    ]
+   ],
+   "budget": {
+    "lo": 2000,
+    "hi": 3000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "外はカリッと中はもっちりの絶品フレンチトーストから、甘くないお食事系(エッグベネディクト等)まで揃っています。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "フレンチトースト",
+     "ko": "후렌치 토스토",
+     "mean": "프렌치토스트"
+    }
+   ],
+   "read": "아이보리시 시부야",
+   "again": true,
+   "id": "8b50fb0cc"
+  },
+  {
+   "slug": "pepper-parlor-東急プラザ渋谷-jp-tokyo-shibuya",
+   "name": "Pepper PARLOR 東急プラザ渋谷",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "tea"
+   ],
+   "must": [],
+   "labels": [
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "afternoontea",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "苺づくしのアフタヌーンティーが楽しめる「Pepper PARLOR 東急プラザ渋谷」があります。"
+    }
+   ],
+   "gloss": [],
+   "read": "Pepper PARLOR 도큐 플라자 시부야",
+   "again": false,
+   "id": "a69043a9c"
+  },
+  {
+   "slug": "ミヤシタカフェ-ソフトクリーム-jp-tokyo-shibuya",
+   "name": "ミヤシタカフェ＋ソフトクリーム",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "parfait",
+    "coffee",
+    "dengen"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "softcream",
+     1
+    ],
+    [
+     "castella",
+     1
+    ],
+    [
+     "siphon",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "Daimyoソフトクリームとサイフォン抽出のスペシャルティーコーヒーが楽しめる店。"
+    }
+   ],
+   "gloss": [],
+   "read": "미야시타 카페 + 소프트아이스크림",
+   "again": true,
+   "id": "649388e3c"
+  },
+  {
+   "slug": "松涛カフェ-渋谷本店-jp-tokyo-shibuya",
+   "name": "松涛カフェ 渋谷本店",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "bakery",
+    "parfait"
+   ],
+   "must": [
+    "age",
+    "cash"
+   ],
+   "labels": [],
+   "menu": [
+    {
+     "ja": "バタートーストシフォンケーキ",
+     "ko": "버터 토스트 시폰케이크"
+    }
+   ],
+   "dish": [],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "看板メニューの「バタートーストシフォンケーキ」や、たっぷりのホイップクリームがたまりません。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "看板メニュー",
+     "ko": "간반 메뉴",
+     "mean": "대표 메뉴"
+    }
+   ],
+   "read": "쇼토 카페 시부야 본점",
+   "again": true,
+   "id": "e236aa50c",
+   "word": {
+    "age": "未就学児の入店不可",
+    "cash": "現金のみ"
+   },
+   "kin": [
+    {
+     "id": "age",
+     "past": 1,
+     "by": "Google AI Mode",
+     "ja": "名物の「トーストシフォンケーキ」や大きなロールケーキが人気です(※現金のみ / 未就学児の入店不可などルールあり)。"
+    },
+    {
+     "id": "cash",
+     "past": 1,
+     "by": "Google AI Mode",
+     "ja": "名物の「トーストシフォンケーキ」や大きなロールケーキが人気です(※現金のみ / 未就学児の入店不可などルールあり)。"
+    }
+   ]
+  },
+  {
+   "slug": "347cafe-lounge-jp-tokyo-shibuya",
+   "name": "347CAFE&LOUNGE",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "terrace",
+    "parfait",
+    "cafemeshi"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "pasta",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "開放的な空間で、パスタやスイーツなどを楽しむことができ、女子会やデートに大人気です。"
+    }
+   ],
+   "gloss": [],
+   "read": null,
+   "again": true,
+   "id": "12a5d205c"
+  },
+  {
+   "slug": "note-jp-tokyo-shibuya",
+   "name": "note",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "parfait"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "cheesecake",
+     1
+    ]
+   ],
+   "budget": {
+    "lo": 1000,
+    "hi": 2000,
+    "open": false
+   },
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "濃厚なバスクチーズケーキやこだわりのラテが評判です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "チーズケーキ",
+     "ko": "치즈케키",
+     "mean": "치즈케이크"
+    }
+   ],
+   "read": null,
+   "again": false,
+   "id": "593dafbbc"
+  },
+  {
+   "slug": "uplight-cafe-jp-tokyo-shibuya",
+   "name": "UPLIGHT CAFE",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "dengen",
+    "parfait",
+    "coffee"
+   ],
+   "must": [],
+   "labels": [
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "latteart",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": 1,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "地下で見つかる静かな空間にはWiFiやコンセントもあり、作業やひと休みにも使いやすいと評判です。"
+    }
+   ],
+   "gloss": [],
+   "read": null,
+   "again": true,
+   "id": "3239b52fc"
+  },
+  {
+   "slug": "カフェ-モノクローム-jp-tokyo-shibuya",
+   "name": "カフェ:モノクローム",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    5
+   ],
+   "n": 1,
+   "tags": [
+    "parfait"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "purin",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": 5,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "モノトーンの空間が印象的で、チョコのプリンやセサミのプリンが人気。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "プリン",
+     "ko": "푸린",
+     "mean": "푸딩"
+    }
+   ],
+   "read": "카페 : 모노크롬",
+   "again": true,
+   "id": "706907edc"
+  },
+  {
+   "slug": "宇田川カフェ-jp-tokyo-shibuya",
+   "name": "宇田川カフェ",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "yoru"
+   ],
+   "must": [],
+   "labels": [
+    "shinya"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": "11:00~다음 날 5:00",
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "アンティーク家具に囲まれた独特の薄暗い店内で、深夜までしっかりお食事やコーヒー、お酒が楽しめます。"
+    }
+   ],
+   "gloss": [],
+   "same": 1,
+   "read": "우다가와 카페",
+   "again": true,
+   "id": "170f9b7ec",
+   "from": {
+    "hours": "past"
+   }
+  },
+  {
+   "slug": "紅茶の店-kenyan-ケニヤン-jp-tokyo-shibuya",
+   "name": "紅茶の店 Kenyan（ケニヤン）",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "tea"
+   ],
+   "must": [],
+   "labels": [
+    "shinise"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "kocha",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "gloss": [
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    }
+   ],
+   "read": "케냔",
+   "again": true,
+   "id": "cd6b4863c",
+   "quote0": {
+    "ja": "紅茶の店 Kenyan(ケニヤン) 1 紅茶専門店で「アイミティー」が名物。",
+    "by": "Microsoft Copilot"
+   },
+   "from": {
+    "quote": "past"
+   }
+  },
+  {
+   "slug": "茶寮-渋谷スクランブルスクエア店-jp-tokyo-shibuya",
+   "name": "茶寮 渋谷スクランブルスクエア店",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4,
+    5
+   ],
+   "n": 2,
+   "tags": [
+    "matcha",
+    "terrace",
+    "parfait"
+   ],
+   "must": [],
+   "labels": [
+    "nagame"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 5,
+     "ja": "窓際は見晴らしがよいと評判で、パフェやランチも好評。"
+    },
+    {
+     "ai": 4,
+     "ja": "景色と和スイーツが楽しめる店として紹介されています。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "パフェ",
+     "ko": "파페",
+     "mean": "파르페"
+    },
+    {
+     "ja": "ランチ",
+     "ko": "란치",
+     "mean": "점심"
+    }
+   ],
+   "read": "사료 시부야 스크램블 스퀘어점",
+   "again": true,
+   "id": "2a328703c"
+  },
+  {
+   "slug": "スズカフェ-神南-jp-tokyo-shibuya",
+   "name": "スズカフェ 神南",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "parfait"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "濃厚なスイーツと落ち着いた大人の空間が特徴として複数の記事で挙がっています。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [],
+   "read": "스즈 카페 진난",
+   "again": true,
+   "id": "a37b9134c"
+  },
+  {
+   "slug": "paul-bassett-jp-tokyo-shibuya",
+   "name": "Paul Bassett",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    2
+   ],
+   "n": 1,
+   "tags": [
+    "parfait"
+   ],
+   "must": [],
+   "labels": [
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "渋谷ヒカリエB2にあり、コーヒーやケーキ、フードがそろっています。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [],
+   "read": null,
+   "again": false,
+   "id": "dd8e8554c"
+  },
+  {
+   "slug": "果実園リーベル-渋谷ヒカリエ店-jp-tokyo-shibuya",
+   "name": "果実園リーベル 渋谷ヒカリエ店",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "parfait"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "旬の果実を使ったパフェが評判です。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "パフェ",
+     "ko": "파페",
+     "mean": "파르페"
+    }
+   ],
+   "read": "카지츠엔 리베르 시부야 히카리에점",
+   "again": false,
+   "id": "38ddc2ffc"
+  },
+  {
+   "slug": "トウキョウ-サロナード-カフェ-ダブ-jp-tokyo-shibuya",
+   "name": "トウキョウ サロナード カフェ ダブ",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "kissa"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "thin": 1,
+   "gloss": [],
+   "read": "도쿄 사로나드 카페 다부",
+   "again": true,
+   "id": "17ce1a3fc",
+   "quote0": {
+    "ja": "元劇場を改装したレトロな空間です。",
+    "by": "Claude Haiku 5.5"
+   },
+   "from": {
+    "quote": "past"
+   }
+  },
+  {
+   "slug": "blue-bottle-coffee-渋谷北谷公園-jp-tokyo-shibuya",
+   "name": "Blue Bottle Coffee（渋谷北谷公園）",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "coffee",
+    "terrace"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "公園の緑を感じながら、美味しいスペシャルティコーヒーで一息つけます。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [],
+   "read": "Blue Bottle Coffee (시부야 키타야 공원)",
+   "again": false,
+   "id": "1fa0aee3c"
+  },
+  {
+   "slug": "エクセルシオールカフェ-渋谷マークシティ店-jp-tokyo-shibuya",
+   "name": "エクセルシオールカフェ 渋谷マークシティ店",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "chain",
+    "dengen"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "広いコンセント席がある「エクセルシオールカフェ 渋谷マークシティ店」も便利です。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [],
+   "read": "엑셀시오르 카페 시부야 마크 시티점",
+   "again": true,
+   "id": "b1e1bf53c"
+  },
+  {
+   "slug": "moja-in-the-house-jp-tokyo-shibuya",
+   "name": "MOJA in the HOUSE",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "pancake"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "チキンとワッフルが名物です。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "名物",
+     "ko": "메이부츠",
+     "mean": "이 집이나 이 고장의 이름난 음식"
+    }
+   ],
+   "read": null,
+   "again": false,
+   "id": "578e1327c"
+  },
+  {
+   "slug": "スターバックスコーヒー-渋谷公園通り店-jp-tokyo-shibuya",
+   "name": "スターバックスコーヒー 渋谷公園通り店",
+   "leaf": "places-cafes",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "chain",
+    "dengen"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "quotes": [],
+   "thin": 1,
+   "gloss": [],
+   "read": "스타벅스 커피 시부야 코엔도리점",
+   "again": true,
+   "id": "ec54025dc"
+  },
+  {
+   "slug": "渋谷saunas-jp-tokyo-shibuya",
+   "name": "渋谷SAUNAS",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "n": 4,
+   "tags": [
+    "sauna",
+    "super"
+   ],
+   "must": [],
+   "labels": [
+    "gyoretsu"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "mizuburo",
+     3
+    ],
+    [
+     "gaikiyoku",
+     2
+    ],
+    [
+     "manga",
+     2
+    ],
+    [
+     "aufguss",
+     1
+    ]
+   ],
+   "budget": {
+    "lo": 3200,
+    "hi": 3900,
+    "open": false
+   },
+   "access": {
+    "station": "渋谷駅",
+    "min": 3,
+    "ko": "시부야역"
+   },
+   "hours": "8:00~24:00",
+   "closed": null,
+   "who": "apart",
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "漫画『サ道』の著者・タナカカツキ氏が総合プロデュースを手掛けた、サウナ好きの聖地とも言える大型施設。"
+    },
+    {
+     "ai": 1,
+     "ja": "漫画『サ道』のタナカカツキ氏プロデュース。"
+    },
+    {
+     "ai": 2,
+     "ja": "平日3,200円、土日祝・特定日3,900円で、男女で使うエリアが日替わりです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    }
+   ],
+   "read": "시부야 SAUNAS",
+   "again": true,
+   "id": "3643bb9cb",
+   "from": {
+    "hours": "jp-tokyo",
+    "who": "jp-tokyo"
+   }
+  },
+  {
+   "slug": "改良湯-jp-tokyo-shibuya",
+   "name": "改良湯",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "n": 4,
+   "tags": [
+    "sento",
+    "sauna"
+   ],
+   "must": [],
+   "labels": [
+    "jimoto",
+    "shinise"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "tansan",
+     2
+    ],
+    [
+     "loyly",
+     1
+    ],
+    [
+     "mizuburo",
+     1
+    ]
+   ],
+   "budget": {
+    "lo": 600,
+    "hi": 600,
+    "open": false
+   },
+   "access": {
+    "station": "渋谷駅",
+    "min": 10,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": "토요일",
+   "who": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "創業1916年の老舗でありながら、モダンでアーティスティックに生まれ変わった大人気の“デザイナーズ銭湯”。"
+    },
+    {
+     "ai": 1,
+     "ja": "軟水を使ったお風呂や炭酸泉、オートロウリュ付きサウナを楽しめる、おしゃれにリニューアルされた老舗の街の銭湯。"
+    },
+    {
+     "ai": 4,
+     "ja": "サウナ道場と並び、地元で人気の施設です。"
+    },
+    {
+     "ai": 2,
+     "ja": "入浴料600円+サウナ550円で、炭酸泉などのお風呂もあります。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "老舗",
+     "ko": "시니세",
+     "mean": "오래된 집"
+    },
+    {
+     "ja": "銭湯",
+     "ko": "센토",
+     "mean": "동네 목욕탕"
+    }
+   ],
+   "read": "카이료유",
+   "again": true,
+   "id": "3826343fb"
+  },
+  {
+   "slug": "渋谷笹塚温泉-栄湯-jp-tokyo-shibuya",
+   "name": "渋谷笹塚温泉 栄湯",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    2,
+    4
+   ],
+   "n": 2,
+   "tags": [
+    "onsen",
+    "sento",
+    "super"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": {
+    "lo": 1100,
+    "hi": 1100,
+    "open": false
+   },
+   "access": {
+    "station": "笹塚駅",
+    "min": 4,
+    "ko": "사사즈카역"
+   },
+   "hours": null,
+   "closed": "수·목요일",
+   "who": null,
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "渋谷駅前からは少し離れますが、「温浴」も重視したい人向きです。"
+    }
+   ],
+   "gloss": [],
+   "read": "시부야 사사즈카 온천 사카에유",
+   "again": true,
+   "id": "9e343106b",
+   "menu0": [],
+   "dish0": [
+    "mizuburo"
+   ],
+   "from": {
+    "menu": "past"
+   }
+  },
+  {
+   "slug": "てっぺんサウナ道場-jp-tokyo-shibuya",
+   "name": "てっぺんサウナ道場",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    2,
+    4
+   ],
+   "n": 2,
+   "tags": [
+    "sauna",
+    "shinya",
+    "onsen"
+   ],
+   "must": [
+    "men"
+   ],
+   "word": {
+    "men": "男性専用"
+   },
+   "told": 2,
+   "by": {
+    "men": 2
+   },
+   "labels": [
+    "shinya",
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": {
+    "lo": 1200,
+    "hi": 1200,
+    "open": true
+   },
+   "access": {
+    "station": "渋谷駅",
+    "min": 5,
+    "ko": "시부야역"
+   },
+   "hours": "24시간",
+   "closed": null,
+   "pause": "9:00~12:00",
+   "quotes": [
+    {
+     "ai": 2,
+     "ja": "24時間営業ですが、男性専用です。"
+    }
+   ],
+   "gloss": [],
+   "read": "텟펜 사우나 도조",
+   "again": true,
+   "id": "c1ddbc8ab"
+  },
+  {
+   "slug": "天空のアジト-マルシンスパ-jp-tokyo-shibuya",
+   "name": "天空のアジト マルシンスパ",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3,
+    4
+   ],
+   "n": 2,
+   "tags": [
+    "shinya",
+    "sauna"
+   ],
+   "must": [
+    "men"
+   ],
+   "word": {
+    "men": "男性専用"
+   },
+   "told": 2,
+   "by": {
+    "men": 2
+   },
+   "labels": [
+    "shinya",
+    "nagame"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "loyly",
+     1
+    ],
+    [
+     "mizuburo",
+     1
+    ],
+    [
+     "gaikiyoku",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": {
+    "station": "笹塚駅",
+    "min": null,
+    "near": "前",
+    "ko": "사사즈카역"
+   },
+   "hours": "24시간",
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "ビルの最上階にあり、男性専用のコンパクトながらこだわりが詰まった空間。"
+    },
+    {
+     "ai": 4,
+     "ja": "24時間営業で、宿泊も可能な男性専用施設です。"
+    }
+   ],
+   "gloss": [],
+   "read": "텐쿠노 아지토 마루신스파",
+   "again": true,
+   "id": "228a97ebb",
+   "from": {
+    "access": "past"
+   }
+  },
+  {
+   "slug": "オールドルーキーサウナ渋谷忠犬ハチ公口店-jp-tokyo-shibuya",
+   "name": "オールドルーキーサウナ渋谷忠犬ハチ公口店",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "sauna"
+   ],
+   "must": [],
+   "labels": [
+    "koshitsu",
+    "shinya",
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": 3,
+    "ko": "시부야역"
+   },
+   "hours": "9:00~다음 날 2:00",
+   "closed": null,
+   "who": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "2025年3月にリニューアルしたばかりの新しいサウナ施設で、「限界ぎりぎり」まで水温を下げられるチラー(冷却装置)が特徴です。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    }
+   ],
+   "read": "올드 루키 사우나 시부야 추켄 하치 코구치점",
+   "again": true,
+   "id": "0829548bb",
+   "menu0": [],
+   "dish0": [
+    "mizuburo",
+    "loyly"
+   ],
+   "from": {
+    "hours": "past",
+    "menu": "past",
+    "labels": "past"
+   }
+  },
+  {
+   "slug": "dogen-sauna-stay-jp-tokyo-shibuya",
+   "name": "Dogen Sauna & Stay",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "sento",
+    "kashikiri",
+    "sauna"
+   ],
+   "must": [
+    "men"
+   ],
+   "word": {
+    "men": "男性専用"
+   },
+   "told": 1,
+   "by": {
+    "men": 1
+   },
+   "labels": [
+    "koshitsu"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": 3,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "道玄坂にある「銭湯以上、個室サウナ未満」をコンセプトにした本格男性専用サウナ&カプセルホテル。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "銭湯",
+     "ko": "센토",
+     "mean": "동네 목욕탕"
+    },
+    {
+     "ja": "個室",
+     "ko": "고시츠",
+     "mean": "방"
+    },
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "7afa7d11b"
+  },
+  {
+   "slug": "サウナ道場-jp-tokyo-shibuya",
+   "name": "サウナ道場",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "sauna"
+   ],
+   "must": [
+    "men"
+   ],
+   "labels": [
+    "shinya",
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "loyly",
+     1
+    ],
+    [
+     "aufguss",
+     1
+    ],
+    [
+     "mizuburo",
+     1
+    ]
+   ],
+   "budget": {
+    "lo": 1200,
+    "hi": 1800,
+    "open": false
+   },
+   "access": {
+    "station": "渋谷駅",
+    "min": 5,
+    "ko": "시부야역"
+   },
+   "hours": "월~토 24시간",
+   "closed": null,
+   "who": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "独自のオートロウリュや熱波サービスがあり、短時間で一気に「ととのう」ことができます。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "ロウリュ",
+     "ko": "로우류",
+     "mean": "달군 돌에 물을 부어 김을 내는 것"
+    },
+    {
+     "ja": "ととのう",
+     "ko": "토토노우",
+     "mean": "사우나와 냉탕을 오간 뒤 몸이 풀리는 느낌"
+    }
+   ],
+   "read": "사우나 도조",
+   "again": true,
+   "id": "0b0ab066b",
+   "word": {
+    "men": "男性専用"
+   },
+   "kin": [
+    {
+     "id": "men",
+     "past": 1,
+     "by": "Gemini 3.5 Flash-Lite",
+     "ja": "「サウナで心身を鍛える」をコンセプトにした、ストロングスタイルの男性専用サウナです。"
+    }
+   ],
+   "from": {
+    "price": "past",
+    "access": "past",
+    "hours": "past",
+    "labels": "past"
+   }
+  },
+  {
+   "slug": "ひとりサウナプラス-jp-tokyo-shibuya",
+   "name": "ひとりサウナプラス",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "sauna",
+    "kashikiri"
+   ],
+   "must": [
+    "booking"
+   ],
+   "labels": [
+    "koshitsu"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": {
+    "lo": 3800,
+    "hi": 3800,
+    "open": true
+   },
+   "access": null,
+   "hours": "9:00~다음 날 2:00",
+   "closed": null,
+   "who": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "完全個室のプライベートサウナで、他の利用者を気にせず「ととのう」ことができます。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "個室",
+     "ko": "고시츠",
+     "mean": "방"
+    },
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    },
+    {
+     "ja": "ととのう",
+     "ko": "토토노우",
+     "mean": "사우나와 냉탕을 오간 뒤 몸이 풀리는 느낌"
+    }
+   ],
+   "read": "히토리 사우나 플러스",
+   "again": true,
+   "id": "0ebf701ab",
+   "word": {
+    "booking": "予約制"
+   },
+   "kin": [
+    {
+     "id": "booking",
+     "past": 1,
+     "by": "Gemini 3.5 Flash-Lite",
+     "ja": "完全個室・予約制のプライベートサウナ。"
+    }
+   ],
+   "menu0": [],
+   "dish0": [
+    "loyly"
+   ],
+   "from": {
+    "price": "past",
+    "hours": "past",
+    "menu": "past"
+   }
+  },
+  {
+   "slug": "ledian-spa-ebisu-jp-tokyo-shibuya",
+   "name": "Ledian Spa EBISU",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    1
+   ],
+   "n": 1,
+   "tags": [
+    "super",
+    "sauna"
+   ],
+   "must": [
+    "swimsuit"
+   ],
+   "word": {
+    "swimsuit": "水着着用"
+   },
+   "told": 1,
+   "by": {
+    "swimsuit": 1
+   },
+   "labels": [
+    "ekichika"
+   ],
+   "menu": [],
+   "dish": [
+    [
+     "mizuburo",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": {
+    "station": "恵比寿駅",
+    "min": null,
+    "near": "近く",
+    "ko": "에비스역"
+   },
+   "hours": null,
+   "closed": null,
+   "who": null,
+   "quotes": [
+    {
+     "ai": 1,
+     "ja": "恵比寿駅近くにある、80°C〜110°Cの選べるサウナ室やシングル水風呂を備えた水着着用のハイエンドスパ。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    },
+    {
+     "ja": "水風呂",
+     "ko": "미즈부로",
+     "mean": "냉탕"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "747b7e65b"
+  },
+  {
+   "slug": "saunatherapy-jp-tokyo-shibuya",
+   "name": "SaunaTherapy",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "sauna",
+    "kashikiri"
+   ],
+   "must": [
+    "women"
+   ],
+   "word": {
+    "women": "女性専用"
+   },
+   "told": 1,
+   "by": {
+    "women": 1
+   },
+   "labels": [
+    "koshitsu"
+   ],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": {
+    "station": "表参道駅",
+    "min": 5,
+    "ko": "오모테산도역"
+   },
+   "hours": null,
+   "closed": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "アロマとサウナで心身を整える完全個室の女性専用施設で、表参道駅から徒歩5分ほどです。"
+    }
+   ],
+   "gloss": [
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    },
+    {
+     "ja": "個室",
+     "ko": "고시츠",
+     "mean": "방"
+    }
+   ],
+   "read": null,
+   "again": true,
+   "id": "5a3fe81ab",
+   "menu0": [],
+   "dish0": [
+    "loyly"
+   ],
+   "from": {
+    "menu": "past"
+   }
+  },
+  {
+   "slug": "sauna-passion-jp-tokyo-shibuya",
+   "name": "SAUNA PASSION",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "sonota-b"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": {
+    "station": "渋谷駅",
+    "min": 1,
+    "ko": "시부야역"
+   },
+   "hours": null,
+   "closed": null,
+   "who": "both",
+   "quotes": [],
+   "gloss": [],
+   "read": null,
+   "again": true,
+   "id": "19fc8305b",
+   "quote0": {
+    "ja": "渋谷駅から徒歩1分の距離にあります。",
+    "by": "Claude Haiku 5.5"
+   },
+   "from": {
+    "quote": "past"
+   }
+  },
+  {
+   "slug": "文化浴泉-jp-tokyo-shibuya",
+   "name": "文化浴泉",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    3
+   ],
+   "n": 1,
+   "tags": [
+    "sento",
+    "sauna"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [
+    [
+     "mizuburo",
+     1
+    ]
+   ],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "who": null,
+   "quotes": [
+    {
+     "ai": 3,
+     "ja": "リニューアルされた浴室は暗めの落ち着いた照明で、音楽が流れる洗練された雰囲気。"
+    }
+   ],
+   "gloss": [],
+   "read": "분카요쿠센",
+   "again": false,
+   "id": "2c5b9b61b"
+  },
+  {
+   "slug": "ドーミーインpremium渋谷神宮前-jp-tokyo-shibuya",
+   "name": "ドーミーインPREMIUM渋谷神宮前",
+   "leaf": "places-bathhouses",
+   "region": "jp-tokyo-shibuya",
+   "ai": [
+    4
+   ],
+   "n": 1,
+   "tags": [
+    "sauna",
+    "super",
+    "onsen"
+   ],
+   "must": [],
+   "labels": [],
+   "menu": [],
+   "dish": [],
+   "budget": null,
+   "access": null,
+   "hours": null,
+   "closed": null,
+   "who": null,
+   "quotes": [
+    {
+     "ai": 4,
+     "ja": "サウナ付きの温泉、日帰り温泉、スーパー銭湯の中でも特に人気がある施設の一つです。"
+    }
+   ],
+   "thin": 1,
+   "gloss": [
+    {
+     "ja": "サウナ",
+     "ko": "사우나",
+     "mean": "사우나"
+    },
+    {
+     "ja": "温泉",
+     "ko": "온센",
+     "mean": "온천"
+    },
+    {
+     "ja": "日帰り",
+     "ko": "히가에리",
+     "mean": "당일치기"
+    },
+    {
+     "ja": "スーパー銭湯",
+     "ko": "슈퍼 센토",
+     "mean": "탕이 여럿이고 식당이 딸린 큰 목욕탕"
+    }
+   ],
+   "read": "도미인 PREMIUM 시부야 진구우마에",
+   "again": true,
+   "id": "d11d3b4fb"
   }
  ]
 }

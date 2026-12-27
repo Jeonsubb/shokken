@@ -60,17 +60,29 @@ export function markSame(list, place = []) {
 }
 
 /** 답에 이름만 나온 집: 값도 길도 메뉴도 따올 문장도 없다 */
-export const isBare = (t) => !(t.budget || t.access || t.hours || t.differ || t.closed || t.menu.length || t.dish.some((d) => d[1]) || t.labels.length || t.must.length || t.quotes.length);
+export const isBare = (t) => !(t.budget || t.access || t.hours || t.differ || t.closed || t.menu.length || t.dish.some((d) => d[1]) || t.menu0 || t.quote0 || t.labels.length || t.must.length || t.quotes.length);
 
 /** 답의 어느 줄에서든 이 가게 이름과 함께 남자 이야기를 했나. 맺음말에만 적은 답도 말해 준 답으로 센다 */
 const manlyAt = (text, names) => text.split(/\n|(?<=。)/).some((l) => MANLY.test(l) && names.some((n) => n && norm(l).includes(n)));
 /** 값, 가는 길, 여는 때, 메뉴가 하나도 없는 집. 뽑아도 정할 거리가 없어 뒤에 내준다 */
-const isThin = (t) => !(t.budget || t.meals || t.access || t.hours || t.differ || t.menu.length || t.dish.some((d) => d[1]));
+const isThin = (t) => !(t.budget || t.meals || t.access || t.hours || t.differ || t.menu.length || t.menu0 || t.dish.some((d) => d[1]));
+
+/** 글에서 다른 가게의 이름을 〓로 가린다. "ハジメ、鮨 三心、ラシーム" 처럼 늘어놓은 글의 鮨 는 三心 의 것이지 ハジメ 의 것이 아니다. 호텔 이름은 이 가게가 든 곳일 때가 많아 둔다 */
+export function hideOthers(text, mine, names) {
+  if (!text) return text;
+  const me = norm(mine);
+  return names.filter((n) => n.length >= 3 && !/ホテル|hotel/i.test(n) && !me.includes(norm(n)) && !norm(n).includes(me)).sort((x, y) => y.length - x.length)
+    .reduce((s, n) => { for (const w of new Set([n, n.replace(/\s+/g, '')])) s = s.split(w).join('〓'); return s; }, text);
+}
+
+/** 간판에 없는 말을 이름에서 뗀다: 겹쳐 적힌 이름(兎に角(兎に角))과 운영 회사("株式会社オペレーションファクトリー 梅田 ちょうつがひ") */
+export const tidyName = (name) => name.replace(/(\S+)([（(])\1[）)]/g, '$1').replace(/^(?:株式会社|有限会社|合同会社)\S+\s+(?=\S)/, '').replace(/株式会社|有限会社|合同会社/g, '').trim() || name;
 
 /** 한 질문의 답들을 가게별 식권으로. place 는 그 동네를 부르는 일본어 이름들, firmOf 는 AI 를 만든 회사 */
 function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
   const leaf = leafOf(x.question.slug), region = regionOf(x.question.slug);
   const names = [...new Set([...(x.entities || []), ...x.responses.flatMap((r) => r.entities)].map((e) => norm(e.name)))].filter((n) => n.length >= 2);
+  const names0 = [...new Set(x.responses.flatMap((r) => r.entities.map((e) => e.name)))]; // 답에 적힌 그대로의 이름
   const by = new Map();
   for (const r of x.responses) {
     if (r.status !== 'ok') continue;
@@ -80,7 +92,7 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
       const kind = kindOf(e.name, leaf), p = stories.get(e.id);
       if (kind === 'no' || p?.passing) continue;
       let t = by.get(e.id);
-      if (!t) by.set(e.id, (t = { eid: e.id, slug: e.slug, name: e.name.replace(/(\S+)([（(])\1[）)]/g, '$1'), leaf, region, said: [], ...(kind && { hall: 1 }) })); // 兎に角(兎に角) 처럼 겹쳐 적힌 이름은 한 번만
+      if (!t) by.set(e.id, (t = { eid: e.id, slug: e.slug, name: tidyName(e.name), leaf, region, said: [], ...(kind && { hall: 1 }) }));
       if (t.said.some((s) => s.ai === ai)) continue; // 한 답에 같은 가게가 두 번 잡힌 경우
       // text 는 원문 대목, own 은 그 가운데 이 가게 몫, common 은 함께 적힌 가게 모두에게 걸리는 말, as 는 답에 적힌 이름
       t.said.push({ ai, rank: e.rank ?? null, as: p?.name || '', text: p ? clean(p.raw).slice(0, 600) : '', own: p ? clean(p.own) : '', common: p ? clean(p.common) : '', shared: p?.shared || 0, lead: p?.lead || '', sect: p ? clean(p.sect) : '', manly: leaf === 'places-bathhouses' && manlyAt(r.response_text, [p?.name, norm(e.name)]) });
@@ -93,7 +105,8 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
     t.ai = [...new Set(t.said.map((s) => s.ai))];
     t.n = t.ai.length;
     t.best = Math.min(...t.said.map((s) => s.rank ?? 99));
-    t.tags = buttonsFor(leaf, t.name, t.said); if (t.hall) t.tags = ['gai', ...t.tags.filter((b) => b !== OTHER[leaf]).slice(0, 2)];
+    const plain = t.said.map((s) => ({ ...s, own: hideOthers(s.own, t.name, names0), common: hideOthers(s.common, t.name, names0) })); // 함께 적힌 다른 가게의 이름은 가리고 본다
+    t.tags = buttonsFor(leaf, t.name, plain); if (t.hall) t.tags = ['gai', ...t.tags.filter((b) => b !== OTHER[leaf]).slice(0, 2)];
     const spoke = t.said.map((s) => fromSection(s.sect) + s.own); // 묶음 제목에 걸린 문 앞 조건을 함께 본다
     t.must = mustFor(spoke, t.name); // 가기 전에 알 것
     if (t.must.length) t.word = Object.fromEntries(t.must.map((id) => [id, wordFor(id, spoke)])); // 답에 적힌 그 낱말
@@ -120,24 +133,59 @@ function ticketsOf(x, aiIndex, place = [], firmOf = (i) => i) {
     t.gloss = glossOf(t.quotes.slice(0, 1).map((q) => q.ja).join('\n'), 4);
     out.push(t);
   }
-  // 내주는 차례: 문을 닫았다는 집과 이름만 나온 집은 맨 뒤, 값도 길도 때도 메뉴도 없는 집은 그 앞. 나머지는 서로 다른 회사의 AI 가 많이 추천한 집부터(구글 것만 셋이라 AI 수만 세면 기운다), 추천한 AI 가 많은 집, 답에서 먼저 나온 집 순
+  return markSame(arrange(out, firmOf), place);
+}
+/** 내주는 차례: 문을 닫았다는 집과 이름만 나온 집은 맨 뒤, 값도 길도 때도 메뉴도 없는 집은 그 앞. 나머지는 서로 다른 회사의 AI 가 많이 추천한 집부터(구글 것만 셋이라 AI 수만 세면 기운다), 추천한 AI 가 많은 집, 답에서 먼저 나온 집 순 */
+export function arrange(list, firmOf = (i) => i) {
   const late = (t) => (t.must.includes('closed') ? 3 : isBare(t) ? 2 : isThin(t) ? 1 : 0), firms = (t) => new Set(t.ai.map(firmOf)).size;
-  out.sort((a, b) => late(a) - late(b) || firms(b) - firms(a) || b.n - a.n || a.best - b.best || a.name.localeCompare(b.name, 'ja'));
-  return markSame(out, place);
+  return list.sort((a, b) => late(a) - late(b) || firms(b) - firms(a) || b.n - a.n || a.best - b.best || a.name.localeCompare(b.name, 'ja'));
 }
 
+/**
+ * 이번 답에 없는 칸을 같은 집을 말한 다른 답에서 채운다. src 는 어디서 가져왔는지: 이웃 동네의 번호, 지난 측정이면 'past'.
+ * 칸마다 from 에 남겨 식권에 함께 찍는다. 이번 답을 세는 숫자(몇 편 중 몇 편, 전국 몇 장)에는 넣지 않으려고 메뉴와 문장은 따로(menu0, dish0, quote0) 둔다.
+ */
+export function fillFrom(t, o, src) {
+  const from = { ...t.from }, put = (k) => { from[k] = src; };
+  if (!t.budget && !t.meals && (o.budget || o.meals)) { t.budget = o.budget; if (o.meals) t.meals = o.meals; put('price'); }
+  if (!t.access && o.access) { t.access = { ...o.access }; put('access'); }
+  if (!t.hours && !t.differ && !t.closed && !t.pause && (o.hours || o.differ || o.closed || o.pause)) { t.hours = o.hours; t.closed = o.closed; if (o.differ) t.differ = o.differ; if (o.pause) t.pause = o.pause; put('hours'); }
+  if (!t.menu.length && !t.dish.some((d) => d[1]) && !t.menu0 && (o.menu.length || o.dish.some((d) => d[1]))) { t.menu0 = o.menu; t.dish0 = o.dish.filter((d) => d[1]).map((d) => d[0]); put('menu'); }
+  if (!t.labels.length && o.labels.length) { t.labels = o.labels.filter((l) => !(l === 'yoyaku' && t.must.includes('booking'))); if (t.labels.length) put('labels'); }
+  if (!t.who && o.who && !t.must.some((m) => SEX.includes(m) || m === 'samesex')) { t.who = o.who; put('who'); }
+  if (!t.quotes.length && !t.kin?.length && !t.quote0 && o.quotes.length) { t.quote0 = o.quotes[0]; t.gloss = glossOf(o.quotes[0].ja, 4); put('quote'); }
+  if (Object.keys(from).length) t.from = from;
+  if (isThin(t)) t.thin = 1; else delete t.thin;
+  return t;
+}
+/** 이번 답에 음식 이야기가 없어 '그 밖의 집'에 든 식권은, 같은 집을 말한 다른 답이 가리킨 버튼을 따른다. donors 는 가까운 것부터 */
+export function kindFrom(t, donors) {
+  if (t.tags.length !== 1 || t.tags[0] !== OTHER[t.leaf]) return t;
+  for (const o of donors) { const ids = o.tags.filter((id) => id !== OTHER[t.leaf] && id !== 'gai'); if (ids.length) { t.tags = ids.slice(0, 2); break; } }
+  return t;
+}
+
+/**
+ * 두 동네의 답에 나온 같은 이름이 같은 집인가. 긴자와 시나가와에는 이름이 같은 다른 목욕탕(金春湯)이 있다.
+ * 동네가 4.5km 안이거나, 도쿄 전체를 물은 답이거나, 이름이 일곱 자가 넘고 12km 안이면 같은 집으로 본다. 위치를 모르는 동네는 따지지 않는다
+ */
+export function sameSpot(a, b, name, geo = {}) {
+  const A = geo[a], B = geo[b]; if (a === b || !A || !B) return true;
+  const r = Math.PI / 180, km = 6371 * Math.hypot((B.lon - A.lon) * r * Math.cos(((A.lat + B.lat) / 2) * r), (B.lat - A.lat) * r);
+  return km <= 4.5 || (km <= 8 && (a === 'jp-tokyo' || b === 'jp-tokyo')) || (km <= 12 && norm(name).length >= 7);
+}
 /**
  * 같은 현의 다른 동네를 물은 답이 같은 이름의 가게를 두고 문 앞 조건을 말했으면 옮겨 적는다.
  * 하카타 쪽 식권에는 "남성 전용"이 없고 후쿠오카 쪽에만 있으면, 하카타에서 뽑은 사람은 모르고 가게 된다.
  * 어느 동네를 물은 답의 어느 문장인지 kin 에 남겨 식권에 함께 보인다. 따올 문장이 없으면 옮기지 않는다.
  */
-export function shareMust(all) {
+export function shareMust(all, pastOf = () => null, geo = {}) {
   const twins = new Map(), order = MUST.map((m) => m.id);
   for (const t of all) { const k = `${t.leaf} ${t.region.split('-')[1]} ${norm(t.name)}`; twins.set(k, [...(twins.get(k) || []), t]); }
   for (const list of twins.values()) {
     const had = list.map((t) => t.must);
     if (list.length > 1) list.forEach((t, i) => list.forEach((o, j) => { if (i !== j) for (const id of had[j]) {
-      if (t.must.includes(id)) continue;
+      if (t.must.includes(id) || !sameSpot(t.region, o.region, t.name, geo)) continue;
       const mine = SEX.includes(id) && t.must.find((m) => SEX.includes(m));
       if (mine && mine !== 'men') continue; // "남성 전용"보다 "여성은 정해진 날만"이 더 자세하다. 나머지는 제 동네 답을 따른다
       const q = o.quotes.find((x) => MUST[order.indexOf(id)].re.test(x.ja)); if (!q) continue;
@@ -145,6 +193,17 @@ export function shareMust(all) {
       t.word = { ...t.word, [id]: wordFor(id, [q.ja]) }; if (mine) { delete t.word[mine]; delete t.by?.[mine]; }
       t.kin = [...(t.kin || []), { id, region: o.region, ai: q.ai, ja: q.ja }];
     } }));
+  }
+  // 같은 질문에 대한 지난 측정의 답이 말한 조건. 이번 답이 여성도 들어간다고 적었으면 남녀 이야기는 이번 답을 따른다. 문을 닫았다는 말은 옮기지 않는다(이번에도 추천됐다)
+  for (const t of all) {
+    const o = pastOf(t); if (!o) continue;
+    for (const id of o.must) {
+      if (id === 'closed' || t.must.includes(id) || (SEX.includes(id) && (t.who || t.must.some((m) => SEX.includes(m) || m === 'samesex')))) continue;
+      const q = o.quotes.find((x) => MUST[order.indexOf(id)].re.test(x.ja)); if (!q) continue;
+      t.must = [...t.must, id].sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      t.word = { ...t.word, [id]: wordFor(id, [q.ja]) };
+      t.kin = [...(t.kin || []), { id, past: 1, by: q.by, ja: q.ja }];
+    }
   }
   return all;
 }
@@ -219,8 +278,24 @@ async function main() {
     };
   }
 
-  shareMust(all);
-  for (const t of all) if (t.must.includes('booking')) t.labels = t.labels.filter((l) => l !== 'yoyaku');
+  // 지난 판의 식권. 이번 답에 없는 칸을 채우는 데만 쓰고 세지 않는다
+  const firmOf = (i) => ais[i].provider || ais[i].name, past = new Map(), pastNear = new Map(), near = new Map(), far = new Map();
+  const spot = (t) => `${t.leaf} ${t.region.split('-')[1]}`, push = (m, k, t) => m.set(k, [...(m.get(k) || []), t]);
+  const wasAis = [...new Set(prev.qs.flatMap((x) => x.responses.map((r) => r.model_id)))], wasName = new Map([...prev.models, ...prev.qs.flatMap((x) => x.models || [])].map((m) => [m.model_id, m.name])); // 지난번에는 물었지만 이번에는 묻지 않은 AI 도 있다
+  for (const x of prev.qs) { const region = regionOf(x.question.slug); for (const t of ticketsOf(x, (id) => wasAis.indexOf(id), namesOf(region, regionMeta.get(region)))) { t.quotes = t.quotes.map((q) => ({ ja: q.ja, by: wasName.get(wasAis[q.ai]) || wasAis[q.ai] })); for (const k of [`${t.leaf} ${region} ${t.eid}`, `${t.leaf} ${region} ${norm(t.name)}`]) if (!past.has(k)) past.set(k, t); push(pastNear, `${spot(t)} ${stem(t.name)}`, t); } }
+  const pastOf = (t) => past.get(`${t.leaf} ${t.region} ${t.eid}`) || past.get(`${t.leaf} ${t.region} ${norm(t.name)}`) || null;
+  const asSaid = new Map(all.map((t) => [t, { ...t }])); // 채우기 전의 모습. 채운 것을 다시 옮기지 않는다
+  for (const t of all) { push(near, `${spot(t)} ${norm(t.name)}`, asSaid.get(t)); push(far, `${spot(t)} ${stem(t.name)}`, asSaid.get(t)); }
+  const geo = await readJson(path.join(ROOT, 'data', 'geo', 'regions.json'), {});
+  shareMust(all, pastOf, geo);
+  for (const t of all) {
+    if (t.must.includes('booking')) t.labels = t.labels.filter((l) => l !== 'yoyaku');
+    const old = pastOf(t), others = (m, k) => (m.get(k) || []).filter((o) => o.region !== t.region || o.eid !== t.eid), twins = others(near, `${spot(t)} ${norm(t.name)}`).filter((o) => sameSpot(t.region, o.region, t.name, geo)), name = stem(t.name);
+    kindFrom(t, [...twins, ...(old ? [old] : []), ...(name.length >= 2 ? [...others(far, `${spot(t)} ${name}`), ...(pastNear.get(`${spot(t)} ${name}`) || [])].filter((o) => name.length >= 4 || sameSpot(t.region, o.region, '', geo)) : [])]);
+    if (!t.must.includes('closed')) { for (const o of twins) fillFrom(t, o, o.region); if (old) fillFrom(t, old, 'past'); }
+    if (t.from?.access && t.access.station) t.access.ko = yomi.station(t.access.station, t.region);
+  }
+  for (const R of byRegion.values()) R.shops = LEAVES.flatMap((leaf) => arrange(R.shops.filter((t) => t.leaf === leaf), firmOf));
 
   // 버튼별 가게 수: 동네, 전국
   const nation = {};
