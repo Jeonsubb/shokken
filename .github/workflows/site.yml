@@ -1,0 +1,81 @@
+name: 사이트 갱신
+# 날마다 새 측정이 끝났는지 확인하고, 있으면 받아서 사이트를 다시 만든다.
+# 일본 지수는 한 달에 한 번 새로 나온다. 새 자료가 없는 날은 환율과 공휴일만 새로 넣는다.
+on:
+  schedule: [{ cron: '17 20 * * *' }] # 한국 시각 05:17
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'test/**']
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: site, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs: { ready: '${{ steps.data.outputs.ready }}' }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13', cache: pip }
+      - run: pip install -r requirements.txt
+      - run: npm test
+
+      # 받은 답은 저장소에 올리지 않고 실행 사이에만 넘겨 준다. 하루 한도가 모자라면 여기 쌓인 것에 이어 받는다
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            .cache/edition
+            .cache/og
+            .cache/font
+            data/ja/source.json
+          key: genrank-latest
+          restore-keys: genrank-
+      - name: 새 측정 확인하고 받기
+        id: fetch
+        run: npm run fetch
+        env: { GENRANK_API_KEY: '${{ secrets.GENRANK_API_KEY }}' }
+      - name: 만들 자료가 있는지 보기
+        id: data
+        run: |
+          if [ -f data/ja/source.json ]; then echo "ready=true" >> "$GITHUB_OUTPUT"
+          else echo "ready=false" >> "$GITHUB_OUTPUT"; echo "아직 한 판을 다 받지 못해 배포하지 않습니다. 다음 실행에서 이어 받습니다." >> "$GITHUB_STEP_SUMMARY"; fi
+
+      - uses: actions/configure-pages@v6
+        id: pages
+        if: steps.data.outputs.ready == 'true'
+      - name: 사이트 만들기
+        if: steps.data.outputs.ready == 'true'
+        run: npm run digest && npm run extra && npm run build && npm run font && npm run og
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE: ${{ steps.pages.outputs.base_path }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+      - name: 만든 사이트 전체 시험
+        if: steps.data.outputs.ready == 'true'
+        run: FULL=1 node --test test/site.test.mjs
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.data.outputs.ready == 'true'
+        with: { path: site }
+
+      - run: find .cache/og .cache/font -type f -mtime +40 -delete 2>/dev/null || true
+      - uses: actions/cache/save@v6
+        if: steps.fetch.outputs.state != ''
+        with:
+          path: |
+            .cache/edition
+            .cache/og
+            .cache/font
+            data/ja/source.json
+          key: genrank-${{ steps.fetch.outputs.state }}-${{ github.run_id }}
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: '${{ steps.deploy.outputs.page_url }}' }
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy
