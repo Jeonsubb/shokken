@@ -95,10 +95,10 @@ button:disabled { cursor: default; opacity: 0.45; }
 .key-ko { font-weight: 700; font-size: 16px; line-height: 1.2; letter-spacing: -0.03em; }
 .key-ja { max-width: 100%; font-size: 12px; line-height: 1.35; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; }
 .key-n { margin: auto 0 0 auto; font-size: 14px; line-height: 1.15; }
-.key.is-big { grid-column: span 2; }
+.key.is-big { grid-column: span 2; flex-flow: row wrap; align-items: baseline; align-content: flex-start; column-gap: 8px; padding-bottom: 28px; } /* 이름이 길면 일본어가 아랫줄로 내려간다 */
 .key.is-big .key-ko { font-size: 25px; }
-.key.is-big .key-ja { position: absolute; right: 10px; top: 14px; font-size: 14px; }
-.key-why { margin-top: 4px; font-size: 14px; line-height: 1.3; }
+.key.is-big .key-ja { font-size: 14px; }
+.key-why { flex-basis: 100%; margin-top: 4px; font-size: 14px; line-height: 1.3; }
 .key.is-big .key-n { position: absolute; right: 10px; bottom: 11px; }
 .key[aria-pressed="true"] { outline: 3px solid var(--led); outline-offset: 1px; overflow: visible; }
 /* 한 줄을 혼자 차지하면 낮은 띠가 된다 */
@@ -392,6 +392,7 @@ code { font: 0.94em ui-monospace, Menlo, Consolas, monospace; }
   .js .machine .tray:not(.is-open) .tray-acts > [data-show] { flex: 1; padding: 0 4px; letter-spacing: -0.02em; }
   .js .machine .tray:not(.is-open) .tray-acts > :is([data-keep], [data-send]), .js .machine .tray:not(.is-open) .btn-next span { display: none; }
 }
+@media (max-width: 374px) { .key-ja { letter-spacing: -0.09em; } }
 @media (max-width: 359px) { .keys { grid-template-columns: repeat(2, minmax(0, 1fr)); } .keys .key.is-any { grid-column: span var(--c2); min-height: var(--h2, 90px); } .top nav a:not(.mine) { display: none; } }
 @media (max-width: 459px) { .top nav a:nth-child(2) { display: none; } }
 @media (min-width: 600px) {
